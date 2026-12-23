@@ -1,0 +1,1056 @@
+--- rc/rcbench.py
++++ rc/rcbench.py
+@@ -32,6 +32,7 @@
+ Version copies: rcbench_<sample>_<version>.jsonl (v14e, v14f, ...); archive/agent5_tools/cmp5.py compares two.
+ Pools and rules: docs/METHOD.md (development pools, validation pools, holdouts).
+ """
++from rcpath import in_project  # noqa: E402
+ import collections
+ import json
+ import sys
+@@ -61,6 +62,38 @@
+ 
+ 
+ BASE_FLAGS = ["/O2", "/GS-", "/MD", "/EHsc", "/GR"]
++
++
++_FP = []
++
++
++def fpmode(addr):
++    """"fast" / "precise": the command line of the object file the function comes from (LF_BUILDINFO of the debug
++    information; run/modflags.py, run/fpruns.py), "?" when the file has none, None without the table.  Off: RC_FPMODE=0"""
++    import bisect
++    import os
++    if os.environ.get("RC_FPMODE") == "0":
++        return None
++    if not _FP:
++        p = Path(in_project("data/flt_fpruns.json"))
++        R = json.loads(p.read_text()) if p.exists() else []
++        _FP.append(([r[0] for r in R], R))
++    S, R = _FP[0]
++    va = addr if isinstance(addr, int) else int(addr, 16)
++    i = bisect.bisect_right(S, va) - 1
++    if i < 0 or not R[i][0] <= va < R[i][1]:
++        return "?" if R else None
++    return R[i][2].split()[0]
++
++
++def fpset(addr, flags):
++    """the flags of a known source with the mode of its object file: a source can match under both"""
++    m = fpmode(addr)
++    if m == "fast" and "/fp:fast" not in flags:
++        return flags + ["/fp:fast"]
++    if m == "precise" and "/fp:fast" in flags:
++        return [f for f in flags if f != "/fp:fast"]
++    return flags
+ 
+ 
+ def flag_sets_of(addr, G=None):
+@@ -77,7 +110,7 @@
+     except Exception:                                      # noqa: BLE001
+         has = False
+     if has:
+-        return [list(rcbase.flags_for(addr))]
++        return [fpset(addr, list(rcbase.flags_for(addr)))]
+     if G is None:
+         return [list(BASE_FLAGS)]
+     txt = ["%s %s" % (g.mn, g.ops) for g in G]
+@@ -86,7 +119,14 @@
+     comis = any(g.mn in ("comiss", "comisd", "ucomiss", "ucomisd") for g in G)
+     parity = any(g.mn in ("jp", "jnp") for g in G)
+     base = ["/GS" if (f == "/GS-" and cookie) else f for f in BASE_FLAGS]
+-    if comis and not parity:
++    m = fpmode(addr)
++    if m == "?":                                            # no command line on record: a test for equality without the
++        m = "fast" if comis and not parity and any(         # parity jump is /fp:fast, an order test shows nothing
++            g.mn in ("ucomiss", "ucomisd") and i + 1 < len(G) and G[i + 1].mn in ("je", "jne", "sete", "setne")
++            for i, g in enumerate(G)) else "precise"
++    if m:
++        sets = [base + (["/fp:fast"] if m == "fast" and xmm else [])]
++    elif comis and not parity:
+         sets = [base + ["/fp:fast"]]
+     elif xmm:
+         sets = [base, base + ["/fp:fast"]]
+--- rc/rcdec.py
++++ rc/rcdec.py
+@@ -112,6 +112,7 @@
+             self.sk = {}
+         self.opt = {k: v[0] for k, v in DIMENSIONS.items()}
+         self.opt.update(opts or {})
++        self.xlefts = 0
+         self.flip = set(self.opt.get("flip") or ())          # per-site flips: ("multiuse", value index) ...
+         self.fn = rcfn.Fn(self.va, size)
+         osz = {}
+@@ -1231,6 +1232,9 @@
+             if i >= 4:
+                 return slot(i), "r"
+             g, x = argv[ARG_G[i]], argv[ARG_X[i]]
++            if kind == "?" and i == 0 and self.opt.get("xleft") != "0" and not sig and self._vcall_this(c):
++                self.xlefts += ARG_X[0] in wr and ARG_G[0] not in wr
++                kind = "r"                                    # the object the function was looked up in
+             if kind in ("?", "s"):
+                 fg, fx = ARG_G[i] in wr, ARG_X[i] in wr
+                 if fx != fg:
+@@ -1238,6 +1242,13 @@
+                 else:
+                     kind = "x" if self.is_undef(g) and not self.is_undef(x) else "r"
+             return (g if kind == "r" else x), kind
++
++        def left(i):
++            """a float in xmm<i> that something else in front of the call reads: it may lie there by chance"""
++            w = wr.get(ARG_X[i])
++            r = w is not None and ARG_G[i] not in wr and any(self._mentions(self.fn.ins[k], ARG_X[i]) for k in range(w + 1, c.ins))
++            self.xlefts += r
++            return r and self.opt.get("xleft") == "1"
+ 
+         n_sig = 0
+         if sig:
+@@ -1266,7 +1277,7 @@
+             # caller side: registers written for this call since the last call of the block
+             last = len(args) - 1
+             for i in range(len(args), self._fnptr_limit(c)):
+-                if ARG_G[i] in wr or ARG_X[i] in wr:
++                if ARG_G[i] in wr or ARG_X[i] in wr and not left(i):
+                     last = i
+             if not sig and last < 0 and c.a:
+                 last = 0 if not self.is_undef(argv[ARG_G[0]]) and (self._vcall_this(c) or self._pair(c)) else -1
+--- rc/rclow.py
++++ rc/rclow.py
+@@ -382,6 +382,20 @@
+ _IAT = None
+ 
+ 
++_FVARS = None
++
++
++def fvars():
++    """read-only float places that are objects of the source: the compiler names the storage of every literal `__real@..` /
++    `__xmm@..`, these have a name of their own (data/flt_fvars.json, made by run/fvars.py from the game's symbols)"""
++    global _FVARS
++    if _FVARS is None:
++        import rcpe
++        p = ROOT / "data" / "flt_fvars.json"
++        _FVARS = {int(a, 16): v for a, v in json.load(open(p, encoding="utf-8")).items()} if rcpe.EXT is None and p.exists() else {}
++    return _FVARS
++
++
+ def iat(va):
+     """is va a slot of the import table?"""
+     global _IAT
+@@ -496,7 +510,7 @@
+         self.loops1 = None
+         self.va = int(addr, 16)
+         self.addr = addr
+-        self.dec = dec or rcdec.Dec(addr, {"join": 1})
++        self.dec = dec or rcdec.Dec(addr, {"join": 1, "xleft": self.opts.get("xleft", "")})
+         self.fn = self.dec.fn
+         if self.fn.eh and "esc" not in self.opts:             # an object the cleanup code destroys has an address
+             import rceh
+@@ -507,6 +521,7 @@
+         self.notes = []
+         self.B0 = {b.idx: b for b in self.fn.blocks}
+         self._vf, self.ranks, self.passon, self.keeps = None, 0, 0, 0
++        self._fast, self.fturned = None, 0
+         self.blk = {k: b.idx for b in self.fn.blocks for k in range(b.start, b.end)}
+         self.frames()
+         self.flagged, self.taken, self.unf = self.flagstore(), set(), set()
+@@ -572,6 +587,224 @@
+         self.widened()
+         self.cleared()
+         self.truth4()
++        self.fcmps()
++        self.fsubs()
++        self.unsplit()
++        self.structs()
++        self.vecs = self.vecs1 = 0
++        if self.opts.get("vec") != "0":
++            import rcpoint
++            self.vecs = rcpoint.choose(self, self.opts.get("vec", ""))
++
++    @property
++    def fast(self):
++        """is the function built with /fp:fast?  The command line of its object file (rcbench.fpmode)"""
++        if self._fast is None:
++            import rcbench
++            import rcread
++            m = rcbench.fpmode(self.va)
++            self._fast = m == "fast" if m in ("fast", "precise") else any("fp:fast" in f for f in rcread.L0_flags(self.addr)[0])
++        return self._fast
++
++    def fcmps(self):
++        """LoCmp 101860b0 puts the operands of a float compare in the order of the machine.  /fp:fast: exchanged when the first one is
++        read through a pointer (kind 6), or is a literal and the second one is not read through a pointer: of two such reads
++        the RIGHT one is loaded first, `movss r,[X]; comiss r,[Y]` is `Y op' X`.  A relation taken as a value is `<` / `<=` at that
++        point (GoptCanonicalize), so there `X < Y` stands as it is, and setae / seta come from `!`.  /fp:precise:
++        LoCorrectRelativeCCForNanCompare 10186360 exchanges until the test is ja / jae for a jump that an unordered result
++        does not take and jbe / jb for one it takes: the jumps ja / jae are `!(X > Y)`, `!(X >= Y)`"""
++        if self.opts.get("fcmp") == "0":
++            return
++        far = lambda n: n.op == "m" and (n.a[0] is not None or n.a[1] is not None)
++        for i in self.order:
++            for s in self.B[i].S:
++                for n in s.nodes():
++                    if n.op == "cmp" and n.T[0] == 5 and n is s.e and s.kind == "br":
++                        if self.fast and far(n.a[0]) and far(n.a[1]):
++                            n.a[0], n.a[1] = n.a[1], n.a[0]
++                            n.x = {1: 1, 2: 2, 3: 4, 4: 3, 5: 6, 6: 5}[n.x]
++                            self.fturned += 1
++                    elif n.op in ("bool", "sel") and n.a[0].op == "cmp" and n.a[0].T[0] == 5:
++                        c = n.a[0]
++                        if self.fast and c.x in (1, 2) and far(c.a[0]) and far(c.a[1]):
++                            c.a[0], c.a[1] = c.a[1], c.a[0]
++                            self.fturned += 1
++                        elif c.x in ((4, 6) if self.fast else (3, 5)) and (not self.fast or far(c.a[0]) and far(c.a[1])):
++                            v = n.a[1:] if n.op == "sel" else [C(1, n.T[1]), C(0, n.T[1])]
++                            n.set(N("sel", [N("cmp", c.a, c.T, INV[c.x]), v[1], v[0]], n.T))
++                            self.fturned += 1
++
++    def fsubs(self):
++        """opeq_tuple 1004de80 turns `v = v - K` into `v = v + (0 - K)` when the difference goes back into the variable the old
++        value is read from, and /fp:fast folds the constant to -K (`addss v,[-K]`; a variable instead of K becomes `v -= a`
++        again in opeq_optimize 1004cfb0).  `subss v,[K]` on one register there: the difference is a variable of its own that got
++        the register of the old value through the copy on the way that keeps it"""
++        self.fsubd = 0
++        if self.opts.get("fsub") == "0" or not self.fast:
++            return
++        for i in list(self.order):
++            for s in list(self.B[i].S):
++                if s.kind != "def" or s.e.op != "b" or s.e.x != SUB or s.e.T[0] != 5 or s.e.a[1].op != "f" or self.var(s.e.a[0]) != s.d:
++                    continue
++                self.scan()
++                v, P_ = s.d, [q for q in self.order if i in self.goes(q)]
++                if len(P_) != 1 or not self.B[P_[0]].S or self.B[P_[0]].S[-1].kind != "br" or len(self.goes(i)) != 1:
++                    continue
++                kill = {id(x) for _a, _b, x in self.dfn[v] if x is not s}
++                R = self.reached(v, s, kill)
++                U = [(a, b, n) for a, b, _x, n in self.use.get(v, []) if (a, b) in R]
++                S = self.B[P_[0]].S
++                c = St("def", self.new(s.e.T), N("r", (), s.e.T, v), S[-1].k)
++                S.insert(len(S) - 1, c)
++                ok = self.holds({id(c), id(s)}, kill)
++                sh = lambda a, b: (a, b + (a == P_[0] and b >= len(S) - 2))
++                if not U or not all(sh(a, b) in ok for a, b, _n in U):
++                    S.remove(c)
++                    continue
++                s.d = c.d
++                for _a, _b, n in U:
++                    n.x = c.d
++                self.fsubd += 1
++        self.scan()
++
++    def stays_put(self, d, i, p, u, j, q):
++        """could GoptSingleUseCopyPropLegal 1009b880 put the value of statement d (block i, position p) into its only reader u
++        (block j, position q)?  Nothing on the ways between them may change what the value is made from; no loop is entered"""
++        rd = {n.x for n in d.e.walk() if n.op == "r"}
++        ms = [n for n in d.e.walk() if n.op == "m"]
++
++        def stops(s):
++            return s.kind == "def" and s.d in rd or s.kind == "store" and any(self.alias(s.d, m) for m in ms) or \
++                bool(ms) and s.e is not None and self.effect(s.e)
++        if i == j:
++            return p < q and not any(stops(s) for s in self.B[i].S[p + 1:q])
++        go = {a: [b for b in self.goes(a) if b != i] for a in self.order}
++        ahead, todo = set(), list(go[i])
++        while todo:
++            a = todo.pop()
++            if a not in ahead:
++                ahead.add(a)
++                todo += go[a] if a != j else []
++        back, todo = {j}, [j]
++        pred = {}
++        for a in self.order:
++            for b in go[a]:
++                pred.setdefault(b, []).append(a)
++        while todo:
++            for a in pred.get(todo.pop(), ()):
++                if a in ahead and a not in back:
++                    back.add(a)
++                    todo.append(a)
++        for a in back:                                        # a way round that does not pass d: a loop between them
++            seen, todo = set(), list(go[a])
++            while todo:
++                b = todo.pop()
++                if b == a:
++                    return False
++                if b not in seen:
++                    seen.add(b)
++                    todo += go[b]
++        return j in ahead and not any(stops(s) for s in self.B[i].S[p + 1:]) and not any(stops(s) for s in self.B[j].S[:q]) and \
++            not any(stops(s) for a in back if a != j for s in self.B[a].S)
++
++    def unsplit(self):
++        """a branch that became a conditional move (SsaSearchCmovs) left one machine block, and the scheduler mixed what stood in
++        front of the branch with what stood behind it: the block is cut at the cmov, so a value may have its first operations on
++        one side and the last ones on the other.  With several readers it is a statement of its own, and the side is open:
++        behind the branch (as cut) or in front of it ("1").  A value in front with its only reader behind is computed there, or
++        it is a part of the reader's expression ("2")"""
++        self.splits, self.splits2, how = 0, 0, self.opts.get("split", "")
++        if not self.arms or how == "0":
++            return
++        self.scan()
++        for j in list(self.order):
++            for s in list(self.B[j].S):
++                if s.kind not in ("def", "store") or s.e is None or self.effect(s.e) or s.e.op in ("r", "c", "f") or \
++                        s.kind == "def" and len(self.use.get(s.d, [])) < 2:
++                    continue
++                q, mb, H = self.B[j].S.index(s), self.blk.get(s.k), None
++                for n in s.nodes():
++                    D = self.dfn.get(n.x, []) if n.op == "r" else []
++                    if len(D) == 1 and D[0][0] != j and self.blk.get(D[0][2].k) == mb and len(self.use.get(n.x, [])) == 1 and \
++                            D[0][2].e is not None and D[0][2].e.op not in ("r", "c", "f"):
++                        H = D[0][0] if H is None or self.order.index(D[0][0]) > self.order.index(H) else H
++                if H is None or not self.B[H].S or self.B[H].S[-1].kind != "br":
++                    continue
++                rd, ms = {n.x for n in s.nodes() if n.op == "r"}, [n for n in s.nodes() if n.op == "m"] + [s.d] * (s.kind == "store")
++                own = {s.d} if s.kind == "def" else set()
++                seen, todo, ok = set(), self.goes(H), True
++                while todo and ok:                            # the blocks between: the arms, and the pieces of the same machine block
++                    a = todo.pop()
++                    if a not in seen and a != j:
++                        seen.add(a)
++                        ok = a != H and all(self.blk.get(x.k) == mb for x in self.B[a].S)
++                        todo += self.goes(a)
++                T = [x for a in seen for x in self.B[a].S] + self.B[j].S[:q] + self.B[H].S[-1:]
++                for x in T if ok else ():
++                    if x.kind == "def" and x.d in rd | own or any(n.op == "r" and n.x in own for n in x.nodes()) or \
++                            ms and (x.e is not None and self.effect(x.e) or x.kind == "store" and any(self.alias(x.d, m) for m in ms)) or \
++                            s.kind == "store" and any(n.op == "m" and self.alias(n, s.d) for n in x.nodes()):
++                        ok = False
++                        break
++                if not ok:
++                    continue
++                self.splits += 1
++                if how == "1":
++                    self.B[j].S.pop(q)
++                    self.B[H].S.insert(len(self.B[H].S) - 1, s)
++                    self.scan()
++        for v in list(self.dfn):                              # one reader: the value belongs into it (GoptSingleUseCopyProp)
++            D, U = self.dfn.get(v, []), self.use.get(v, [])
++            if len(D) != 1 or len(U) != 1 or self.cls.get(v) != 5 or D[0][2].kind != "def":
++                continue
++            (i, p, d), (j, q, u, n) = D[0], U[0]
++            if i != j and self.blk.get(d.k) is not None and self.blk.get(d.k) == self.blk.get(u.k) and n.T == d.e.T and \
++                    not self.effect(d.e) and self.stays_put(d, i, p, u, j, q):
++                self.splits2 += 1
++                if how == "2":
++                    n.set(d.e)
++                    self.B[i].S.pop(p)
++                    self.scan()
++
++    def structs(self):
++        """GoptSingleUseCopyProp 1010c770 puts the value of a variable with one definition and one reader into the reader, also
++        across blocks, and counts both at the BASE symbol: two members of one local struct are never single.  A float value that
++        is computed ahead of the block of its only reader although nothing stands in the way was such a member (NiPoint2 /
++        NiPoint3 locals).  The members of one struct: the values computed next to each other"""
++        self.fld = {}
++        how = self.opts.get("fld", "")
++        if how == "0":
++            return
++        self.scan()
++        at, F, C_ = {i: k for k, i in enumerate(self.order)}, [], set()
++        for v, D in self.dfn.items():
++            U = self.use.get(v, [])
++            if v in self.pweb or self.cls.get(v) != 5 or self.size.get(v) not in (4, 8) or any(s.kind != "def" for _i, _p, s in D) or \
++                    any(n.T != (5, self.size[v]) for _i, _p, _s, n in U) or not U:
++                continue
++            F.append((at[D[0][0]], D[0][1], v))
++            if len(D) != 1 or len(U) != 1 or D[0][2].e.op in ("r", "c", "f") or self.effect(D[0][2].e):
++                continue
++            (i, p, d), (j, q, u, _n) = D[0], U[0]
++            if i != j and self.blk.get(d.k) == self.blk.get(u.k) and how != "all":
++                continue                                      # only a conditional move between them: the scheduler mixed the two sides
++            if (i != j or how == "all") and self.stays_put(d, i, p, u, j, q):
++                C_.add(v)
++        F.sort()
++        g = 0
++        for k, (a, p, v) in enumerate(F):
++            if v not in C_ or v in self.fld:
++                continue
++            M = [w for b, _q, w in F[k:] if b == a and self.size[w] == self.size[v]]
++            M = M[:next((x for x, w in enumerate(M) if w not in C_), len(M))]
++            if len(M) < 2:                                    # one alone: the value in front of it or behind it is a member too
++                N_ = [w for b, _q, w in F[:k][::-1] if b == a and w not in self.fld and self.size[w] == self.size[v]][:1] or \
++                    [w for b, _q, w in F[k + 1:] if b == a and self.size[w] == self.size[v]][:1]
++                M = N_ + M if N_ else []
++            for x, w in enumerate(M):
++                self.fld[w] = (g, x * self.size[v], len(M) * self.size[v])
++            g += bool(M)
++        self.fldc = len(C_)
+ 
+     # ---- the frame
+     def lone(self):
+@@ -2190,8 +2423,9 @@
+         return self.rd(o.reg, n, 5) if o.k == "r" else self.fload(o, k, n)
+ 
+     def fload(self, o, k, n):
+-        """a float operand in memory; from read-only data it is a literal"""
+-        if o.base == "rip" and self.dec.sem.in_rdata(o.target):
++        """a float operand in memory; from read-only data it is a literal, unless an object of the source lies there (static or
++        extern const float): that one is a place in memory to the compiler, loaded again behind every store and call"""
++        if o.base == "rip" and self.dec.sem.in_rdata(o.target) and (self.opts.get("flit") == "0" or o.target not in fvars()):
+             raw = self.fn.im.read(o.target, n)
+             v = struct.unpack("<f" if n == 4 else "<d", raw)[0]
+             if v == v and abs(v) != float("inf"):
+@@ -2345,6 +2579,10 @@
+                 r.T, s.d.size = (5, n), n
+                 if e.x == "xorps":
+                     s.e = N("u", [r], (5, n), NEG)
++                elif n == 4 and self.opts.get("fabs") != "0" and not self.fast:
++                    # /fp:precise: every library form (fabsf, fabs, abs) goes through double (cvtss2sd, andpd, cvtpd2ps);
++                    # the mask on the float itself is `x < 0 ? -x : x` of one variable (MscQuestionToAbs 1018ed30)
++                    s.e = N("sel", [N("cmp", [r, N("f", (), (5, 4), 0.0)], (5, 4), 3), N("u", [r.copy()], (5, 4), NEG), r.copy()], (5, 4))
+                 else:
+                     x = r if n == 8 else N("cv", [r], (5, 8))
+                     x = N("in", [x], (5, 8), "fabs")
+@@ -2856,7 +3094,7 @@
+         """no return value when all that stands in rax at the returns was made for other readers"""
+         how = self.opts.get("ret", "")
+         R = [s for i in self.order for s in self.B[i].S if s.kind == "ret" and s.e is not None]
+-        self.maybe = self.sure = False
++        self.maybe = self.sure = self.fltret = False
+         if R and R[0].e.op == "pair":
+             self.floats(R, UND)
+             R = [s for s in R if s.e is not None]
+@@ -2901,6 +3139,8 @@
+         if q == 1 and self.opts.get("vcall") != "0" and any(
+                 d.st is not None and d.st.e.op == "in" and use[d.id] == {True} for s in R for d in s.e.d if d is not UND and d.entry is None):
+             q = 0                                             # the old value that `lock cmpxchg` leaves in rax: 36 of 37
++        if self.fltret and self.opts.get("fret") != "0":
++            q = 2                                             # floats() has seen a value made in xmm0 for the returns alone
+         if q < 2 and any(self.stepped(n) for n in [s.e for s in R]):
+             q = 2
+         self.sure = q == 2                                    # optimized code computes nothing in vain
+@@ -3022,13 +3262,44 @@
+         fl = X and not any(made(s.e.a[0]) for s in R) and self.opts.get("ret", "") in ("", "float") or \
+             self.opts.get("ret") == "float"
+         n = max([d.st.e.T[1] for d in X if d.st.e.T[0] == 5] or [4]) if fl else 0
++        if not X and not n and self.opts.get("ret", "") == "" and self.opts.get("fcall") != "0" and \
++                not any(made(s.e.a[0]) for s in R):               # rax set here for the exits alone: the result is there
++            n = self.passed_on(R, UND)
++            fl = bool(n)
+         for s in R:
+             known = s.e.x
+             s.e = s.e.a[1] if fl else s.e.a[0] if known or self.opts.get("ret") == "value" else None
+             if fl:
+                 s.e.T = (5, n)
++        self.fltret = (bool(X) or n > 0) and fl
+         if fl:
+             self.ret = (5, n)
++
++    RESULT = {}
++
++    def passed_on(self, R, UND):
++        """every exit hands on the result of a call: where the called functions make it in xmm0 by their own code, it is a
++        float here too (the exit itself is the same `jmp` or `call` for every type).  Returns its size, 0 = no float"""
++        T = set()
++        for s in R:
++            e = s.e.a[1]
++            D = list(e.d or ()) if e.op == "r" else []
++            if not D or any(d is UND or d.entry is not None or d.st is None or d.st.e.op != "call" or not isinstance(d.st.e.x.get("t"), int) for d in D):
++                return 0
++            T |= {d.st.e.x["t"] for d in D}
++        import rctruth
++        n = set()
++        for t in T:
++            if t not in Lift.RESULT:
++                Lift.RESULT[t] = 0                               # (a function that calls itself)
++                try:
++                    if 0 < rctruth.size_of("0x%x" % t) <= 2000:
++                        r = Lift("0x%x" % t, {}).ret
++                        Lift.RESULT[t] = r[1] if r and r[0] == 5 else 0
++                except Exception:
++                    pass
++            n.add(Lift.RESULT[t])
++        return n.pop() if len(n) == 1 else 0
+ 
+     def unread(self):
+         """a load nobody reads is there because the field is volatile, and so are the other reads of that field"""
+@@ -3058,6 +3329,9 @@
+                     continue
+                 if U or self.fn.sw_ins:
+                     continue
++                if self.opts.get("fabs") != "0" and m.a[0] is None and m.a[1] is None and m.x[2] and self.dec.sem.in_rdata(m.x[2]) and \
++                        self.ins[s.k].mn[:4] in ("movs", "mova") and "xmm" in str(self.ins[s.k].ops[0].reg):
++                    continue                                  # the mask of fabs / a negation, loaded in front of a loop: its readers are written
+                 r = self.ins[s.k].ops[0].reg if self.ins[s.k].ops[0].k == "r" else None
+                 q = next((q for q in S[p + 1:] if q.e is not None and self.effect(q.e)), None)
+                 if r in ARG_G + ARG_X and q is not None and q.e.op == "call":
+@@ -6291,6 +6565,7 @@
+     """statements -> the list format of rcil0.capture"""
+ 
+     def __init__(self, L):
++        self._reals = None
+         self.L = L
+         self.n = 1 << 32
+         self.rows, self.syms, self.labels, self.tls = [], {}, {}, set()
+@@ -6450,6 +6725,20 @@
+             d.update(cls=T[0] or 1, tsize=T[1], size=T[1])
+         return self.gsym[va]
+ 
++    def reals(self):
++        """frame objects of one size that are only read and written as float: `float x; f(&x);`.  A constant goes into such an
++        object through a register (`xorps` / `movss r,[literal]`), into an int as an immediate; and a read of the variable itself
++        is a symbol to the global optimizer, one through a cast pointer is not"""
++        if self._reals is None:
++            C_ = {}
++            for i in self.L.order:
++                for s in self.L.B[i].S:
++                    for n in s.nodes():
++                        if n.op == "m" and n.x[3] is not None:
++                            C_.setdefault(n.x[3], set()).add(n.T[0])
++            self._reals = {o for o, c in C_.items() if c == {5}} if self.L.opts.get("fobj") != "0" else set()
++        return self._reals
++
+     def obj(self, off, T=(6, 0)):
+         """symbol of a place in a frame object"""
+         L = self.L
+@@ -6466,7 +6755,7 @@
+                     n = L.said.get(e) or (max(a) if a else L.objs[e])
+                     a = {n}
+                 one = [T for T in [(0, n)] if n in (1, 2, 4, 8) and a == {n}]
+-                self.osym[e] = self.sym((1, n) if one else (6, n), 4)
++                self.osym[e] = self.sym((5 if e in self.reals() else 1, n) if one else (6, n), 4)
+             b = self.osym[e]
+         d = self.syms[b]
+         if off == e and (T[1] in (0, d["tsize"])):
+@@ -6478,7 +6767,13 @@
+ 
+     def var(self, w):
+         if w not in self.wsym:
+-            self.wsym[w] = self.sym((self.L.cls[w], self.L.size[w]), self.vkind, ptr=w in self.L.ptr)
++            g = self.L.fld.get(w)
++            if g is not None:                                 # a member of a local struct
++                if ("fld", g[0]) not in self.osym:
++                    self.osym["fld", g[0]] = self.sym((6, g[2]), 4)
++                self.wsym[w] = self.sym((self.L.cls[w], self.L.size[w]), 4, base=self.osym["fld", g[0]], off=g[1])
++            else:
++                self.wsym[w] = self.sym((self.L.cls[w], self.L.size[w]), self.vkind, ptr=w in self.L.ptr)
+         return self.wsym[w]
+ 
+     def leaf(self, n):
+@@ -6645,7 +6940,10 @@
+                 raise Unsupported("jump on " + c.op)
+             q = self.oper(c, c.T)
+             back = s.x in self.L.order[:a + 1]
+-            r = self.row(0x546, kind=0x11, src=[self.lf(4, (0, 0), label=s.x), q], cc=c.x | (0x20 if back else 0))
++            neg = back
++            if c.T[0] == 5 and c.x > 2 and not self.L.fast and self.L.opts.get("fcmp") != "0":
++                neg = c.x in (4, 6)                           # ja, jae: a jump an unordered result does not take
++            r = self.row(0x546, kind=0x11, src=[self.lf(4, (0, 0), label=s.x), q], cc=c.x | (0x20 if neg else 0))
+             if back and self.rotated(i, s):
+                 r["fl"] |= 0x80
+         elif s.kind == "ret":
+@@ -6887,6 +7185,12 @@
+     for k, v in (("plain", L.plains), ("prior", L.priors), ("byte", L.bytes1), ("vol", L.volst), ("rank", L.ranks), ("early", L.early() is not None), ("zero", L.zeros)):
+         if v:                                                 # rules that are right nearly always
+             A[k] = ("", "0")
++    if L.dec.xlefts:                                          # floats that lie in argument registers with a reader of their own
++        A["xleft"] = ("", "1", "0")
++    if L.splits or L.splits2:                                 # a value computed on both sides of a conditional move
++        A["split"] = ("",) + ("1",) * (L.splits > 0) + ("2",) * (L.splits2 > 0)
++    if L.vecs or L.vecs1:                                     # the operators of points and vectors, each with a result object
++        A["vec"] = ("",) + tuple(v for v in ("-",) + ("1",) * (L.vecs > 0) + ("2", "3") * (L.vecs1 > 0) if v != L.vauto)
+     if L.sinks:
+         A["sink"] = ("", "1", "0")
+     if L.retbytes:
+--- rc/rcpoint.py
++++ rc/rcpoint.py
+@@ -0,0 +1,497 @@
++"""rcpoint: float code on points and vectors (NiPoint2 / NiPoint3 / colours).
++
++`r = a + b - c` on such a class runs operator by operator: every operator returns an object, its members are set in the order
++x, y, z, and the next operator reads them.  To the compiler the members are symbols with one base symbol: definitions and uses
++are counted there (GoptSingleUseCopyProp 1010c770, GoptSingleUseCpropDef 101a7ba0), so no member is ever put into its reader
++as a scalar of its own would be.  The lifted text has the scalars; this pass finds the values of one form whose places in
++memory lie 4 bytes apart and writes the operators back:
++
++    three stores (or three products of one sum) of one form   ->  one struct variable per inner operator, set x, y, z
++    a load of a component that several readers share           ->  the member read again by every reader
++    a component that is stored and read further on            ->  the member it was stored in is read again
++
++An operator stands where the first load of its own stands; the stores of the result stand together where the first one stood."""
++import itertools
++
++from rclow import N, St
++
++F4 = (5, 4)
++ADD, MUL = 0x52c, 0x52e
++
++
++def place(m):
++    """(what the place is relative to, distance in bytes)"""
++    s, d, va, so = m.x
++    a = tuple(repr(c) if c is not None else "" for c in m.a)
++    return (a, s, bool(va), so is not None), d + (va or 0) + (so or 0)
++
++
++def again(s):
++    t = St(s.kind, s.d.copy() if s.kind == "store" else s.d, s.e.copy() if s.e is not None else None, s.k, s.x)
++    t.alt = s.alt
++    return t
++
++
++class Does:
++    """what a list of statements does, whatever the order of the statements that do not depend on each other: the values are
++    numbered, a store or a load knows the stores in front of it that may hit its place"""
++
++    def __init__(self, L):
++        self.L, self.ids = L, {}
++
++    def id(self, *t):
++        return self.ids.setdefault(t, len(self.ids))
++
++    def of(self, S):
++        """(stores, effects and branches in their order, {variable: value})"""
++        env, mem, st, seq = {}, [], [], []
++
++        def hits(m):
++            return [t for t in mem if t[0] is None or (t[0].x[3] is None) == (m.x[3] is None) and self.L.alias(t[0], m)]
++
++        def ev(n):
++            if n is None:
++                return None
++            if n.op == "r":
++                return env.get(n.x, self.id("w", n.x))
++            a = [ev(c) for c in n.a]
++            if n.op == "m":
++                h = hits(n)
++                if h and h[-1][1] == (tuple(a), n.x, n.T[1]):
++                    return h[-1][2]
++                return self.id("m", tuple(a), n.x, n.T, tuple(sorted(t[3] for t in h)))
++            if n.op == "b" and n.x in (ADD, MUL):
++                a.sort()
++            return self.id(n.op, n.T, repr(n.x), tuple(a))
++        for s in S:
++            e = ev(s.e)
++            eff = s.e is not None and self.L.effect(s.e)
++            if s.kind == "store":
++                k = (tuple(ev(c) for c in s.d.a), s.d.x, s.d.T[1])
++                t = self.id("st", k, e, tuple(sorted(t[3] for t in hits(s.d))))
++                mem.append((s.d, k, e, t))
++                st.append(t)
++            elif s.kind != "def" or eff:
++                seq.append((s.kind, e))
++            if eff:
++                e = self.id("eff", len(seq), e)
++                mem.append((None, None, None, e))
++            if s.kind == "def":
++                env[s.d] = e
++        return sorted(st), seq, env
++
++
++class Vec:
++    def __init__(self, L, i, make):                           # make: "" = only look
++        self.L, self.i, self.make, self.S = L, i, make, L.B[i].S
++        self.one, self.src, self.held = {}, {}, []
++        for p, s in enumerate(self.S):
++            if s.kind == "def" and s.e.T == F4 and len(L.dfn.get(s.d, ())) == 1 and s.d not in L.pweb and not L.effect(s.e):
++                self.one[s.d] = (p, s)
++        self.new, self.gone, self.temp, self.rep, self.n = [], set(), {}, {}, 0
++        if make:                                              # the statements as they were
++            self.does = Does(L)
++            self.was = self.does.of(self.S)
++            self.keep = {j: [again(s) for s in L.B[j].S] for j in L.order}
++
++    def object(self, m):
++        """(the object a place belongs to, distance): the frame holds many objects"""
++        k, d = place(m)
++        return (k, self.L.inobj(d) if k[3] else None), d
++
++    # ---- what the values are made from
++    def stable(self, e, p, q):
++        """does nothing between the statements p and q change what e reads?  (a local object is no place a pointer of the
++        function leads to)"""
++        rd = {n.x for n in e.walk() if n.op == "r"}
++        ms = [n for n in e.walk() if n.op == "m"]
++        for s in self.S[p + 1:q]:
++            if s.kind == "def" and s.d in rd:
++                return False
++            if ms and s.kind == "store" and any((s.d.x[3] is None) == (m.x[3] is None) and self.L.alias(s.d, m) for m in ms):
++                return False
++            if ms and s.e is not None and self.L.effect(s.e):
++                return False
++        return True
++
++    def full(self, n, q, deep=0):
++        """the expression n at statement q with the values of this block put in"""
++        if n is None:
++            return None
++        if n.op == "r" and n.x in self.one and deep < 12:
++            p, s = self.one[n.x]
++            if p < q and self.stable(s.e, p, q):
++                m = self.full(s.e, q, deep + 1)
++                self.src.setdefault(id(m), []).append(n.x)
++                return m
++        m = N(n.op, [self.full(c, q, deep) for c in n.a], n.T, n.x)
++        m.d = n.d
++        self.held.append(m)
++        return m
++
++    def turned(self, n):
++        m = N(n.op, n.a[::-1], n.T, n.x)
++        self.held.append(m)
++        self.src[id(m)] = self.src.get(id(n), [])
++        return m
++
++    def vec(self, a):
++        """components of one form -> (kind, nodes, operands), None = they are not"""
++        x, R = a[0], [repr(n) for n in a]
++        if all(r == R[0] for r in R):
++            return ("same", a)
++        if any(n is None or n.op != x.op or n.T != x.T or len(n.a) != len(x.a) for n in a):
++            return None
++        if x.op == "m":
++            P = [place(n) for n in a]
++            return ("mem", a) if all(k == P[0][0] and d == P[0][1] + 4 * j for j, (k, d) in enumerate(P)) else None
++        if x.op == "r":
++            t = tuple(n.x for n in a)
++            return ("regs", a) if len(set(R)) == len(R) and x.T == F4 and all(self.L.vweb.get(w, (t, j)) == (t, j) for j, w in enumerate(t)) else None
++        if x.op not in ("b", "u", "cv") or any(n.x != x.x for n in a):
++            return None
++        ways = [a]
++        if x.op == "b" and x.x in (ADD, MUL):
++            ways = [[x] + [self.turned(n) if b else n for n, b in zip(a[1:], B)] for B in itertools.product((0, 1), repeat=len(a) - 1)]
++        for w in ways:
++            ch = [self.vec([n.a[k] for n in w]) for k in range(len(x.a))]
++            if all(ch):
++                return ("op", w, ch)
++        return None
++
++    def fine(self, v):
++        """every variable is one component of one vector"""
++        seen = {}
++
++        def go(v):
++            if v[0] == "regs":
++                return all(seen.setdefault(n.x, (tuple(m.x for m in v[1]), j)) == (tuple(m.x for m in v[1]), j) for j, n in enumerate(v[1]))
++            return all(map(go, v[2])) if v[0] == "op" else True
++        return go(v)
++
++    @staticmethod
++    def leaves(v):
++        return [x for c in v[2] for x in Vec.leaves(c)] if v[0] == "op" else [v]
++
++    @staticmethod
++    def inner(v):
++        """operators below the first one"""
++        return sum((c[0] == "op") + Vec.inner(c) for c in v[2]) if v[0] == "op" else 0
++
++    # ---- the operators written back
++    def bound(self, e, q):
++        """the last statement in front of q that sets a variable of e"""
++        rd = {n.x for n in e.walk() if n.op == "r"}
++        return max([p for p, s in enumerate(self.S[:q]) if s.kind == "def" and s.d in rd] +
++                   [t[1] for t in self.temp.values() if rd & set(t[0])], default=-1)
++
++    def build(self, v, q, root):
++        """the nodes that give the components of v at statement q"""
++        a = v[1]
++        if v[0] != "op":
++            if v[0] == "mem":
++                for n in a:
++                    for w in self.src.get(id(n), ()):
++                        self.rep[w] = ("mem", n)
++            if v[0] == "regs":                                # a vector that is set in another block, or in several
++                t = tuple(n.x for n in a)
++                self.L.vweb.update({w: (t, j) for j, w in enumerate(t)})
++            if v[0] == "same":
++                return [self.scalar(n) for n in a]
++            return [n.copy() for n in a]
++        ch = [self.build(c, q, False) for c in v[2]]
++        new = [N(a[k].op, [c[k] for c in ch], a[k].T, a[k].x) for k in range(len(a))]
++        if root or self.make == "3" and not any(len(self.L.use.get(w, ())) > 1 for n in a for w in self.src.get(id(n), ())):
++            return new
++        key = tuple(map(repr, new))
++        if key not in self.temp:
++            own = [self.one[w][0] for c in v[2] if c[0] == "mem" for n in c[1] for w in self.src.get(id(n), ())] or \
++                [self.one[w][0] for n in a for w in self.src.get(id(n), ())]
++            p = max([min(own, default=q)] + [self.bound(e, q) for e in new])
++            W = [self.L.new(F4) for _ in a]
++            for k, w in enumerate(W):
++                self.L.fld[w] = (self.L.vecg, 4 * k, 4 * len(W))
++                self.put(p, St("def", w, new[k], self.S[min(p, len(self.S) - 1)].k))
++            self.L.vecg += 1
++            self.temp[key] = (W, p)
++        W = self.temp[key][0]
++        for k, n in enumerate(a):
++            for w in self.src.get(id(n), ()):
++                self.rep[w] = ("var", W[k])
++        return [N("r", (), F4, w) for w in W]
++
++    def scalar(self, n):
++        """a factor all components share: the variable it stood in stays one"""
++        for w in self.src.get(id(n), ())[::-1]:
++            if len(self.L.use.get(w, ())) > 1:
++                return N("r", (), n.T, w)
++        return N(n.op, [self.scalar(c) if c is not None else None for c in n.a], n.T, n.x)
++
++    def put(self, p, s):
++        self.n += 1
++        self.new.append(((p, 1, self.n), s))
++
++    # ---- where the vectors are
++    def stores(self):
++        """[(statement numbers, vec)] of neighbouring floats of one form that are stored next to each other"""
++        G = {}
++        for q, s in enumerate(self.S):
++            if s.kind == "store" and s.d.T[1] == 4 and s.e.T == F4:
++                k, d = place(s.d)
++                G.setdefault(k, {}).setdefault(d, q)          # (the first store there)
++        out = []
++        for k, D in G.items():
++            left = sorted(D)
++            while left:
++                d = left[0]
++                run = [d]
++                while run[-1] + 4 in D:
++                    run.append(run[-1] + 4)
++                hit = None
++                for n in (3, 4, 2):
++                    if len(run) >= n and (n != 2 or len(run) != 3):
++                        Q = [D[x] for x in run[:n]]
++                        v = self.vec([self.full(self.S[q].e, q) for q in Q])
++                        if v and v[0] in ("op", "mem") and self.fine(v) and any(c[0] in ("mem", "regs") for c in self.leaves(v)):
++                            hit = (Q, v)
++                            break
++                if hit:
++                    out.append(hit)
++                    left = [x for x in left if x not in run[:len(hit[0])]]
++                else:
++                    left = left[1:]
++        return out
++
++    def sums(self):
++        """[(statement number, term nodes, vec)]: sums with two to four products of one form"""
++        out = []
++        for q, s in enumerate(self.S):
++            if s.e is None:
++                continue
++            below = set()
++            for n in s.e.walk():
++                if n.op != "b" or n.x != ADD or n.T != F4 or id(n) in below:
++                    continue
++                T, todo = [], [n]
++                while todo:
++                    m = todo.pop()
++                    if m.op == "b" and m.x == ADD and m.T == F4:
++                        below.add(id(m))
++                        todo += m.a[::-1]
++                    else:
++                        T.append(m)
++                M = [(t, self.full(t, q)) for t in T]
++                M = [(t, e) for t, e in M if e.op == "b" and e.x == MUL and e.T == F4]
++                hit = None
++                for k in (3, 2) if len(M) < 7 else ():
++                    for P in itertools.permutations(M, k):
++                        v = self.vec([e for _t, e in P])
++                        if v and v[0] == "op" and self.fine(v) and (any(c[0] == "mem" for c in self.leaves(v)) or self.known(v)):
++                            hit = (q, [t for t, _e in P], v)
++                            break
++                    if hit:
++                        break
++                if hit:
++                    out.append(hit)
++        return out
++
++    def known(self, v):
++        """x * x + y * y + z * z of variables: is their order that of places in memory where they are set?"""
++        for c in self.leaves(v):
++            t = tuple(n.x for n in c[1]) if c[0] == "regs" else ()
++            if t and t[0] in self.L.vweb:
++                return True
++            for i in {i for w in t[:1] for i, _p, _s in self.L.dfn.get(w, ())}:
++                V = Vec(self.L, i, "")
++                Q = V.where(t)
++                e = Q and V.vec([V.full(V.S[q].e, q) for q in Q])
++                if e and e[0] != "same" and any(x[0] == "mem" for x in V.leaves(e)):
++                    return True
++        return False
++
++    def where(self, t):
++        """the statements of this block that set the variables t, None when one is set twice here or not at all"""
++        Q = [[p for p, s in enumerate(self.S) if s.kind == "def" and s.d == w] for w in t]
++        return [q[0] for q in Q] if all(len(q) == 1 for q in Q) else None
++
++    def sets(self, t):
++        """the members of the vector variable t are set in the order x, y, z"""
++        Q = self.where(t)
++        if Q is None:
++            return False
++        full = [self.full(self.S[q].e, q) for q in Q]
++        v = self.vec(full)
++        if not v or v[0] in ("same", "regs") or not self.fine(v):
++            v = ("one", [self.S[q].e for q in Q])
++        lo, hi = min(Q), max(Q)
++        for p in (lo, hi):                                    # as early as the first, else as late as the last of them
++            if not any(n.op == "r" and n.x in t and r not in Q for r in range(min(p, lo), hi + (p == hi)) for n in self.S[r].nodes()):
++                break
++        else:
++            return False
++        new = v[1] if v[0] == "one" else self.build(v, p, True)
++        p = max([p] + [self.bound(e, p) for e in new])
++        for w, q, e in zip(t, Q, new):
++            self.gone.add(q)
++            self.put(p, St("def", w, e, self.S[q].k))
++        self.finish()
++        return True
++
++    # ---- all together
++    def finish(self):
++        """the statements in their new order, the readers of the values that are gone"""
++        L, i = self.L, self.i
++        for w, (kind, x) in self.rep.items():
++            p = self.one[w][0]
++            for j, q, s, n in L.use.get(w, []):
++                if n.op != "r":                               # it reads the place of the stored component now
++                    continue
++                if kind == "var":
++                    n.x = x
++                elif j == i and self.stable(x, p, q):
++                    n.set(x.copy())
++        L.B[i].S[:] = [s for _k, s in sorted([((p, 0, 0), s) for p, s in enumerate(self.S) if p not in self.gone] + self.new, key=lambda t: t[0])]
++        L.scan()
++        st, seq, env = self.does.of(L.B[i].S)
++        if (st, seq) != self.was[:2] or any(env.get(w) != v for w, v in self.was[2].items() if L.use.get(w) and any(j != i for j, _p, _s, _n in L.use[w])) or \
++                any(env.get(x) != self.was[2].get(w) for w, (kind, x) in self.rep.items() if kind == "var"):
++            for j, K in self.keep.items():                    # something was taken across a statement it depends on
++                L.B[j].S[:] = K
++            L.vecbad += 1
++            L.scan()
++            return
++        L.dead()
++
++    def run(self):
++        A = self.stores()
++        B = [h for h in A if self.inner(h[1]) or h[1][0] == "op" and     # an operator whose result another one reads
++             (self.make in ("2", "3") or any(c[0] == "regs" for c in self.leaves(h[1])))]
++        self.L.vecs1 += sum(h[1][0] == "op" for h in A)
++        self.L.vecn = max([self.L.vecn] + [len(h[0]) for h in A if h[1][0] == "op"])
++        W = {w for h in B for c in self.leaves(h[1]) if c[0] == "mem" for n in c[1] for w in self.src.get(id(n), ())}
++        if not B:
++            return self.dots()
++        if self.make:
++            A = [h for h in A if h[1][0] == "op" or any(w in W for n in h[1][1] for w in self.src.get(id(n), ()))]
++            last = {}
++            for p, Q, v in self.ordered(A + self.others(A)):
++                if v[0] == "one":
++                    if v[2] is not None:                      # the load that was only made for this store
++                        self.back(v[2], self.S[Q[0]].d, Q[0])
++                        self.gone.add(self.one[v[2]][0])
++                    new = v[1]
++                else:
++                    new = self.build(v, p, self.make != "2" or v[0] != "op")
++                k = self.object(self.S[Q[0]].d)[0]
++                p = last[k] = max([p, last.get(k, -1)] + [self.bound(e, max(Q)) for e in new])
++                for q, e in zip(Q, new):
++                    s = self.S[q]
++                    self.gone.add(q)
++                    if s.e.op == "r" and s.e.x in self.one and v[0] == "op":
++                        self.back(s.e.x, s.d, q)
++                    self.put(p, St("store", s.d, e, s.k, s.x))
++            self.finish()
++            L = self.L
++            L.scan()
++            Vec(L, self.i, self.make).dots()
++        return len(B)
++
++    def ordered(self, A):
++        """[(position, statement numbers, vec)]: the members of one object are set in the order of their places; when a place is
++        set twice the vectors alone are put together, where their first store stood"""
++        G, out = {}, []
++        for Q, v in A:
++            k, d = self.object(self.S[Q[0]].d)
++            G.setdefault(k, []).append((d, Q, v))
++        for M in G.values():
++            M.sort(key=lambda t: t[0])
++            if any(a[0] + sum(self.S[q].d.T[1] for q in a[1]) > b[0] for a, b in zip(M, M[1:])):
++                out += [(min(Q), Q, v) for _d, Q, v in M if v[0] != "one"]
++                continue
++            for j, (_d, Q, v) in enumerate(M):
++                out.append((min(q for _e, R, _v in M[j:] for q in R), Q, v))
++        return sorted(out, key=lambda t: t[0])
++
++    def others(self, A):
++        """the other stores into the objects the vectors go to: values that were only loaded for them are loaded there, and who
++        reads such a value further on reads the member"""
++        K, done, out = {self.object(self.S[Q[0]].d)[0] for Q, _v in A}, {q for Q, _v in A for q in Q}, []
++        for q, s in enumerate(self.S):
++            if s.kind == "store" and q not in done and self.object(s.d)[0] in K:
++                e, w = s.e, None
++                if e.op == "r" and e.x in self.one and self.one[e.x][0] < q and self.one[e.x][1].e.op == "m" and \
++                        self.stable(self.one[e.x][1].e, self.one[e.x][0], q) and \
++                        all(n is e or j == self.i and r > q and self.stable(s.d, q, r) for j, r, _s, n in self.L.use.get(e.x, ())):
++                    w = e.x
++                    e = self.one[w][1].e.copy()
++                out.append(([q], ("one", [e], w)))
++        return out
++
++    def back(self, w, m, q):
++        """readers of a stored component read it from the place it was stored in"""
++        for j, r, _s, n in self.L.use.get(w, []):
++            if j == self.i and r > q and self.stable(m, q, r):
++                n.set(N("m", [c.copy() if c is not None else None for c in m.a], F4, m.x))
++
++    def dots(self):
++        D = [h for h in self.sums() if self.inner(h[2]) or any(c[0] == "regs" for c in self.leaves(h[2]))]
++        if self.make and D:
++            for q, T, v in D:
++                for t, e in zip(T, self.build(v, q, True)):
++                    t.set(e)
++            self.finish()
++        return len(D)
++
++
++def variables(L, how):
++    """the vectors that live from block to block: three variables become the members of one struct, and every place that sets
++    them sets them in the order x, y, z"""
++    done = set()
++    while True:
++        t = next((t for t, _j in L.vweb.values() if t not in done), None)
++        if t is None:
++            return
++        done.add(t)
++        D = [L.dfn.get(w, ()) for w in t]
++        if not all(D) or any(w in L.pweb for w in t) or any(s.kind != "def" for d in D for _i, _p, s in d) or \
++                len({tuple(sorted(i for i, _p, _s in d)) for d in D}) > 1:
++            continue
++        for k, w in enumerate(t):
++            L.fld[w] = (L.vecg, 4 * k, 4 * len(t))
++        L.vecg += 1
++        for i in sorted({i for i, _p, _s in D[0]}):
++            Vec(L, i, how).sets(t)
++            L.scan()
++
++
++def choose(L, how):
++    """count the places, then write them as asked for.  "" = the form most functions have: a result that is one operator is an
++    object copied to its place ("2"), a result of several operators is built in its place from one object per inner operator ("1"),
++    of sums of products with an inner operator only what several read ("3"); two neighbouring floats alone prove nothing ("-")"""
++    n, m = vectors(L, "-"), L.vecs1
++    L.vauto = ("3" if n else "-") if not m else "-" if L.vecn < 3 else "1" if n else "2"
++    how = how or L.vauto
++    if how != "-" and (n or m):
++        vectors(L, how)
++    L.vecs1 = m
++    return n
++
++
++def vectors(L, how):
++    """how "-": only count the places; "1": write the operators back; "2": the result is an object of its own too, copied to its
++    place afterwards (`p = a + b;` against `NiPoint3 p(a + b)`); "3": only values with several readers are objects"""
++    how = "" if how == "-" else how
++    n = L.vecs1 = L.vecn = L.vecbad = 0
++    L.vweb = {}                                               # variable -> (the variables of its vector, component)
++    L.scan()
++    L.vecg = 1 + max([g for g, _o, _n in L.fld.values()], default=-1)
++    for i in L.order[::-1]:                                   # (what a later block reads names the vectors of an earlier one)
++        S = L.B[i].S
++        if sum(s.kind == "store" and s.e is not None and s.e.T == F4 for s in S) >= 2 or \
++                any(s.e is not None and sum(m.op == "b" and m.x == MUL and m.T == F4 for m in s.e.walk()) > 1 for s in S):
++            n += Vec(L, i, how).run() or 0
++            L.scan()
++    if how:
++        variables(L, how)
++        L.scan()
++    return n

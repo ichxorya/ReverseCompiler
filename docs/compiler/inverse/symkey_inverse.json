@@ -1,0 +1,68 @@
+{
+  "compiler": "cl 17.00.61030 x86_amd64 (c2.dll)",
+  "source_decomp": [
+    "local/c2decomp/fn/10093a80_SymAllocPool.c",
+    "local/c2decomp/fn/100a8c60_SymAlloc.c",
+    "local/c2decomp/fn/10116a60_newsym.c",
+    "local/c1decomp/fn/100e19d0_stoil.c"
+  ],
+  "architecture": {
+    "pool_size_bytes": "0xc8c (0x0c header + 32 * 100-byte tagSYM)",
+    "slots_per_pool": 32,
+    "key_offset_in_tagSYM": "0x20",
+    "shared_key_counter": "tls[0x11534][0] (incremented sequentially 0..31 on every SymAllocPool call)",
+    "note": "Verified against actual VC17 x86_amd64 binary jump table in local/c2decomp/bin/c2.dll (Codex #3571): Ghidra's switch labels are dispatch indices, not raw tagSYM kind enums. There are 5 active pools.",
+    "pool_kinds": {
+      "tmp": {
+        "raw_kinds": [0, 1, 2, 3, 6],
+        "active_pool_offset": "+0x24",
+        "freelist_offset": "+0x2c",
+        "role": "temporary symbols"
+      },
+      "frame": {
+        "raw_kinds": [4, 5, 13],
+        "active_pool_offset": "+0x18",
+        "freelist_offset": "+0x30",
+        "live_bv_offset": "+0x40",
+        "role": "frame / local / param symbols"
+      },
+      "glob": {
+        "raw_kinds": [7, 8],
+        "active_pool_offset": "+0x1c",
+        "freelist_offset": "+0x34",
+        "live_bv_offset": "+0x44",
+        "role": "global / static symbols"
+      },
+      "other": {
+        "raw_kinds": [9, 10, 11],
+        "active_pool_offset": "+0x28",
+        "freelist_offset": "+0x38",
+        "role": "other / auxiliary symbols"
+      },
+      "hash": {
+        "raw_kinds": [15],
+        "active_pool_offset": "+0x20",
+        "freelist_offset": null,
+        "role": "hash / value-number symbols (no freelist pop in SymAlloc hash branch)"
+      }
+    }
+  },
+  "inverse_rules": [
+    {
+      "id": "SK1_COARSE_32_KEY_STRIDE",
+      "mechanism": "All 4 pool kinds share the single monotonic counter tls[0x11534][0] and draw 32-key blocks via SymAllocPool().",
+      "effect": "Overflowing ANY pool kind by 1 symbol before a target pool allocates a new block shifts all subsequent fresh blocks of EVERY other pool kind by exactly +32 keys.",
+      "empirical_confirmation": "Adding 4 HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATORs on 0x141d85e50 overflowed 2 non-hash pools -> shifted first_hash by exactly +64 (3136 -> 3200), reducing 22->7 linked reversals."
+    },
+    {
+      "id": "SK2_FINE_MOD32_SHIFT",
+      "mechanism": "Within a single pool kind, SymAlloc pops LIFO from its freelist (+0x2c/+0x30/+0x34/+0x38) preserving the recycled symbol's original +0x20 key, or bumps the active pool pointer by +100 bytes (+1 key).",
+      "effect": "To achieve a non-multiple-of-32 shift (+k mod 32) on a frame or hash symbol, the edit must allocate/free k symbols of that SAME pool kind before the target symbol is created (e.g., an extra local/inline-temp in the same function before the target expression for frame keys, or an extra value-numbered subexpression before the target for hash keys)."
+    },
+    {
+      "id": "SK3_FREELIST_KEY_PRESERVATION",
+      "mechanism": "On freelist reuse (lines 58-60 & 123-125 of SymAlloc), c2 saves sym+0x20, memsets the 100-byte tagSYM to 0, and restores sym+0x20.",
+      "effect": "SymFree followed by SymAlloc of the same kind reuses an OLD lower key rather than advancing the bump pointer — explaining non-monotonic key jumps when dead/inlined temps are freed before the target."
+    }
+  ]
+}

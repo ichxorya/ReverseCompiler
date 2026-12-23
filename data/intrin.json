@@ -1,0 +1,7059 @@
+{
+"17": [
+{
+"name": "fabs",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"93": [
+{
+"name": "sqrt",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"111": [
+{
+"name": "cos",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"107": [
+{
+"name": "sin",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"115": [
+{
+"name": "tan",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"131": [
+{
+"name": "atan",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"97": [
+{
+"name": "exp",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"133": [
+{
+"name": "atan2",
+"ret": "double",
+"args": [
+"double",
+"double"
+],
+"const": []
+}
+],
+"101": [
+{
+"name": "log",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"105": [
+{
+"name": "log10",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"24": [
+{
+"name": "fmod",
+"ret": "double",
+"args": [
+"double",
+"double"
+],
+"const": []
+}
+],
+"174": [
+{
+"name": "pow",
+"ret": "double",
+"args": [
+"double",
+"double"
+],
+"const": []
+}
+],
+"195": [
+{
+"name": "ceil",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"196": [
+{
+"name": "floor",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"129": [
+{
+"name": "acos",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"127": [
+{
+"name": "asin",
+"ret": "double",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"230": [
+{
+"name": "sqrtf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"106": [
+{
+"name": "sinf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"110": [
+{
+"name": "cosf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"114": [
+{
+"name": "tanf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"130": [
+{
+"name": "atanf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"132": [
+{
+"name": "atan2f",
+"ret": "float",
+"args": [
+"float",
+"float"
+],
+"const": []
+}
+],
+"96": [
+{
+"name": "expf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"100": [
+{
+"name": "logf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"104": [
+{
+"name": "log10f",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"23": [
+{
+"name": "fmodf",
+"ret": "float",
+"args": [
+"float",
+"float"
+],
+"const": []
+}
+],
+"336": [
+{
+"name": "powf",
+"ret": "float",
+"args": [
+"float",
+"float"
+],
+"const": []
+}
+],
+"232": [
+{
+"name": "floorf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"231": [
+{
+"name": "ceilf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"128": [
+{
+"name": "acosf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"126": [
+{
+"name": "asinf",
+"ret": "float",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"172": [
+{
+"name": "memcpy",
+"ret": "void*",
+"args": [
+"void*",
+"const void*",
+"size_t"
+],
+"const": []
+}
+],
+"173": [
+{
+"name": "memset",
+"ret": "void*",
+"args": [
+"void*",
+"int",
+"size_t"
+],
+"const": []
+}
+],
+"167": [
+{
+"name": "strlen",
+"ret": "size_t",
+"args": [
+"const char*"
+],
+"const": []
+}
+],
+"170": [
+{
+"name": "memcmp",
+"ret": "int",
+"args": [
+"const void*",
+"const void*",
+"size_t"
+],
+"const": []
+}
+],
+"165": [
+{
+"name": "strcmp",
+"ret": "int",
+"args": [
+"const char*",
+"const char*"
+],
+"const": []
+}
+],
+"166": [
+{
+"name": "strcat",
+"ret": "char*",
+"args": [
+"char*",
+"const char*"
+],
+"const": []
+}
+],
+"847": [
+{
+"name": "wcslen",
+"ret": "size_t",
+"args": [
+"const wchar_t*"
+],
+"const": []
+}
+],
+"845": [
+{
+"name": "wcscmp",
+"ret": "int",
+"args": [
+"const wchar_t*",
+"const wchar_t*"
+],
+"const": []
+}
+],
+"15": [
+{
+"name": "abs",
+"ret": "int",
+"args": [
+"int"
+],
+"const": []
+},
+{
+"name": "labs",
+"ret": "long",
+"args": [
+"long"
+],
+"const": []
+}
+],
+"815": [
+{
+"name": "_abs64",
+"ret": "__int64",
+"args": [
+"__int64"
+],
+"const": []
+}
+],
+"159": [
+{
+"name": "_rotl",
+"ret": "unsigned int",
+"args": [
+"unsigned int",
+"int"
+],
+"const": []
+}
+],
+"160": [
+{
+"name": "_rotr",
+"ret": "unsigned int",
+"args": [
+"unsigned int",
+"int"
+],
+"const": []
+}
+],
+"813": [
+{
+"name": "_rotl64",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"int"
+],
+"const": []
+}
+],
+"814": [
+{
+"name": "_rotr64",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"int"
+],
+"const": []
+}
+],
+"839": [
+{
+"name": "_byteswap_ushort",
+"ret": "unsigned short",
+"args": [
+"unsigned short"
+],
+"const": []
+}
+],
+"840": [
+{
+"name": "_byteswap_ulong",
+"ret": "unsigned long",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"841": [
+{
+"name": "_byteswap_uint64",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"216": [
+{
+"name": "_alloca",
+"ret": "void*",
+"args": [
+"size_t"
+],
+"const": []
+}
+],
+"439": [
+{
+"name": "_mm_add_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"438": [
+{
+"name": "_mm_add_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"440": [
+{
+"name": "_mm_sub_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"441": [
+{
+"name": "_mm_sub_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"442": [
+{
+"name": "_mm_mul_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"443": [
+{
+"name": "_mm_mul_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"444": [
+{
+"name": "_mm_div_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"446": [
+{
+"name": "_mm_sqrt_ss",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"445": [
+{
+"name": "_mm_div_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"448": [
+{
+"name": "_mm_rcp_ss",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"447": [
+{
+"name": "_mm_sqrt_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"449": [
+{
+"name": "_mm_rcp_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"450": [
+{
+"name": "_mm_rsqrt_ss",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"451": [
+{
+"name": "_mm_rsqrt_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"452": [
+{
+"name": "_mm_min_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"453": [
+{
+"name": "_mm_min_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"454": [
+{
+"name": "_mm_max_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"455": [
+{
+"name": "_mm_max_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"456": [
+{
+"name": "_mm_and_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"457": [
+{
+"name": "_mm_andnot_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"458": [
+{
+"name": "_mm_or_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"459": [
+{
+"name": "_mm_xor_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"460": [
+{
+"name": "_mm_cmpeq_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"461": [
+{
+"name": "_mm_cmpeq_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"462": [
+{
+"name": "_mm_cmplt_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"463": [
+{
+"name": "_mm_cmplt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"464": [
+{
+"name": "_mm_cmple_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"465": [
+{
+"name": "_mm_cmple_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"466": [
+{
+"name": "_mm_cmpgt_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"467": [
+{
+"name": "_mm_cmpgt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"468": [
+{
+"name": "_mm_cmpge_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"469": [
+{
+"name": "_mm_cmpge_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"470": [
+{
+"name": "_mm_cmpneq_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"471": [
+{
+"name": "_mm_cmpneq_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"472": [
+{
+"name": "_mm_cmpnlt_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"473": [
+{
+"name": "_mm_cmpnlt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"474": [
+{
+"name": "_mm_cmpnle_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"475": [
+{
+"name": "_mm_cmpnle_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"476": [
+{
+"name": "_mm_cmpngt_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"478": [
+{
+"name": "_mm_cmpnge_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"477": [
+{
+"name": "_mm_cmpngt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"479": [
+{
+"name": "_mm_cmpnge_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"480": [
+{
+"name": "_mm_cmpord_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"481": [
+{
+"name": "_mm_cmpord_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"482": [
+{
+"name": "_mm_cmpunord_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"483": [
+{
+"name": "_mm_cmpunord_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"577": [
+{
+"name": "_mm_comieq_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"578": [
+{
+"name": "_mm_comilt_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"579": [
+{
+"name": "_mm_comile_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"580": [
+{
+"name": "_mm_comigt_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"581": [
+{
+"name": "_mm_comige_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"582": [
+{
+"name": "_mm_comineq_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"583": [
+{
+"name": "_mm_ucomieq_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"584": [
+{
+"name": "_mm_ucomilt_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"585": [
+{
+"name": "_mm_ucomile_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"586": [
+{
+"name": "_mm_ucomigt_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"587": [
+{
+"name": "_mm_ucomige_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"588": [
+{
+"name": "_mm_ucomineq_ss",
+"ret": "int",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"484": [
+{
+"name": "_mm_cvt_ss2si",
+"ret": "int",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"486": [
+{
+"name": "_mm_cvtt_ss2si",
+"ret": "int",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"488": [
+{
+"name": "_mm_cvt_si2ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"int"
+],
+"const": []
+}
+],
+"1878": [
+{
+"name": "_mm_cvtss_f32",
+"ret": "float",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"1884": [
+{
+"name": "_mm_cvtss_si64",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"1885": [
+{
+"name": "_mm_cvttss_si64",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"490": [
+{
+"name": "_mm_shuffle_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"unsigned int"
+],
+"const": [
+2
+]
+}
+],
+"1886": [
+{
+"name": "_mm_cvtsi64_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__int64"
+],
+"const": []
+}
+],
+"491": [
+{
+"name": "_mm_unpackhi_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"492": [
+{
+"name": "_mm_unpacklo_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"493": [
+{
+"name": "_mm_loadh_pi",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m64 const*"
+],
+"const": []
+}
+],
+"533": [
+{
+"name": "_mm_movehl_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+},
+{
+"name": "_mm_cvtps_pi16",
+"ret": "__m64",
+"args": [
+"__m128"
+],
+"const": []
+},
+{
+"name": "_mm_cvtps_pi8",
+"ret": "__m64",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"532": [
+{
+"name": "_mm_movelh_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"494": [
+{
+"name": "_mm_storeh_pi",
+"ret": "void",
+"args": [
+"__m64 *",
+"__m128"
+],
+"const": []
+}
+],
+"495": [
+{
+"name": "_mm_loadl_pi",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m64 const*"
+],
+"const": []
+}
+],
+"496": [
+{
+"name": "_mm_storel_pi",
+"ret": "void",
+"args": [
+"__m64 *",
+"__m128"
+],
+"const": []
+}
+],
+"497": [
+{
+"name": "_mm_movemask_ps",
+"ret": "int",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"508": [
+{
+"name": "_mm_set_ss",
+"ret": "__m128",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"509": [
+{
+"name": "_mm_set_ps1",
+"ret": "__m128",
+"args": [
+"float"
+],
+"const": []
+}
+],
+"510": [
+{
+"name": "_mm_set_ps",
+"ret": "__m128",
+"args": [
+"float",
+"float",
+"float",
+"float"
+],
+"const": []
+}
+],
+"511": [
+{
+"name": "_mm_setr_ps",
+"ret": "__m128",
+"args": [
+"float",
+"float",
+"float",
+"float"
+],
+"const": []
+}
+],
+"512": [
+{
+"name": "_mm_setzero_ps",
+"ret": "__m128",
+"args": [],
+"const": []
+}
+],
+"513": [
+{
+"name": "_mm_load_ss",
+"ret": "__m128",
+"args": [
+"float const*"
+],
+"const": []
+}
+],
+"514": [
+{
+"name": "_mm_load_ps1",
+"ret": "__m128",
+"args": [
+"float const*"
+],
+"const": []
+}
+],
+"515": [
+{
+"name": "_mm_load_ps",
+"ret": "__m128",
+"args": [
+"float const*"
+],
+"const": []
+}
+],
+"516": [
+{
+"name": "_mm_loadr_ps",
+"ret": "__m128",
+"args": [
+"float const*"
+],
+"const": []
+}
+],
+"517": [
+{
+"name": "_mm_loadu_ps",
+"ret": "__m128",
+"args": [
+"float const*"
+],
+"const": []
+}
+],
+"518": [
+{
+"name": "_mm_store_ss",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"const": []
+}
+],
+"519": [
+{
+"name": "_mm_store_ps1",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"const": []
+}
+],
+"520": [
+{
+"name": "_mm_store_ps",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"const": []
+}
+],
+"521": [
+{
+"name": "_mm_storer_ps",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"const": []
+}
+],
+"522": [
+{
+"name": "_mm_storeu_ps",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"const": []
+}
+],
+"523": [
+{
+"name": "_mm_prefetch",
+"ret": "void",
+"args": [
+"char const*",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"525": [
+{
+"name": "_mm_stream_ps",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"const": []
+}
+],
+"599": [
+{
+"name": "_mm_move_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"526": [
+{
+"name": "_mm_sfence",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"527": [
+{
+"name": "_mm_getcsr",
+"ret": "unsigned int",
+"args": [],
+"const": []
+}
+],
+"528": [
+{
+"name": "_mm_setcsr",
+"ret": "void",
+"args": [
+"unsigned int"
+],
+"const": []
+}
+],
+"602": [
+{
+"name": "_mm_add_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"603": [
+{
+"name": "_mm_add_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"614": [
+{
+"name": "_mm_sub_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"615": [
+{
+"name": "_mm_sub_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"610": [
+{
+"name": "_mm_mul_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"612": [
+{
+"name": "_mm_sqrt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"611": [
+{
+"name": "_mm_mul_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"613": [
+{
+"name": "_mm_sqrt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"604": [
+{
+"name": "_mm_div_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"608": [
+{
+"name": "_mm_min_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"605": [
+{
+"name": "_mm_div_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"609": [
+{
+"name": "_mm_min_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"606": [
+{
+"name": "_mm_max_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"607": [
+{
+"name": "_mm_max_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"617": [
+{
+"name": "_mm_and_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"616": [
+{
+"name": "_mm_andnot_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"618": [
+{
+"name": "_mm_or_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"619": [
+{
+"name": "_mm_xor_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"632": [
+{
+"name": "_mm_cmpeq_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"620": [
+{
+"name": "_mm_cmpeq_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"633": [
+{
+"name": "_mm_cmplt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"621": [
+{
+"name": "_mm_cmplt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"634": [
+{
+"name": "_mm_cmple_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"622": [
+{
+"name": "_mm_cmple_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"635": [
+{
+"name": "_mm_cmpgt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"623": [
+{
+"name": "_mm_cmpgt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"636": [
+{
+"name": "_mm_cmpge_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"624": [
+{
+"name": "_mm_cmpge_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"639": [
+{
+"name": "_mm_cmpneq_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"627": [
+{
+"name": "_mm_cmpneq_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"640": [
+{
+"name": "_mm_cmpnlt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"628": [
+{
+"name": "_mm_cmpnlt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"641": [
+{
+"name": "_mm_cmpnle_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"629": [
+{
+"name": "_mm_cmpnle_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"642": [
+{
+"name": "_mm_cmpngt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"630": [
+{
+"name": "_mm_cmpngt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"643": [
+{
+"name": "_mm_cmpnge_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"631": [
+{
+"name": "_mm_cmpnge_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"625": [
+{
+"name": "_mm_cmpord_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"637": [
+{
+"name": "_mm_cmpord_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"626": [
+{
+"name": "_mm_cmpunord_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"638": [
+{
+"name": "_mm_cmpunord_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"644": [
+{
+"name": "_mm_comieq_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"645": [
+{
+"name": "_mm_comilt_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"646": [
+{
+"name": "_mm_comile_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"647": [
+{
+"name": "_mm_comigt_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"648": [
+{
+"name": "_mm_comige_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"649": [
+{
+"name": "_mm_comineq_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"650": [
+{
+"name": "_mm_ucomieq_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"651": [
+{
+"name": "_mm_ucomilt_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"652": [
+{
+"name": "_mm_ucomile_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"653": [
+{
+"name": "_mm_ucomigt_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"654": [
+{
+"name": "_mm_ucomige_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"655": [
+{
+"name": "_mm_ucomineq_sd",
+"ret": "int",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"658": [
+{
+"name": "_mm_cvtepi32_pd",
+"ret": "__m128d",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"659": [
+{
+"name": "_mm_cvtpd_epi32",
+"ret": "__m128i",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"664": [
+{
+"name": "_mm_cvttpd_epi32",
+"ret": "__m128i",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"666": [
+{
+"name": "_mm_cvtepi32_ps",
+"ret": "__m128",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"667": [
+{
+"name": "_mm_cvtps_epi32",
+"ret": "__m128i",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"668": [
+{
+"name": "_mm_cvttps_epi32",
+"ret": "__m128i",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"657": [
+{
+"name": "_mm_cvtps_pd",
+"ret": "__m128d",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"656": [
+{
+"name": "_mm_cvtpd_ps",
+"ret": "__m128",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"661": [
+{
+"name": "_mm_cvtsd_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128d"
+],
+"const": []
+}
+],
+"663": [
+{
+"name": "_mm_cvtss_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128"
+],
+"const": []
+}
+],
+"660": [
+{
+"name": "_mm_cvtsd_si32",
+"ret": "int",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"665": [
+{
+"name": "_mm_cvttsd_si32",
+"ret": "int",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"662": [
+{
+"name": "_mm_cvtsi32_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"int"
+],
+"const": []
+}
+],
+"672": [
+{
+"name": "_mm_unpackhi_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"674": [
+{
+"name": "_mm_movemask_pd",
+"ret": "int",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"673": [
+{
+"name": "_mm_unpacklo_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"675": [
+{
+"name": "_mm_shuffle_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"int"
+],
+"const": [
+2
+]
+}
+],
+"676": [
+{
+"name": "_mm_load_pd",
+"ret": "__m128d",
+"args": [
+"double const*"
+],
+"const": []
+}
+],
+"677": [
+{
+"name": "_mm_load1_pd",
+"ret": "__m128d",
+"args": [
+"double const*"
+],
+"const": []
+}
+],
+"678": [
+{
+"name": "_mm_loadr_pd",
+"ret": "__m128d",
+"args": [
+"double const*"
+],
+"const": []
+}
+],
+"679": [
+{
+"name": "_mm_loadu_pd",
+"ret": "__m128d",
+"args": [
+"double const*"
+],
+"const": []
+}
+],
+"680": [
+{
+"name": "_mm_load_sd",
+"ret": "__m128d",
+"args": [
+"double const*"
+],
+"const": []
+}
+],
+"681": [
+{
+"name": "_mm_loadh_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"double const*"
+],
+"const": []
+}
+],
+"682": [
+{
+"name": "_mm_loadl_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"double const*"
+],
+"const": []
+}
+],
+"683": [
+{
+"name": "_mm_set_sd",
+"ret": "__m128d",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"684": [
+{
+"name": "_mm_set1_pd",
+"ret": "__m128d",
+"args": [
+"double"
+],
+"const": []
+}
+],
+"685": [
+{
+"name": "_mm_set_pd",
+"ret": "__m128d",
+"args": [
+"double",
+"double"
+],
+"const": []
+}
+],
+"686": [
+{
+"name": "_mm_setr_pd",
+"ret": "__m128d",
+"args": [
+"double",
+"double"
+],
+"const": []
+}
+],
+"687": [
+{
+"name": "_mm_setzero_pd",
+"ret": "__m128d",
+"args": [],
+"const": []
+}
+],
+"688": [
+{
+"name": "_mm_move_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"689": [
+{
+"name": "_mm_store_sd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"690": [
+{
+"name": "_mm_store1_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"691": [
+{
+"name": "_mm_store_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"692": [
+{
+"name": "_mm_storeu_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"693": [
+{
+"name": "_mm_storer_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"694": [
+{
+"name": "_mm_storeh_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"695": [
+{
+"name": "_mm_storel_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"696": [
+{
+"name": "_mm_add_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"697": [
+{
+"name": "_mm_add_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"698": [
+{
+"name": "_mm_add_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"700": [
+{
+"name": "_mm_add_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"701": [
+{
+"name": "_mm_adds_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"702": [
+{
+"name": "_mm_adds_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"703": [
+{
+"name": "_mm_adds_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"704": [
+{
+"name": "_mm_adds_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"705": [
+{
+"name": "_mm_avg_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"706": [
+{
+"name": "_mm_avg_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"707": [
+{
+"name": "_mm_madd_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"708": [
+{
+"name": "_mm_max_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"709": [
+{
+"name": "_mm_max_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"710": [
+{
+"name": "_mm_min_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"711": [
+{
+"name": "_mm_min_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"713": [
+{
+"name": "_mm_mulhi_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"712": [
+{
+"name": "_mm_mulhi_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"714": [
+{
+"name": "_mm_mullo_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"716": [
+{
+"name": "_mm_mul_epu32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"717": [
+{
+"name": "_mm_sad_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"718": [
+{
+"name": "_mm_sub_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"719": [
+{
+"name": "_mm_sub_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"720": [
+{
+"name": "_mm_sub_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"722": [
+{
+"name": "_mm_sub_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"723": [
+{
+"name": "_mm_subs_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"724": [
+{
+"name": "_mm_subs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"725": [
+{
+"name": "_mm_subs_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"726": [
+{
+"name": "_mm_subs_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"728": [
+{
+"name": "_mm_and_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"729": [
+{
+"name": "_mm_or_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"727": [
+{
+"name": "_mm_andnot_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"730": [
+{
+"name": "_mm_xor_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"731": [
+{
+"name": "_mm_slli_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"733": [
+{
+"name": "_mm_sll_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"734": [
+{
+"name": "_mm_slli_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"732": [
+{
+"name": "_mm_slli_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"735": [
+{
+"name": "_mm_sll_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"736": [
+{
+"name": "_mm_slli_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"737": [
+{
+"name": "_mm_sll_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"738": [
+{
+"name": "_mm_srai_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"739": [
+{
+"name": "_mm_sra_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"740": [
+{
+"name": "_mm_srai_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"741": [
+{
+"name": "_mm_sra_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"742": [
+{
+"name": "_mm_srli_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"743": [
+{
+"name": "_mm_srli_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"744": [
+{
+"name": "_mm_srl_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"745": [
+{
+"name": "_mm_srli_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"746": [
+{
+"name": "_mm_srl_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"747": [
+{
+"name": "_mm_srli_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": []
+}
+],
+"748": [
+{
+"name": "_mm_srl_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"749": [
+{
+"name": "_mm_cmpeq_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"750": [
+{
+"name": "_mm_cmpeq_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"751": [
+{
+"name": "_mm_cmpeq_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"752": [
+{
+"name": "_mm_cmpgt_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"753": [
+{
+"name": "_mm_cmpgt_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"754": [
+{
+"name": "_mm_cmpgt_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"755": [
+{
+"name": "_mm_cmplt_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"756": [
+{
+"name": "_mm_cmplt_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"757": [
+{
+"name": "_mm_cmplt_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"759": [
+{
+"name": "_mm_cvtsi128_si32",
+"ret": "int",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"758": [
+{
+"name": "_mm_cvtsi32_si128",
+"ret": "__m128i",
+"args": [
+"int"
+],
+"const": []
+}
+],
+"760": [
+{
+"name": "_mm_packs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"761": [
+{
+"name": "_mm_packs_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"762": [
+{
+"name": "_mm_packus_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"763": [
+{
+"name": "_mm_extract_epi16",
+"ret": "int",
+"args": [
+"__m128i",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"764": [
+{
+"name": "_mm_insert_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"int"
+],
+"const": [
+2
+]
+}
+],
+"765": [
+{
+"name": "_mm_movemask_epi8",
+"ret": "int",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"767": [
+{
+"name": "_mm_shufflehi_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"766": [
+{
+"name": "_mm_shuffle_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"768": [
+{
+"name": "_mm_shufflelo_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"769": [
+{
+"name": "_mm_unpackhi_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"771": [
+{
+"name": "_mm_unpackhi_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"770": [
+{
+"name": "_mm_unpackhi_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"772": [
+{
+"name": "_mm_unpackhi_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"773": [
+{
+"name": "_mm_unpacklo_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"774": [
+{
+"name": "_mm_unpacklo_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"775": [
+{
+"name": "_mm_unpacklo_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"776": [
+{
+"name": "_mm_unpacklo_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"777": [
+{
+"name": "_mm_load_si128",
+"ret": "__m128i",
+"args": [
+"__m128i const*"
+],
+"const": []
+}
+],
+"778": [
+{
+"name": "_mm_loadu_si128",
+"ret": "__m128i",
+"args": [
+"__m128i const*"
+],
+"const": []
+}
+],
+"779": [
+{
+"name": "_mm_loadl_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i const*"
+],
+"const": []
+}
+],
+"781": [
+{
+"name": "_mm_set_epi32",
+"ret": "__m128i",
+"args": [
+"int",
+"int",
+"int",
+"int"
+],
+"const": []
+}
+],
+"782": [
+{
+"name": "_mm_set_epi16",
+"ret": "__m128i",
+"args": [
+"short",
+"short",
+"short",
+"short",
+"short",
+"short",
+"short",
+"short"
+],
+"const": []
+}
+],
+"783": [
+{
+"name": "_mm_set_epi8",
+"ret": "__m128i",
+"args": [
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char"
+],
+"const": []
+}
+],
+"785": [
+{
+"name": "_mm_set1_epi32",
+"ret": "__m128i",
+"args": [
+"int"
+],
+"const": []
+}
+],
+"786": [
+{
+"name": "_mm_set1_epi16",
+"ret": "__m128i",
+"args": [
+"short"
+],
+"const": []
+}
+],
+"787": [
+{
+"name": "_mm_set1_epi8",
+"ret": "__m128i",
+"args": [
+"char"
+],
+"const": []
+}
+],
+"788": [
+{
+"name": "_mm_setl_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"790": [
+{
+"name": "_mm_setr_epi32",
+"ret": "__m128i",
+"args": [
+"int",
+"int",
+"int",
+"int"
+],
+"const": []
+}
+],
+"792": [
+{
+"name": "_mm_setr_epi8",
+"ret": "__m128i",
+"args": [
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char",
+"char"
+],
+"const": []
+}
+],
+"793": [
+{
+"name": "_mm_setzero_si128",
+"ret": "__m128i",
+"args": [],
+"const": []
+}
+],
+"791": [
+{
+"name": "_mm_setr_epi16",
+"ret": "__m128i",
+"args": [
+"short",
+"short",
+"short",
+"short",
+"short",
+"short",
+"short",
+"short"
+],
+"const": []
+}
+],
+"794": [
+{
+"name": "_mm_store_si128",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"const": []
+}
+],
+"795": [
+{
+"name": "_mm_storeu_si128",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"const": []
+}
+],
+"796": [
+{
+"name": "_mm_storel_epi64",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"const": []
+}
+],
+"797": [
+{
+"name": "_mm_maskmoveu_si128",
+"ret": "void",
+"args": [
+"__m128i",
+"__m128i",
+"char *"
+],
+"const": []
+}
+],
+"798": [
+{
+"name": "_mm_move_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"801": [
+{
+"name": "_mm_stream_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"802": [
+{
+"name": "_mm_stream_si128",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"const": []
+}
+],
+"803": [
+{
+"name": "_mm_clflush",
+"ret": "void",
+"args": [
+"void const*"
+],
+"const": []
+}
+],
+"804": [
+{
+"name": "_mm_lfence",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"806": [
+{
+"name": "_mm_stream_si32",
+"ret": "void",
+"args": [
+"int *",
+"int"
+],
+"const": []
+}
+],
+"805": [
+{
+"name": "_mm_mfence",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"807": [
+{
+"name": "_mm_pause",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1871": [
+{
+"name": "_mm_cvtsd_f64",
+"ret": "double",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"1879": [
+{
+"name": "_mm_cvtsd_si64",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"1880": [
+{
+"name": "_mm_cvttsd_si64",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"1881": [
+{
+"name": "_mm_cvtsi64_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__int64"
+],
+"const": []
+}
+],
+"1882": [
+{
+"name": "_mm_cvtsi64_si128",
+"ret": "__m128i",
+"args": [
+"__int64"
+],
+"const": []
+}
+],
+"1883": [
+{
+"name": "_mm_cvtsi128_si64",
+"ret": "__int64",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1489": [
+{
+"name": "_mm_addsub_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"1491": [
+{
+"name": "_mm_hadd_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"1499": [
+{
+"name": "_mm_movehdup_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"1493": [
+{
+"name": "_mm_hsub_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"1500": [
+{
+"name": "_mm_moveldup_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"1490": [
+{
+"name": "_mm_addsub_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"1492": [
+{
+"name": "_mm_hadd_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"1494": [
+{
+"name": "_mm_hsub_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"1498": [
+{
+"name": "_mm_loaddup_pd",
+"ret": "__m128d",
+"args": [
+"double const *"
+],
+"const": []
+}
+],
+"1497": [
+{
+"name": "_mm_movedup_pd",
+"ret": "__m128d",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"1640": [
+{
+"name": "_mm_hadd_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1495": [
+{
+"name": "_mm_lddqu_si128",
+"ret": "__m128i",
+"args": [
+"__m128i const *"
+],
+"const": []
+}
+],
+"1641": [
+{
+"name": "_mm_hadd_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1642": [
+{
+"name": "_mm_hadds_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1643": [
+{
+"name": "_mm_hsub_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1644": [
+{
+"name": "_mm_hsub_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1645": [
+{
+"name": "_mm_hsubs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1646": [
+{
+"name": "_mm_maddubs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1647": [
+{
+"name": "_mm_mulhrs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1648": [
+{
+"name": "_mm_shuffle_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1649": [
+{
+"name": "_mm_sign_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1650": [
+{
+"name": "_mm_sign_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1651": [
+{
+"name": "_mm_sign_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1652": [
+{
+"name": "_mm_alignr_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"int"
+],
+"const": [
+2
+]
+}
+],
+"1653": [
+{
+"name": "_mm_abs_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1654": [
+{
+"name": "_mm_abs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1655": [
+{
+"name": "_mm_abs_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1888": [
+{
+"name": "_mm_blend_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1887": [
+{
+"name": "_mm_blendv_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1889": [
+{
+"name": "_mm_blend_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1890": [
+{
+"name": "_mm_blendv_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"__m128"
+],
+"const": []
+}
+],
+"1891": [
+{
+"name": "_mm_blend_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1892": [
+{
+"name": "_mm_blendv_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"__m128d"
+],
+"const": []
+}
+],
+"1893": [
+{
+"name": "_mm_dp_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1894": [
+{
+"name": "_mm_dp_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1895": [
+{
+"name": "_mm_cmpeq_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1897": [
+{
+"name": "_mm_min_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1898": [
+{
+"name": "_mm_max_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1899": [
+{
+"name": "_mm_min_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1900": [
+{
+"name": "_mm_max_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1901": [
+{
+"name": "_mm_min_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1902": [
+{
+"name": "_mm_max_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1903": [
+{
+"name": "_mm_min_epu32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1904": [
+{
+"name": "_mm_max_epu32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1905": [
+{
+"name": "_mm_mullo_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1906": [
+{
+"name": "_mm_mul_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1907": [
+{
+"name": "_mm_testz_si128",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1908": [
+{
+"name": "_mm_testc_si128",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1909": [
+{
+"name": "_mm_testnzc_si128",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1910": [
+{
+"name": "_mm_insert_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1911": [
+{
+"name": "_mm_extract_ps",
+"ret": "int",
+"args": [
+"__m128",
+"const int"
+],
+"const": [
+1
+]
+}
+],
+"1912": [
+{
+"name": "_mm_insert_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1913": [
+{
+"name": "_mm_insert_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1914": [
+{
+"name": "_mm_insert_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__int64",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1915": [
+{
+"name": "_mm_extract_epi8",
+"ret": "int",
+"args": [
+"__m128i",
+"const int"
+],
+"const": [
+1
+]
+}
+],
+"1916": [
+{
+"name": "_mm_extract_epi32",
+"ret": "int",
+"args": [
+"__m128i",
+"const int"
+],
+"const": [
+1
+]
+}
+],
+"1917": [
+{
+"name": "_mm_extract_epi64",
+"ret": "__int64",
+"args": [
+"__m128i",
+"const int"
+],
+"const": [
+1
+]
+}
+],
+"1918": [
+{
+"name": "_mm_minpos_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1919": [
+{
+"name": "_mm_round_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"1920": [
+{
+"name": "_mm_round_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"int"
+],
+"const": [
+2
+]
+}
+],
+"1921": [
+{
+"name": "_mm_round_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"int"
+],
+"const": [
+1
+]
+}
+],
+"1922": [
+{
+"name": "_mm_round_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"int"
+],
+"const": [
+2
+]
+}
+],
+"1923": [
+{
+"name": "_mm_cvtepi8_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1924": [
+{
+"name": "_mm_cvtepi16_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1925": [
+{
+"name": "_mm_cvtepi8_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1926": [
+{
+"name": "_mm_cvtepi32_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1927": [
+{
+"name": "_mm_cvtepi16_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1928": [
+{
+"name": "_mm_cvtepi8_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1929": [
+{
+"name": "_mm_cvtepu8_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1931": [
+{
+"name": "_mm_cvtepu8_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1930": [
+{
+"name": "_mm_cvtepu16_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1933": [
+{
+"name": "_mm_cvtepu16_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1932": [
+{
+"name": "_mm_cvtepu32_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1934": [
+{
+"name": "_mm_cvtepu8_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1935": [
+{
+"name": "_mm_packus_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1936": [
+{
+"name": "_mm_mpsadbw_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1937": [
+{
+"name": "_mm_stream_load_si128",
+"ret": "__m128i",
+"args": [
+"__m128i*"
+],
+"const": []
+}
+],
+"1939": [
+{
+"name": "_mm_cmpistrm",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1946": [
+{
+"name": "_mm_cmpestrm",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+4
+]
+}
+],
+"1938": [
+{
+"name": "_mm_cmpistri",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1945": [
+{
+"name": "_mm_cmpestri",
+"ret": "int",
+"args": [
+"__m128i",
+"int",
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+4
+]
+}
+],
+"1944": [
+{
+"name": "_mm_cmpistrz",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1941": [
+{
+"name": "_mm_cmpistrc",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1943": [
+{
+"name": "_mm_cmpistrs",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1942": [
+{
+"name": "_mm_cmpistro",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1940": [
+{
+"name": "_mm_cmpistra",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"const": [
+2
+]
+}
+],
+"1951": [
+{
+"name": "_mm_cmpestrz",
+"ret": "int",
+"args": [
+"__m128i",
+"int",
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+4
+]
+}
+],
+"1948": [
+{
+"name": "_mm_cmpestrc",
+"ret": "int",
+"args": [
+"__m128i",
+"int",
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+4
+]
+}
+],
+"1950": [
+{
+"name": "_mm_cmpestrs",
+"ret": "int",
+"args": [
+"__m128i",
+"int",
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+4
+]
+}
+],
+"1949": [
+{
+"name": "_mm_cmpestro",
+"ret": "int",
+"args": [
+"__m128i",
+"int",
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+4
+]
+}
+],
+"1947": [
+{
+"name": "_mm_cmpestra",
+"ret": "int",
+"args": [
+"__m128i",
+"int",
+"__m128i",
+"int",
+"const int"
+],
+"const": [
+4
+]
+}
+],
+"1896": [
+{
+"name": "_mm_cmpgt_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1953": [
+{
+"name": "_mm_popcnt_u32",
+"ret": "int",
+"args": [
+"unsigned int"
+],
+"const": []
+}
+],
+"1952": [
+{
+"name": "_mm_popcnt_u64",
+"ret": "__int64",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1957": [
+{
+"name": "_mm_crc32_u8",
+"ret": "unsigned int",
+"args": [
+"unsigned int",
+"unsigned char"
+],
+"const": []
+}
+],
+"1956": [
+{
+"name": "_mm_crc32_u16",
+"ret": "unsigned int",
+"args": [
+"unsigned int",
+"unsigned short"
+],
+"const": []
+}
+],
+"1955": [
+{
+"name": "_mm_crc32_u32",
+"ret": "unsigned int",
+"args": [
+"unsigned int",
+"unsigned int"
+],
+"const": []
+}
+],
+"1954": [
+{
+"name": "_mm_crc32_u64",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"unsigned __int64"
+],
+"const": []
+}
+],
+"339": [
+{
+"name": "_AddressOfReturnAddress",
+"ret": "void *",
+"args": [],
+"const": []
+}
+],
+"1336": [
+{
+"name": "_BitScanForward",
+"ret": "unsigned char",
+"args": [
+"unsigned long *",
+"unsigned long"
+],
+"const": []
+}
+],
+"1337": [
+{
+"name": "_BitScanForward64",
+"ret": "unsigned char",
+"args": [
+"unsigned long *",
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1338": [
+{
+"name": "_BitScanReverse",
+"ret": "unsigned char",
+"args": [
+"unsigned long *",
+"unsigned long"
+],
+"const": []
+}
+],
+"1339": [
+{
+"name": "_BitScanReverse64",
+"ret": "unsigned char",
+"args": [
+"unsigned long *",
+"unsigned __int64"
+],
+"const": []
+}
+],
+"811": [
+{
+"name": "_InterlockedAnd",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"1678": [
+{
+"name": "_InterlockedAnd16",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"1635": [
+{
+"name": "_InterlockedAnd64_np",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"1679": [
+{
+"name": "_InterlockedAnd16_np",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"1674": [
+{
+"name": "_InterlockedAnd8",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"812": [
+{
+"name": "_InterlockedAnd64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"319": [
+{
+"name": "_InterlockedCompareExchange",
+"ret": "long",
+"args": [
+"long volatile *",
+"long",
+"long"
+],
+"const": []
+}
+],
+"1634": [
+{
+"name": "_InterlockedAnd_np",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"1675": [
+{
+"name": "_InterlockedAnd8_np",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"1958": [
+{
+"name": "_InterlockedCompareExchange128",
+"ret": "unsigned char",
+"args": [
+"__int64 volatile *",
+"__int64",
+"__int64",
+"__int64 *"
+],
+"const": []
+}
+],
+"1959": [
+{
+"name": "_InterlockedCompareExchange128_np",
+"ret": "unsigned char",
+"args": [
+"__int64 volatile *",
+"__int64",
+"__int64",
+"__int64 *"
+],
+"const": []
+}
+],
+"1629": [
+{
+"name": "_InterlockedCompareExchange16_np",
+"ret": "short",
+"args": [
+"short volatile *",
+"short",
+"short"
+],
+"const": []
+}
+],
+"1532": [
+{
+"name": "_InterlockedCompareExchange16",
+"ret": "short",
+"args": [
+"short volatile *",
+"short",
+"short"
+],
+"const": []
+}
+],
+"334": [
+{
+"name": "_InterlockedCompareExchange64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64",
+"__int64"
+],
+"const": []
+}
+],
+"1631": [
+{
+"name": "_InterlockedCompareExchange64_np",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64",
+"__int64"
+],
+"const": []
+}
+],
+"2216": [
+{
+"name": "_InterlockedCompareExchange8",
+"ret": "char",
+"args": [
+"char volatile *",
+"char",
+"char"
+],
+"const": []
+}
+],
+"347": [
+{
+"name": "_InterlockedCompareExchangePointer",
+"ret": "void *",
+"args": [
+"void * volatile *",
+"void *",
+"void *"
+],
+"const": []
+}
+],
+"1632": [
+{
+"name": "_InterlockedCompareExchangePointer_np",
+"ret": "void *",
+"args": [
+"void * volatile *",
+"void *",
+"void *"
+],
+"const": []
+}
+],
+"1630": [
+{
+"name": "_InterlockedCompareExchange_np",
+"ret": "long",
+"args": [
+"long volatile *",
+"long",
+"long"
+],
+"const": []
+}
+],
+"1531": [
+{
+"name": "_InterlockedDecrement16",
+"ret": "short",
+"args": [
+"short volatile *"
+],
+"const": []
+}
+],
+"284": [
+{
+"name": "_InterlockedDecrement",
+"ret": "long",
+"args": [
+"long volatile *"
+],
+"const": []
+}
+],
+"343": [
+{
+"name": "_InterlockedDecrement64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *"
+],
+"const": []
+}
+],
+"285": [
+{
+"name": "_InterlockedExchange",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"2135": [
+{
+"name": "_InterlockedExchange16",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"2215": [
+{
+"name": "_InterlockedExchange8",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"318": [
+{
+"name": "_InterlockedExchangeAdd",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"344": [
+{
+"name": "_InterlockedExchange64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"2218": [
+{
+"name": "_InterlockedExchangeAdd16",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"345": [
+{
+"name": "_InterlockedExchangeAdd64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"2217": [
+{
+"name": "_InterlockedExchangeAdd8",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"348": [
+{
+"name": "_InterlockedExchangePointer",
+"ret": "void *",
+"args": [
+"void * volatile *",
+"void *"
+],
+"const": []
+}
+],
+"283": [
+{
+"name": "_InterlockedIncrement",
+"ret": "long",
+"args": [
+"long volatile *"
+],
+"const": []
+}
+],
+"1530": [
+{
+"name": "_InterlockedIncrement16",
+"ret": "short",
+"args": [
+"short volatile *"
+],
+"const": []
+}
+],
+"342": [
+{
+"name": "_InterlockedIncrement64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *"
+],
+"const": []
+}
+],
+"809": [
+{
+"name": "_InterlockedOr",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"1686": [
+{
+"name": "_InterlockedOr16",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"1687": [
+{
+"name": "_InterlockedOr16_np",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"810": [
+{
+"name": "_InterlockedOr64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"1682": [
+{
+"name": "_InterlockedOr8",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"1637": [
+{
+"name": "_InterlockedOr64_np",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"1683": [
+{
+"name": "_InterlockedOr8_np",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"1636": [
+{
+"name": "_InterlockedOr_np",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"837": [
+{
+"name": "_InterlockedXor",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"1639": [
+{
+"name": "_InterlockedXor64_np",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"1694": [
+{
+"name": "_InterlockedXor16",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"1695": [
+{
+"name": "_InterlockedXor16_np",
+"ret": "short",
+"args": [
+"short volatile *",
+"short"
+],
+"const": []
+}
+],
+"838": [
+{
+"name": "_InterlockedXor64",
+"ret": "__int64",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"1691": [
+{
+"name": "_InterlockedXor8_np",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"1638": [
+{
+"name": "_InterlockedXor_np",
+"ret": "long",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"1690": [
+{
+"name": "_InterlockedXor8",
+"ret": "char",
+"args": [
+"char volatile *",
+"char"
+],
+"const": []
+}
+],
+"1529": [
+{
+"name": "_ReadBarrier",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"537": [
+{
+"name": "_ReadWriteBarrier",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"229": [
+{
+"name": "_ReturnAddress",
+"ret": "void *",
+"args": [],
+"const": []
+}
+],
+"1717": [
+{
+"name": "__addgsbyte",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned char"
+],
+"const": []
+}
+],
+"536": [
+{
+"name": "_WriteBarrier",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1719": [
+{
+"name": "__addgsdword",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned long"
+],
+"const": []
+}
+],
+"1720": [
+{
+"name": "__addgsqword",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1718": [
+{
+"name": "__addgsword",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned short"
+],
+"const": []
+}
+],
+"543": [
+{
+"name": "__debugbreak",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"236": [
+{
+"name": "__emul",
+"ret": "__int64",
+"args": [
+"int",
+"int"
+],
+"const": []
+}
+],
+"237": [
+{
+"name": "__emulu",
+"ret": "unsigned __int64",
+"args": [
+"unsigned int",
+"unsigned int"
+],
+"const": []
+}
+],
+"2336": [
+{
+"name": "__fastfail",
+"ret": "void",
+"args": [
+"unsigned int"
+],
+"const": []
+}
+],
+"1563": [
+{
+"name": "__faststorefence",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1200": [
+{
+"name": "__getcallerseflags",
+"ret": "unsigned int",
+"args": [],
+"const": []
+}
+],
+"1003": [
+{
+"name": "__halt",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1029": [
+{
+"name": "__inbyte",
+"ret": "unsigned char",
+"args": [
+"unsigned short"
+],
+"const": []
+}
+],
+"1031": [
+{
+"name": "__inbytestring",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned char *",
+"unsigned long"
+],
+"const": []
+}
+],
+"1713": [
+{
+"name": "__incgsbyte",
+"ret": "void",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1715": [
+{
+"name": "__incgsdword",
+"ret": "void",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1716": [
+{
+"name": "__incgsqword",
+"ret": "void",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1033": [
+{
+"name": "__indwordstring",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned long *",
+"unsigned long"
+],
+"const": []
+}
+],
+"1714": [
+{
+"name": "__incgsword",
+"ret": "void",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"224": [
+{
+"name": "__indword",
+"ret": "unsigned long",
+"args": [
+"unsigned short"
+],
+"const": []
+}
+],
+"1552": [
+{
+"name": "__int2c",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"828": [
+{
+"name": "__invlpg",
+"ret": "void",
+"args": [
+"void *"
+],
+"const": []
+}
+],
+"1032": [
+{
+"name": "__inwordstring",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned short *",
+"unsigned long"
+],
+"const": []
+}
+],
+"175": [
+{
+"name": "__inword",
+"ret": "unsigned short",
+"args": [
+"unsigned short"
+],
+"const": []
+}
+],
+"1749": [
+{
+"name": "__lidt",
+"ret": "void",
+"args": [
+"void *"
+],
+"const": []
+}
+],
+"233": [
+{
+"name": "__ll_lshift",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"int"
+],
+"const": []
+}
+],
+"1859": [
+{
+"name": "__lzcnt",
+"ret": "unsigned int",
+"args": [
+"unsigned int"
+],
+"const": []
+}
+],
+"235": [
+{
+"name": "__ll_rshift",
+"ret": "__int64",
+"args": [
+"__int64",
+"int"
+],
+"const": []
+}
+],
+"1858": [
+{
+"name": "__lzcnt16",
+"ret": "unsigned short",
+"args": [
+"unsigned short"
+],
+"const": []
+}
+],
+"1860": [
+{
+"name": "__lzcnt64",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"833": [
+{
+"name": "__movsb",
+"ret": "void",
+"args": [
+"unsigned char *",
+"unsigned char const *",
+"size_t"
+],
+"const": []
+}
+],
+"835": [
+{
+"name": "__movsd",
+"ret": "void",
+"args": [
+"unsigned long *",
+"unsigned long const *",
+"size_t"
+],
+"const": []
+}
+],
+"836": [
+{
+"name": "__movsq",
+"ret": "void",
+"args": [
+"unsigned long long *",
+"unsigned long long const *",
+"size_t"
+],
+"const": []
+}
+],
+"834": [
+{
+"name": "__movsw",
+"ret": "void",
+"args": [
+"unsigned short *",
+"unsigned short const *",
+"size_t"
+],
+"const": []
+}
+],
+"816": [
+{
+"name": "__mulh",
+"ret": "__int64",
+"args": [
+"__int64",
+"__int64"
+],
+"const": []
+}
+],
+"1002": [
+{
+"name": "__nop",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1030": [
+{
+"name": "__outbyte",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned char"
+],
+"const": []
+}
+],
+"1034": [
+{
+"name": "__outbytestring",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned char *",
+"unsigned long"
+],
+"const": []
+}
+],
+"225": [
+{
+"name": "__outdword",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned long"
+],
+"const": []
+}
+],
+"1036": [
+{
+"name": "__outdwordstring",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned long *",
+"unsigned long"
+],
+"const": []
+}
+],
+"176": [
+{
+"name": "__outword",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned short"
+],
+"const": []
+}
+],
+"1035": [
+{
+"name": "__outwordstring",
+"ret": "void",
+"args": [
+"unsigned short",
+"unsigned short *",
+"unsigned long"
+],
+"const": []
+}
+],
+"1862": [
+{
+"name": "__popcnt",
+"ret": "unsigned int",
+"args": [
+"unsigned int"
+],
+"const": []
+}
+],
+"1861": [
+{
+"name": "__popcnt16",
+"ret": "unsigned short",
+"args": [
+"unsigned short"
+],
+"const": []
+}
+],
+"1863": [
+{
+"name": "__popcnt64",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"831": [
+{
+"name": "__rdtsc",
+"ret": "unsigned __int64",
+"args": [],
+"const": []
+}
+],
+"1864": [
+{
+"name": "__rdtscp",
+"ret": "unsigned __int64",
+"args": [
+"unsigned int *"
+],
+"const": []
+}
+],
+"818": [
+{
+"name": "__readcr0",
+"ret": "unsigned __int64",
+"args": [],
+"const": []
+}
+],
+"819": [
+{
+"name": "__readcr2",
+"ret": "unsigned __int64",
+"args": [],
+"const": []
+}
+],
+"820": [
+{
+"name": "__readcr3",
+"ret": "unsigned __int64",
+"args": [],
+"const": []
+}
+],
+"821": [
+{
+"name": "__readcr4",
+"ret": "unsigned __int64",
+"args": [],
+"const": []
+}
+],
+"822": [
+{
+"name": "__readcr8",
+"ret": "unsigned __int64",
+"args": [],
+"const": []
+}
+],
+"1728": [
+{
+"name": "__readdr",
+"ret": "unsigned __int64",
+"args": [
+"unsigned int"
+],
+"const": [
+0
+]
+}
+],
+"1730": [
+{
+"name": "__readeflags",
+"ret": "unsigned __int64",
+"args": [],
+"const": []
+}
+],
+"1021": [
+{
+"name": "__readgsbyte",
+"ret": "unsigned char",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1023": [
+{
+"name": "__readgsdword",
+"ret": "unsigned long",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1024": [
+{
+"name": "__readgsqword",
+"ret": "unsigned __int64",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1022": [
+{
+"name": "__readgsword",
+"ret": "unsigned short",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"829": [
+{
+"name": "__readmsr",
+"ret": "unsigned __int64",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1519": [
+{
+"name": "__readpmc",
+"ret": "unsigned __int64",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1522": [
+{
+"name": "__shiftleft128",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"unsigned __int64",
+"unsigned char"
+],
+"const": []
+}
+],
+"1523": [
+{
+"name": "__shiftright128",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"unsigned __int64",
+"unsigned char"
+],
+"const": []
+}
+],
+"1566": [
+{
+"name": "__segmentlimit",
+"ret": "unsigned long",
+"args": [
+"unsigned long"
+],
+"const": []
+}
+],
+"1748": [
+{
+"name": "__sidt",
+"ret": "void",
+"args": [
+"void *"
+],
+"const": []
+}
+],
+"1502": [
+{
+"name": "__stosb",
+"ret": "void",
+"args": [
+"unsigned char *",
+"unsigned char",
+"size_t"
+],
+"const": []
+}
+],
+"1504": [
+{
+"name": "__stosd",
+"ret": "void",
+"args": [
+"unsigned long *",
+"unsigned long",
+"size_t"
+],
+"const": []
+}
+],
+"1505": [
+{
+"name": "__stosq",
+"ret": "void",
+"args": [
+"unsigned __int64 *",
+"unsigned __int64",
+"size_t"
+],
+"const": []
+}
+],
+"1503": [
+{
+"name": "__stosw",
+"ret": "void",
+"args": [
+"unsigned short *",
+"unsigned short",
+"size_t"
+],
+"const": []
+}
+],
+"1741": [
+{
+"name": "__svm_clgi",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1743": [
+{
+"name": "__svm_skinit",
+"ret": "void",
+"args": [
+"int"
+],
+"const": []
+}
+],
+"1742": [
+{
+"name": "__svm_invlpga",
+"ret": "void",
+"args": [
+"void *",
+"int"
+],
+"const": []
+}
+],
+"1744": [
+{
+"name": "__svm_stgi",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1745": [
+{
+"name": "__svm_vmload",
+"ret": "void",
+"args": [
+"size_t"
+],
+"const": []
+}
+],
+"1747": [
+{
+"name": "__svm_vmsave",
+"ret": "void",
+"args": [
+"size_t"
+],
+"const": []
+}
+],
+"1746": [
+{
+"name": "__svm_vmrun",
+"ret": "void",
+"args": [
+"size_t"
+],
+"const": []
+}
+],
+"1750": [
+{
+"name": "__ud2",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"234": [
+{
+"name": "__ull_rshift",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"int"
+],
+"const": []
+}
+],
+"817": [
+{
+"name": "__umulh",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1739": [
+{
+"name": "__vmx_off",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1740": [
+{
+"name": "__vmx_on",
+"ret": "unsigned char",
+"args": [
+"unsigned __int64 *"
+],
+"const": []
+}
+],
+"1732": [
+{
+"name": "__vmx_vmclear",
+"ret": "unsigned char",
+"args": [
+"unsigned __int64 *"
+],
+"const": []
+}
+],
+"1733": [
+{
+"name": "__vmx_vmlaunch",
+"ret": "unsigned char",
+"args": [],
+"const": []
+}
+],
+"1734": [
+{
+"name": "__vmx_vmptrld",
+"ret": "unsigned char",
+"args": [
+"unsigned __int64 *"
+],
+"const": []
+}
+],
+"1735": [
+{
+"name": "__vmx_vmptrst",
+"ret": "void",
+"args": [
+"unsigned __int64 *"
+],
+"const": []
+}
+],
+"1736": [
+{
+"name": "__vmx_vmread",
+"ret": "unsigned char",
+"args": [
+"size_t",
+"size_t *"
+],
+"const": []
+}
+],
+"1737": [
+{
+"name": "__vmx_vmresume",
+"ret": "unsigned char",
+"args": [],
+"const": []
+}
+],
+"1738": [
+{
+"name": "__vmx_vmwrite",
+"ret": "unsigned char",
+"args": [
+"size_t",
+"size_t"
+],
+"const": []
+}
+],
+"827": [
+{
+"name": "__wbinvd",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"823": [
+{
+"name": "__writecr0",
+"ret": "void",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"824": [
+{
+"name": "__writecr3",
+"ret": "void",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"825": [
+{
+"name": "__writecr4",
+"ret": "void",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"826": [
+{
+"name": "__writecr8",
+"ret": "void",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1729": [
+{
+"name": "__writedr",
+"ret": "void",
+"args": [
+"unsigned int",
+"unsigned __int64"
+],
+"const": [
+0
+]
+}
+],
+"1731": [
+{
+"name": "__writeeflags",
+"ret": "void",
+"args": [
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1025": [
+{
+"name": "__writegsbyte",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned char"
+],
+"const": []
+}
+],
+"1027": [
+{
+"name": "__writegsdword",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned long"
+],
+"const": []
+}
+],
+"1028": [
+{
+"name": "__writegsqword",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1026": [
+{
+"name": "__writegsword",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned short"
+],
+"const": []
+}
+],
+"830": [
+{
+"name": "__writemsr",
+"ret": "void",
+"args": [
+"unsigned long",
+"unsigned __int64"
+],
+"const": []
+}
+],
+"1512": [
+{
+"name": "_bittest64",
+"ret": "unsigned char",
+"args": [
+"__int64 const *",
+"__int64"
+],
+"const": []
+}
+],
+"1506": [
+{
+"name": "_bittest",
+"ret": "unsigned char",
+"args": [
+"long const *",
+"long"
+],
+"const": []
+}
+],
+"1507": [
+{
+"name": "_bittestandcomplement",
+"ret": "unsigned char",
+"args": [
+"long *",
+"long"
+],
+"const": []
+}
+],
+"1513": [
+{
+"name": "_bittestandcomplement64",
+"ret": "unsigned char",
+"args": [
+"__int64 *",
+"__int64"
+],
+"const": []
+}
+],
+"1515": [
+{
+"name": "_bittestandreset64",
+"ret": "unsigned char",
+"args": [
+"__int64 *",
+"__int64"
+],
+"const": []
+}
+],
+"1509": [
+{
+"name": "_bittestandreset",
+"ret": "unsigned char",
+"args": [
+"long *",
+"long"
+],
+"const": []
+}
+],
+"1508": [
+{
+"name": "_bittestandset",
+"ret": "unsigned char",
+"args": [
+"long *",
+"long"
+],
+"const": []
+}
+],
+"1514": [
+{
+"name": "_bittestandset64",
+"ret": "unsigned char",
+"args": [
+"__int64 *",
+"__int64"
+],
+"const": []
+}
+],
+"178": [
+{
+"name": "_disable",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"177": [
+{
+"name": "_enable",
+"ret": "void",
+"args": [],
+"const": []
+}
+],
+"1511": [
+{
+"name": "_interlockedbittestandreset",
+"ret": "unsigned char",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"1517": [
+{
+"name": "_interlockedbittestandreset64",
+"ret": "unsigned char",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"1516": [
+{
+"name": "_interlockedbittestandset64",
+"ret": "unsigned char",
+"args": [
+"__int64 volatile *",
+"__int64"
+],
+"const": []
+}
+],
+"1510": [
+{
+"name": "_interlockedbittestandset",
+"ret": "unsigned char",
+"args": [
+"long volatile *",
+"long"
+],
+"const": []
+}
+],
+"161": [
+{
+"name": "_lrotl",
+"ret": "unsigned long",
+"args": [
+"unsigned long",
+"int"
+],
+"const": []
+}
+],
+"162": [
+{
+"name": "_lrotr",
+"ret": "unsigned long",
+"args": [
+"unsigned long",
+"int"
+],
+"const": []
+}
+],
+"570": [
+{
+"name": "_m_prefetch",
+"ret": "void",
+"args": [
+"void *"
+],
+"const": []
+}
+],
+"571": [
+{
+"name": "_m_prefetchw",
+"ret": "void",
+"args": [
+"volatile const void *"
+],
+"const": []
+}
+],
+"1340": [
+{
+"name": "_mm_cvtsd_si64x",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"1347": [
+{
+"name": "_mm_cvtsi128_si64x",
+"ret": "__int64",
+"args": [
+"__m128i"
+],
+"const": []
+}
+],
+"1341": [
+{
+"name": "_mm_cvtsi64x_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__int64"
+],
+"const": []
+}
+],
+"1346": [
+{
+"name": "_mm_cvtsi64x_si128",
+"ret": "__m128i",
+"args": [
+"__int64"
+],
+"const": []
+}
+],
+"1342": [
+{
+"name": "_mm_cvtsi64x_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__int64"
+],
+"const": []
+}
+],
+"1343": [
+{
+"name": "_mm_cvtss_si64x",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"1344": [
+{
+"name": "_mm_cvttsd_si64x",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"const": []
+}
+],
+"1345": [
+{
+"name": "_mm_cvttss_si64x",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"const": []
+}
+],
+"1866": [
+{
+"name": "_mm_extracti_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"int"
+],
+"const": []
+}
+],
+"1865": [
+{
+"name": "_mm_extract_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1867": [
+{
+"name": "_mm_insert_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"const": []
+}
+],
+"1868": [
+{
+"name": "_mm_inserti_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"int",
+"int"
+],
+"const": []
+}
+],
+"1351": [
+{
+"name": "_mm_set1_epi64x",
+"ret": "__m128i",
+"args": [
+"__int64"
+],
+"const": []
+}
+],
+"1350": [
+{
+"name": "_mm_set_epi64x",
+"ret": "__m128i",
+"args": [
+"__int64",
+"__int64"
+],
+"const": []
+}
+],
+"1554": [
+{
+"name": "_mul128",
+"ret": "__int64",
+"args": [
+"__int64",
+"__int64",
+"__int64 *"
+],
+"const": []
+}
+],
+"1555": [
+{
+"name": "_mm_stream_si64x",
+"ret": "void",
+"args": [
+"__int64 *",
+"__int64"
+],
+"const": []
+}
+],
+"1869": [
+{
+"name": "_mm_stream_sd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"const": []
+}
+],
+"1870": [
+{
+"name": "_mm_stream_ss",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"const": []
+}
+],
+"1528": [
+{
+"name": "_rotl16",
+"ret": "unsigned short",
+"args": [
+"unsigned short",
+"unsigned char"
+],
+"const": []
+}
+],
+"1527": [
+{
+"name": "_rotl8",
+"ret": "unsigned char",
+"args": [
+"unsigned char",
+"unsigned char"
+],
+"const": []
+}
+],
+"1526": [
+{
+"name": "_rotr16",
+"ret": "unsigned short",
+"args": [
+"unsigned short",
+"unsigned char"
+],
+"const": []
+}
+],
+"1525": [
+{
+"name": "_rotr8",
+"ret": "unsigned char",
+"args": [
+"unsigned char",
+"unsigned char"
+],
+"const": []
+}
+],
+"219": [
+{
+"name": "_setjmp",
+"ret": "int",
+"args": [
+"jmp_buf"
+],
+"const": []
+}
+],
+"286": [
+{
+"name": "_setjmpex",
+"ret": "int",
+"args": [
+"jmp_buf"
+],
+"const": []
+}
+],
+"1524": [
+{
+"name": "_umul128",
+"ret": "unsigned __int64",
+"args": [
+"unsigned __int64",
+"unsigned __int64",
+"unsigned __int64 *"
+],
+"const": []
+}
+]
+}

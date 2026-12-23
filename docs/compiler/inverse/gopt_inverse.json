@@ -1,0 +1,929 @@
+[
+ {
+  "observed": "one cmp/lea-sub against hi-lo followed by ja/jbe (unsigned range check), no second compare",
+  "source_form": "x >= lo && x <= hi (or x < lo || x > hi) on the same integer with constant bounds and the same branch target",
+  "pass": "GoptRangeCmpFold",
+  "va": "10155b40",
+  "tag": "C"
+ },
+ {
+  "observed": "two separate cmp/jcc on one variable to the same label in a function that is managed, PGO-instrumented, or has a side effect/volatile between",
+  "source_form": "two range tests the optimizer could not merge: different targets, an intervening call or store that kills x, volatile x, or managed build",
+  "pass": "GoptRangeCmpFold",
+  "va": "10155b40",
+  "tag": "C"
+ },
+ {
+  "observed": "float divss/divsd by a constant replaced by mulss/mulsd with the reciprocal (/fp:fast build)",
+  "source_form": "x / c with a float constant c (power of two always; others only when the reciprocal flag is allowed)",
+  "pass": "GoptCanonicalize",
+  "va": "10110030",
+  "tag": "C"
+ },
+ {
+  "observed": "a loop-invariant 1.0/d computed once before the loop and mul inside",
+  "source_form": "y = x / d in a loop with invariant d under /fp:fast",
+  "pass": "GoptCanonicalize",
+  "va": "10110030",
+  "tag": "I"
+ },
+ {
+  "observed": "a source condition leaves no cmp/branch at all",
+  "source_form": "if (u >= 0), if (u < 0) with unsigned u, if (x == x) for ints, if (&local) / if (&global != 0), or comparing two non-overlapping fixed offsets of one object",
+  "pass": "GoptCompareSpecialCase",
+  "va": "10061da0",
+  "tag": "C"
+ },
+ {
+  "observed": "float self-compare kept as ucomiss/comiss x,x",
+  "source_form": "x == x or x != x on float under /fp:precise (NaN test) - folded only under /fp:fast",
+  "pass": "GoptCompareSpecialCase",
+  "va": "10061da0",
+  "tag": "C"
+ },
+ {
+  "observed": "only one test and branch where the source tests the same variable again in a nested or later if",
+  "source_form": "repeated if (x == K) / if (p) with no store, call or volatile access between",
+  "pass": "GoptRemoveRedundantCmp",
+  "va": "10156da0",
+  "tag": "C"
+ },
+ {
+  "observed": "two tests of the same variable both present in the game code",
+  "source_form": "something between the tests killed the fact: a call, a store through a pointer, address-taken or volatile variable, or the second test is in a loop with a different dominating path",
+  "pass": "GoptRemoveRedundantCmp",
+  "va": "10156da0",
+  "tag": "I"
+ },
+ {
+  "observed": "a branch that jumps straight past a block that would only repeat the same test",
+  "source_form": "if (a) A; if (a) B; with no kill of a in A (jump threading)",
+  "pass": "GoptRedirectConstantCompareJump",
+  "va": "10162520",
+  "tag": "C"
+ },
+ {
+  "observed": "sweep-1 style: only compares shared, other repeated expressions recomputed until after the loops",
+  "source_form": "duplicate non-compare expressions across a loop: the loop optimizer runs before the full CSE of sweep 2",
+  "pass": "GoptOptimizeInstr",
+  "va": "1005a7a0",
+  "tag": "C"
+ },
+ {
+  "observed": "an expression hoisted out of a loop is also reused after the loop",
+  "source_form": "same expression inside and after the loop: sweep 2 CSE sees the hoisted temp as available after the loop",
+  "pass": "GoptOptimizeInstr",
+  "va": "1005a7a0",
+  "tag": "C"
+ },
+ {
+  "observed": "a repeated expression kept as separate computations although the source has it once (a+b used as address, (int)c, movzx, float narrowing, copy)",
+  "source_form": "expression on the too-cheap CSE list: OPASSIGN/OPPAREN copy, narrowing convert, small int->wide convert, interior-pointer add",
+  "pass": "GoptCheckTooCheapCse",
+  "va": "10111310",
+  "tag": "C"
+ },
+ {
+  "observed": "sum of two operands recomputed instead of shared when written as h(a+b)+(a+b)",
+  "source_form": "reassociation flattens h+(a+b) to (h+a)+b before CSE, so a+b is not shared; write int t = a+b to get one computation",
+  "pass": "OptPeeps",
+  "va": "100aca70",
+  "tag": "D"
+ },
+ {
+  "observed": "a load kept once across a store at another constant offset of the same base",
+  "source_form": "p->a read, p->b written, p->a read again: no reload when both offsets are constants [17.00: GoptKillExpr/GoptUpdateAvail kill only symbols whose [offset, offset+size) ranges overlap, so constant non-overlapping fields do not kill each other when they are separate symbols/equivalences; loads through a pointer are killed through hash-entry kill lists and alias-class vectors (not read)]",
+  "pass": "GoptCommonSubExpression",
+  "va": "101565b0",
+  "tag": "C",
+  "probe": "opt|cse|load_store_otherfield, opt|ldre|store_disjoint",
+  "verdict": "confirmed (machine SSA: PpSsaIndir1Overlaps2)"
+ },
+ {
+  "observed": "a load repeated after a call or a store through an unrelated pointer or a variable-index store into the same object",
+  "source_form": "the intervening call/store may alias: reload (no type-based alias analysis) [17.00 confirmed in part: a write to a symbol whose address is taken, kind 7/8 (global/static) or flagged +0x9 bit 2 also runs GoptKillAliasesSym, which removes the whole alias class from the available set]",
+  "pass": "GoptKillExpr",
+  "va": "10055e90",
+  "tag": "D",
+  "probe": "opt|ldre|store_other_base, store_index, store_global",
+  "verdict": "confirmed"
+ },
+ {
+  "observed": "a local with a single use (non-call) leaves no register or stack slot",
+  "source_form": "int t = expr; use(t) with a single use inside arithmetic or a compare: single-use copy propagation substitutes it",
+  "pass": "GoptSingleUseCopyProp",
+  "va": "1010c770",
+  "tag": "C"
+ },
+ {
+  "observed": "a local with a single use stays as a separate mov/stack slot",
+  "source_form": "single use is a call argument, or defined inside an EH region, or something it reads is written between def and use (not movable)",
+  "pass": "GoptSingleUseCopyPropLegal",
+  "va": "1009b880",
+  "tag": "C"
+ },
+ {
+  "observed": "t = e; x = t collapsed to x = e, only x's register visible",
+  "source_form": "two-step assignment through a temporary named variable with t dead afterwards",
+  "pass": "GoptReverseCopyProp",
+  "va": "1015dd70",
+  "tag": "I"
+ },
+ {
+  "observed": "copy of a variable disappears, uses read the original",
+  "source_form": "int b = a; (single reaching def, a not rewritten while b is used) then uses of b. 17.00 refuses it when: b is a global/static copied into a local while the function flag 0x4000 (MscAvoidGlobalRefetching) is on and the symbol is not an SSE mask constant (then the local copy is kept: the global is read once), the copy would be narrower than the use (use type wider than the copy), the use is a volatile/side-effect operand, or the copied variable is a loop induction variable inside the loop phase",
+  "pass": "GoptCopyPropagation",
+  "va": "1005aca0",
+  "tag": "C"
+ },
+ {
+  "observed": "a constant materialised again in several places instead of one register",
+  "source_form": "int k = CONST assigned once and used several times: the constant is propagated (GoptConvertConstant) into every use that is not a memory address operand and not a vector/aggregate (class 6/7) operand; a constant that stays in a register means the use was an address operand or an aggregate operand",
+  "pass": "GoptCopyPropagation",
+  "va": "1005aca0",
+  "tag": "C"
+ },
+ {
+  "observed": "compare of a variable against a value it was just assigned vanishes (branch folded, one arm deleted)",
+  "source_form": "x = 5; ... if (x == 5) with no kill: GoptConstantFoldCompareBlk folds the branch",
+  "pass": "GoptConstantFoldCompareBlk",
+  "va": "101119f0",
+  "tag": "C"
+ },
+ {
+  "observed": "a switch whose selector is known disappears into a straight jump",
+  "source_form": "switch on a variable with a known constant value",
+  "pass": "GoptOptimizeInstr",
+  "va": "1005a7a0",
+  "tag": "C"
+ },
+ {
+  "observed": "xor eax,eax; ret duplicated in several return paths",
+  "source_form": "return 0; on several paths, constant return folded per block instead of a shared result variable",
+  "pass": "GoptConstantReturnBlk",
+  "va": "101c3140",
+  "tag": "I"
+ },
+ {
+  "observed": "a shared return block with a mov of a real variable before it",
+  "source_form": "a result variable assigned on several paths and returned once",
+  "pass": "FgReturnValueMerge",
+  "va": "1019d8f0",
+  "tag": "I"
+ },
+ {
+  "observed": "bottom-tested loop with the test also duplicated before the loop",
+  "source_form": "for/while with unknown trip count: rotated, guard = copy of the test block (calls in the test are duplicated too)",
+  "pass": "LgZtripTest1",
+  "va": "100496c0",
+  "tag": "D"
+ },
+ {
+  "observed": "loop test only at the bottom, no guard",
+  "source_form": "do-while loop, or a loop whose first trip is provably executed",
+  "pass": "LgZtripTest1",
+  "va": "100496c0",
+  "tag": "D"
+ },
+ {
+  "observed": "address arithmetic p+off or a*b computed once in the preheader",
+  "source_form": "loop-invariant pure expression hoisted by GoptInvariantCodeMotion (block executes every iteration, no store/call in the loop can change its operands)",
+  "pass": "GoptInvariantCodeMotion",
+  "va": "1015c7c0",
+  "tag": "C",
+  "probe": "opt|licm|list_expr, list_chain",
+  "verdict": "confirmed"
+ },
+ {
+  "observed": "a load not hoisted out of a loop that contains a call or a store",
+  "source_form": "the loop has a call or a store that may alias the load: no hoist (only the address is hoisted and folded back)",
+  "pass": "GoptInvariantCodeMotion",
+  "va": "1015c7c0",
+  "tag": "C",
+  "probe": "opt|licm|list_store, list_call",
+  "verdict": "confirmed"
+ },
+ {
+  "observed": "loop compare of the index against the limit replaced by a compare of a strength-reduced pointer/IV against a hoisted limit; the original index vanishes if it has no other use",
+  "source_form": "[corrected vs part 1] for (i = 0; i < n; i++) a[i]...: LFTR rewrites 'i < n' to 'p < limit' (same relational direction, LoptTranslateOpcode of the original opcode; limit computed in the landing pad). It does NOT reverse the direction: a down-counting sub/jne loop is not produced by LFTR (the source counted down or the compare is a != 0 test of a decremented counter)",
+  "pass": "LoptLinearFunctionTestReplace",
+  "va": "1015a9c0",
+  "tag": "C"
+ },
+ {
+  "observed": "pointer incremented through the loop instead of base+index*scale",
+  "source_form": "[corrected vs part 1] strength reduction (LoptStrengthReduce, up to 32 rounds) first turns every IV+rc, IV-rc, IV*rc (integer class only) and every widening convert of a basic IV into its own induction variable; LoptBuildAddressModes then rebuilds scaled-index addressing only when the multiplier is the constant 1, 2, 4 or 8 and the base is loop live-in. A moving pointer therefore means element size not in {1,2,4,8} (12, 16, 24 ... byte structs), or a second non-compare use of the pointer IV, or a non-basic increment. The displacement-0 / member-array conditions of the 14.00 text are not in the 17.00 code",
+  "pass": "LoptBuildAddressModes",
+  "va": "10161000",
+  "tag": "C"
+ },
+ {
+  "observed": "rep stosd / rep movsd or memset/memcpy call replacing a loop",
+  "source_form": "a[i] = v / a[i] = b[i] loops over arrays that provably do not overlap (globals, __restrict)",
+  "pass": "LoptBlockMoveInit",
+  "va": "10158ea0",
+  "tag": "D"
+ },
+ {
+  "observed": "a counted loop with the body repeated k times with constant offset steps and no loop at all",
+  "source_form": "for loop with constant trip count <= 10, no call, innermost, /O2 (complete unroll)",
+  "pass": "LurUnroll",
+  "va": "100866b0",
+  "tag": "D"
+ },
+ {
+  "observed": "a counted loop unrolled by 4 or 8 with a remainder loop on float data",
+  "source_form": "float loop with unknown or non-dividing trip count at /O2",
+  "pass": "LurUnroll",
+  "va": "100866b0",
+  "tag": "D"
+ },
+ {
+  "observed": "a visible counted loop that is not unrolled",
+  "source_form": "build is /O1 or /Os style (size flag), loop has a call, an early exit, or the profile mode is instrumented",
+  "pass": "LurWorthIt",
+  "va": "1009b6f0",
+  "tag": "C"
+ },
+ {
+  "observed": "no optimization at all inside a very large function (no CSE, no loops optimized)",
+  "source_form": "function with 10,000 or more basic blocks (TLS 0xdc50 is the block count): GoptFuncIsHuge skips the sweeps",
+  "pass": "GoptFuncIsHuge",
+  "va": "1009c250",
+  "tag": "C"
+ },
+ {
+  "observed": "cmovcc selecting between two values",
+  "source_form": "x = c ? a : b, or if (c) x = a; where the arm is one cheap assign with no call, no faulting load",
+  "pass": "SsaSearchCmovs",
+  "va": "1009bd50",
+  "tag": "C"
+ },
+ {
+  "observed": "a conditional branch around one assignment although the arm looks trivial",
+  "source_form": "the arm contains a call, a memory read that may fault, or more than one tuple: SsaValidateCmovBlock rejects it",
+  "pass": "SsaValidateCmovBlock",
+  "va": "1009bef0",
+  "tag": "C"
+ },
+ {
+  "observed": "min/max of two loaded values done with minss/maxss or cmov on loaded data",
+  "source_form": "a < b ? a : b over loads (OPQUESTION of two address leaves canonicalised to an extract)",
+  "pass": "GoptCanonicalizeMinMaxOpquestion",
+  "va": "1018af30",
+  "tag": "C"
+ },
+ {
+  "observed": "shr reg,8*n then movzx of a register that was stored to a stack slot just before",
+  "source_form": "union/struct/array type pun: write the wide member, read a narrower overlapping member with no call between",
+  "pass": "MscAvoidStoreForwardStalls",
+  "va": "10179940",
+  "tag": "C"
+ },
+ {
+  "observed": "a narrower load right after a wider store to the same local still present as store+load",
+  "source_form": "a call between the write and the read, or the pieces are 16 bytes or more, or the write is volatile: the store-forward rewrite does not fire",
+  "pass": "MscAvoidStoreForwardStalls",
+  "va": "10179940",
+  "tag": "C"
+ },
+ {
+  "observed": "or [mem],r / and [mem],imm on a field with a single read-modify-write",
+  "source_form": "s.f |= v or s.f = (s.f & ~mask) | v with nothing else caching s.f between",
+  "pass": "OpeqTryBitAssignRewrite",
+  "va": "101a45b0",
+  "tag": "C"
+ },
+ {
+  "observed": "bt reg,reg followed by jc/jnc",
+  "source_form": "if (x & (1 << n)) or if ((x >> n) & 1) tested against zero, with a register shift count",
+  "pass": "PpGenBitTest",
+  "va": "10080fb0",
+  "tag": "C"
+ },
+ {
+  "observed": "test reg,imm with a constant single-bit mask",
+  "source_form": "if (x & CONST_BIT): constant mask, not a bt",
+  "pass": "PpGenBitTest",
+  "va": "10080fb0",
+  "tag": "I"
+ },
+ {
+  "observed": "a movzx/zero-extend that does not appear after a narrow producer",
+  "source_form": "narrow value (byte/word load or and with narrow mask) widened with a cast: PpZeroExtendPeep folds the extend into the producer",
+  "pass": "PpZeroExtendPeep",
+  "va": "1019bd80",
+  "tag": "C"
+ },
+ {
+  "observed": "a conditional jump directly after an arithmetic instruction with no test/cmp",
+  "source_form": "if (a - b), if (x &= m), if ((r = f()) ...) forms where the flags of the ALU op are used (EQ/NE/sign)",
+  "pass": "PpExtraCompare",
+  "va": "100b17c0",
+  "tag": "C",
+  "probe": "opt|ppcmp|*",
+  "verdict": "confirmed"
+ },
+ {
+  "observed": "the more frequent arm of an if/else is the fall-through regardless of source order",
+  "source_form": "target in a deeper loop or heavier block is placed as fall-through by FgSimpleBranchPredict; source order of the arms does not matter",
+  "pass": "FgSimpleBranchPredict",
+  "va": "1018e9a0",
+  "tag": "C"
+ },
+ {
+  "observed": "a jmp back to the function entry instead of a recursive call",
+  "source_form": "return f(...) self call in tail position in a function without C++ EH",
+  "pass": "FgEliminateTailRecursions",
+  "va": "10189220",
+  "tag": "C"
+ },
+ {
+  "observed": "a real call to itself in the game code although the source has return f(...)",
+  "source_form": "function has EH (try/catch or destructors), or the call is not in tail position, or PGO-instrumented",
+  "pass": "FgEliminateTailRecursions",
+  "va": "10189220",
+  "tag": "C"
+ },
+ {
+  "observed": "two blocks end in the same instructions and share one tail with a jump",
+  "source_form": "two arms of an if/else or switch cases ending in identical statements (tail merge)",
+  "pass": "FgTryTailMerge",
+  "va": "100b6d60",
+  "tag": "C",
+  "probe": "opt|tail|stores_swapped, same_call",
+  "verdict": "confirmed"
+ },
+ {
+  "observed": "two returns of the same value share one ret",
+  "source_form": "several return statements with the same value",
+  "pass": "FgReturnValueMerge",
+  "va": "1019d8f0",
+  "tag": "I"
+ },
+ {
+  "observed": "duplicate loop test at loop top and bottom of a while loop",
+  "source_form": "while loop whose test block was duplicated by FgTryLoopInversion (not under PGO-instrument, not in try)",
+  "pass": "FgTryLoopInversion",
+  "va": "100b48c0",
+  "tag": "C"
+ },
+ {
+  "observed": "lea reg,[a+b] used as a three-operand add",
+  "source_form": "a + b where a and b both stay live afterwards (non-destructive add)",
+  "pass": "PpSsaALUToLea",
+  "va": "10077c70",
+  "tag": "I"
+ },
+ {
+  "observed": "xor reg,reg for a zero assign and no mov reg,0",
+  "source_form": "zero constant assigned to an integer register",
+  "pass": "PpSsaMovZero",
+  "va": "10076230",
+  "tag": "I"
+ },
+ {
+  "observed": "a call present for a small function",
+  "source_form": "callee not yet seen (defined later in the TU), different TU without LTCG, varargs/alloca/setjmp/EH, too big by InlineeIsTooBig volume, or arguments non-constant so no benefit",
+  "pass": "InlineeIsTooBig",
+  "va": "101980b0",
+  "tag": "C"
+ },
+ {
+  "observed": "a small callee fully folded into the caller with branches removed",
+  "source_form": "call with constant arguments: InlBenefitForScope counts branches decided by the known arguments as saved code",
+  "pass": "InlBenefitForScope",
+  "va": "10100f60",
+  "tag": "C"
+ },
+ {
+  "observed": "a function whose body vanished into its callers",
+  "source_form": "small static/inline function below the inlining volume (args + 2) * _InliningVolume with the call-site benefit",
+  "pass": "Inline",
+  "va": "100969c0",
+  "tag": "C"
+ },
+ {
+  "observed": "compare+branch merged into setcc/cmov via OPQUESTION when the diamond is simple",
+  "source_form": "if (c) x = a; else x = b; with two cheap arms: MscBuildQuestion builds a question tuple before the cmov search",
+  "pass": "MscBuildQuestion",
+  "va": "1004e330",
+  "tag": "I"
+ },
+ {
+  "observed": "dead local never stored to the stack, even though its address escapes into a scope that does not survive",
+  "source_form": "local whose single store is dead after the last call: GdfRemoveDeadStores removes it; an address-taken local store is dead after the last call and live before any call",
+  "pass": "GdfRemoveDeadStores",
+  "va": "1009ea20",
+  "tag": "D"
+ },
+ {
+  "observed": "redundant store removed when a later store to the same address follows in the same block",
+  "source_form": "p->x = 1; p->x = 2; (no read of p->x or call in between): the first store is dropped",
+  "pass": "GdfRemoveDeadStores",
+  "va": "1009ea20",
+  "tag": "C",
+  "probe": "opt|dead|field_twice, ptr_store_store",
+  "verdict": "confirmed"
+ },
+ {
+  "observed": "two stores through different pointers both kept",
+  "source_form": "stores through unrelated pointers are not dead: only same-address stores in one block merge",
+  "pass": "GdfRemoveDeadStores",
+  "va": "1009ea20",
+  "tag": "D",
+  "probe": "opt|dead|ptr_store_store",
+  "verdict": "confirmed (different addresses only)"
+ },
+ {
+  "observed": "a null test (or any compare) of a pointer loaded from memory followed by a second load of the same pointer",
+  "source_form": "[corrected vs part 1] the 14.00 'different IL type' explanation is rejected for same-size integer/pointer loads: HshFindEntry matches a load entry when the type words are equal OR both are integer-class (mask 0x1e: signed, unsigned, pointer) with equal size. A second load of if (o->p) o->p->m therefore IS shared (sweep 2 CSE, GoptCommonSubExpression removes it). A visible second load means: a kill between the two (store through any pointer that may alias, call, or write to an overlapping symbol: GoptUpdateAvail), a volatile access, a float-vs-int view of the same bytes, the second load is on a path where the first is not available (join), or the function has 10,000 or more basic blocks (no CSE at all)",
+  "pass": "GoptCommonSubExpression",
+  "va": "101565b0",
+  "tag": "C"
+ },
+ {
+  "observed": "a pointer loaded once and reused for two member stores",
+  "source_form": "P* q = p->next; q->m = 1; q->n = 2; (a local pointer is loaded once; writing p->next->m = 1; p->next->n = 2; loads p->next twice)",
+  "pass": "GoptSingleUseCopyProp",
+  "va": "1010c770",
+  "tag": "D"
+ },
+ {
+  "observed": "same constant held in a register used in several stores with displacements",
+  "source_form": "the same constant used twice in memory-destination instructions with displacement (xor ecx,ecx; mov [eax+4],ecx; mov [eax+8],ecx)",
+  "pass": "Color",
+  "va": "101b7c60",
+  "tag": "D"
+ },
+ {
+  "observed": "a rotate instruction",
+  "source_form": "(x << n) | (x >> (32 - n)) or the _rotl intrinsic",
+  "pass": "OptRotatePeep",
+  "va": "10170250",
+  "tag": "I"
+ },
+ {
+  "observed": "not reg instead of xor reg,-1",
+  "source_form": "x ^ -1 or ~x",
+  "pass": "OptPeeps",
+  "va": "100aca70",
+  "tag": "C"
+ },
+ {
+  "observed": "and reg,mask instead of idiv/rem for a modulo",
+  "source_form": "x % 2^k with x known non-negative (unsigned or provably positive)",
+  "pass": "OptPeeps",
+  "va": "100aca70",
+  "tag": "C"
+ },
+ {
+  "observed": "shl reg,n instead of imul reg,2^n; or imul where the source shifts",
+  "source_form": "x * 2^n (multiply by power of two becomes a shift via Mul2Shift/OptShlToMul); (x << n) * c re-folds into one multiply",
+  "pass": "OptShlToMul",
+  "va": "101ac070",
+  "tag": "C"
+ },
+ {
+  "observed": "lea reg,[a-b] replaced by sub, a + -b becomes sub",
+  "source_form": "a + (-b) in the source",
+  "pass": "OptTryNeg",
+  "va": "100747c0",
+  "tag": "I"
+ },
+ {
+  "observed": "two shifts collapsed to one with the summed count",
+  "source_form": "(x << a) << b or (x >> a) >> b with constants a, b",
+  "pass": "OptFoldShifts",
+  "va": "1016f3a0",
+  "tag": "I"
+ },
+ {
+  "observed": "and with a mask applied before a shift or convert instead of after",
+  "source_form": "constant masks are pushed through shifts and narrow converts",
+  "pass": "OptPushCstMask",
+  "va": "1016fa40",
+  "tag": "I"
+ },
+ {
+  "observed": "float constant arithmetic done in single precision although the source writes a double literal",
+  "source_form": "float x; x * 2.0 under /fp:fast: OptDoubleConstMakeSingle makes the constant single",
+  "pass": "OptPeeps",
+  "va": "100aca70",
+  "tag": "C"
+ },
+ {
+  "observed": "non-destructive: plain add instead of lea when the result can overwrite an input",
+  "source_form": "a = a + b form (Opeq op-equals) or last use of an operand",
+  "pass": "Opeq",
+  "va": "1004dde0",
+  "tag": "I"
+ },
+ {
+  "observed": "two lea or address computations merged into one addressing mode [base+index*scale+disp]",
+  "source_form": "p[i].f, a[i+1], p->arr[i] address arithmetic folded by AddrModes after the loop optimizer ran",
+  "pass": "AddrModes",
+  "va": "10062620",
+  "tag": "D"
+ },
+ {
+  "observed": "AddrModes runs in the code generator instead of before the flow opts",
+  "source_form": "build without /Og (or managed): address-mode folding in dop2_Codegen, not in PreLowerGlobalOpts",
+  "pass": "AddrModes",
+  "va": "10062620",
+  "tag": "C"
+ },
+ {
+  "observed": "mov r32,r32 or movzx zero-extend absent after a 32-bit write",
+  "source_form": "x64: any 32-bit register write zeroes the upper half; LgoTrackZero removes explicit extends of values written as 32 bits",
+  "pass": "LgoTrackZero",
+  "va": "1006ef20",
+  "tag": "I"
+ },
+ {
+  "observed": "mov reg,0 stored to memory twice kept as separate immediates",
+  "source_form": "immediate stores [mem],imm never go through a register; only repeated constants used with displacement-carrying instructions get a register",
+  "pass": "Color",
+  "va": "101b7c60",
+  "tag": "D"
+ },
+ {
+  "observed": "a block-move (rep movs / memcpy call) for a struct copy and no field-by-field copy",
+  "source_form": "struct assignment of a plain aggregate: block move intrinsic (LoptBlockMoveInit / MscHandleBlockIntrinsic) when size above the inline threshold",
+  "pass": "GoptCleanUp",
+  "va": "100a3260",
+  "tag": "I"
+ },
+ {
+  "observed": "hash temp with one definition and one use shown as a plain expression (no extra register)",
+  "source_form": "expression computed once and used once after CSE bookkeeping: GoptCleanUp turns it back into a tree",
+  "pass": "GoptCleanUp",
+  "va": "100a3260",
+  "tag": "I"
+ },
+ {
+  "observed": "two computations of a-5 and a+(-5) not shared (unsigned operands)",
+  "source_form": "HshBuildTable rewrites OPSUB of a signed-integer value (class 1) by a constant into OPADD of the negated constant before hashing, so signed a-5 and a+(-5) share one entry; unsigned class-2 subtraction is not rewritten",
+  "pass": "HshBuildTable",
+  "va": "100a4b80",
+  "tag": "C"
+ },
+ {
+  "observed": "a+b and b+a computed once (commutative sharing); a-b and b-a computed separately",
+  "source_form": "HshFindEntry matches commutative opcodes with the operand order swapped (IsOpcodeCommutative); non-commutative ones only in the same order",
+  "pass": "HshFindEntry",
+  "va": "100a1f20",
+  "tag": "C"
+ },
+ {
+  "observed": "a repeated call result, volatile read or store is not shared; a repeated pure intrinsic (_rotl, abs, sqrt style) is",
+  "source_form": "calls (tuple kinds 0xd/0xe) and anything with QuerySideEffectHelper are never hashed; an intrinsic (kind 0x12) is hashed only when Intrin_attrs bit 0x40 or MscCanCSEIntrin allows it, MscWantToCSEIntrin agrees and the destination has no side effect. To share a call result, store it in a local",
+  "pass": "HshBuildTable",
+  "va": "100a4b80",
+  "tag": "C"
+ },
+ {
+  "observed": "same address loaded once as int and once as float, or as two different-size integers, is two loads",
+  "source_form": "hash entries match on exact type word, or on integer-class + equal size (signed/unsigned/pointer are interchangeable), or vector/aggregate (class 6/7) of equal size that can be enregistered; float class matches only identical type. A union/pun read of the same bytes with a different class reloads",
+  "pass": "HshFindEntry",
+  "va": "100a1f20",
+  "tag": "C"
+ },
+ {
+  "observed": "expression value kept in a register across blocks (hash temp) only when the temp is available on every path",
+  "source_form": "a hash temp (symbol >= 128) is substituted for the repeat only when its bit is in the available set (0xde08) at that tuple; a kill (write to any operand symbol, GoptKillExpr overlap rule) clears it, joins intersect",
+  "pass": "GoptCommonSubExpression",
+  "va": "101565b0",
+  "tag": "C"
+ },
+ {
+  "observed": "an operand value recomputed after a write to one of its variables",
+  "source_form": "GoptUpdateAvail: a write to a symbol with no alias class (sym+0x1c == 0), a volatile/compromised one or a call result kills every expression that reads it (+0x48 vector) and every overlapping sibling symbol; a write to an aliased symbol kills only the recorded copies (+0x4c)",
+  "pass": "GoptUpdateAvail",
+  "va": "10059380",
+  "tag": "C"
+ },
+ {
+  "observed": "copy of a global into a local is kept (one load of the global, uses read the local)",
+  "source_form": "with function flag 0x4000 (MscAvoidGlobalRefetching) the copy propagator refuses to replace a use of the local by the global symbol (kind 7), except for SSE constant mask symbols; the global is fetched once",
+  "pass": "GoptCopyPropagation",
+  "va": "1005aca0",
+  "tag": "C"
+ },
+ {
+  "observed": "call through an imported function loads the import slot once, then calls through a register",
+  "source_form": "GoptCopyPropagation: a call whose callee is an import (symbol bits 10 and 11) gets the callee replaced by get_import_helper (user var), only when function flag 0x78000000 bits are set",
+  "pass": "GoptCopyPropagation",
+  "va": "1005aca0",
+  "tag": "C"
+ },
+ {
+  "observed": "a constant or address is not folded into a memory-address operand: lea / mov of the constant stays",
+  "source_form": "GoptCanCopyValue refuses to put an int/float constant (leaf kinds 7/8) or a procedure address (kind 4) into an operand flagged as a memory reference base (+0x1c bit 0x80)",
+  "pass": "GoptCanCopyValue",
+  "va": "1010f280",
+  "tag": "C"
+ },
+ {
+  "observed": "a narrow value copied into a wider use keeps its own register / extra movzx-movsx",
+  "source_form": "GoptCanCopyValue: for integer classes the copy value's size must be >= the use's size ((copy type & 0xfff) < (use type & 0xfff) returns no); a short temp used as int is not substituted",
+  "pass": "GoptCanCopyValue",
+  "va": "1010f280",
+  "tag": "C"
+ },
+ {
+  "observed": "a loop induction variable copy is not propagated inside the loop phase",
+  "source_form": "with TLS 0xde5f (loop optimization active) GoptCanCopyValue refuses when the value is an induction variable and LoptCantCopyPropVariable says the use must keep its own variable",
+  "pass": "GoptCanCopyValue",
+  "va": "1010f280",
+  "tag": "C"
+ },
+ {
+  "observed": "t = a+b; x = t emitted as x = a+b (no t register); a copy that survives has another use between",
+  "source_form": "GoptLocalCopyPropagation (last step of GlobalOptimize): GoptLocalForwardCopyPropagation merges a copy x = t into the defining tuple of t when t's first use is that copy, the copy is the next instruction with side effects, the types are compatible, t is a plain local (not an equivalence member, not exception-visible); otherwise GoptLocalReverseCopyPropagation tries the other direction",
+  "pass": "GoptLocalCopyPropagation",
+  "va": "100623b0",
+  "tag": "C"
+ },
+ {
+  "observed": "0x512 loads become plain assigns; a volatile destination keeps a distinct opcode",
+  "source_form": "GoptLocalCopyPropagation turns OPLOAD (0x512) into OPASSIGN (0x510), or into 0x511 when any destination HasVolatile, and OPPAREN (0x517) between two symbols that have defs into OPASSIGN",
+  "pass": "GoptLocalCopyPropagation",
+  "va": "100623b0",
+  "tag": "C"
+ },
+ {
+  "observed": "assignment to a local whose value is never read afterwards is absent",
+  "source_form": "GdfInstrLiveDead: a tuple whose destination symbol is not in the live-out set (and, for symbols with overlapping equivalents, none of the overlapping equivalents is live) and that has no side effect is deleted (GdfNoteDeadStore sets the changed flag; in a loop it also sets the loop-changed flag 0xde66). Whether a store before return survives depends on the live-out set (return symbol, address-taken and volatile symbols are live): the live-set construction itself (GdfCalcLiveDead) was not read",
+  "pass": "GdfRemoveDeadStores",
+  "va": "1009ea20",
+  "tag": "C"
+ },
+ {
+  "observed": "x = x (self assign) absent",
+  "source_form": "an OPASSIGN whose destination and source compare equal (CmpLeafs) and that has no side effect is dropped in GdfInstrLiveDead",
+  "pass": "GdfInstrLiveDead",
+  "va": "100a0490",
+  "tag": "C"
+ },
+ {
+  "observed": "result of a call is discarded but the call stays; or a discarded call to a known side-effect-free function disappears",
+  "source_form": "a call tuple (kind 0xe) is kept when QueryCallSideEffect says so, when the callee is noreturn (BottomUpInformation::get_ipIsNoReturn) or flagged +0x20 bit 0x80; only a callee with bit 4 of +0x3f (interprocedurally proven side-effect free, TLS 0xdd2c == 0) is deleted when its result is dead. A dead result of a call that has side effects is moved to a throw-away temp register: the call stays, the store goes",
+  "pass": "GdfInstrLiveDead",
+  "va": "100a0490",
+  "tag": "C"
+ },
+ {
+  "observed": "a read of a volatile / excepting memory location whose value is unused is still emitted",
+  "source_form": "GdfInstrLiveDead replaces the dead destination of a side-effecting load tuple (kinds 0xc/0xd, QuerySideEffectDst false) by a temp register (SymMakeTmpReg) and keeps the tuple; a dead pure load is deleted",
+  "pass": "GdfInstrLiveDead",
+  "va": "100a0490",
+  "tag": "C"
+ },
+ {
+  "observed": "store through a pointer to a local aggregate treated as a store to the local (and dropped when dead)",
+  "source_form": "when the destination memory reference's base pointer symbol has a single known target (symbol type 1 with attribute bits (+0x3f>>1&7)==1, no extra offset, +0x40 bit 1) the store is analysed as a store to that target symbol; other pointer stores are only removed when a later identical address expression (CmpLeafs) is stored again with no use in between (ItfUseInRange) and the store has no side effect",
+  "pass": "GdfInstrLiveDead",
+  "va": "100a0490",
+  "tag": "C"
+ },
+ {
+  "observed": "whole functions with 10,000 or more basic blocks keep every store",
+  "source_form": "GlobalOptimize stops before the sweeps when GoptFuncIsHuge; the early GoptDeadStores of step 5 is all that runs",
+  "pass": "GlobalOptimize",
+  "va": "1009c270",
+  "tag": "C"
+ },
+ {
+  "observed": "index kept as a separate register next to a moving pointer (two inductions)",
+  "source_form": "LoptFindCandidates mode 1: integer-class tuples OPADD/OPSUB (IV +- region constant, IV must be basic-increment, live-in, type compatible), OPMUL (IV * region constant that is not a bad-SR multiplier and not in the 0xde1c set) and OPCONVERT to 8 bytes of a widenable IV each become a new IV; float IVs (class 5) are never reduced, interior GC pointers are skipped",
+  "pass": "LoptFindCandidates",
+  "va": "1010e7f0",
+  "tag": "C"
+ },
+ {
+  "observed": "movsxd of the loop index hoisted: a 64-bit index/pointer instead of sign-extending i each iteration",
+  "source_form": "OPCONVERT of a safe induction variable to 8 bytes (i as int used as an index) is a strength-reduction candidate when LoptCanWidenInductionVariable (no overflow assumption conflict: signed, or unsigned with the conditions on 0x2000/0x1000 types); the 64-bit copy is then the IV. An int index that is unsigned or whose widening is refused keeps movsxd/mov eax,eax in the loop",
+  "pass": "LoptStrengthReduce",
+  "va": "1015e900",
+  "tag": "C"
+ },
+ {
+  "observed": "no multiply in the loop for i*K, only an add of K per iteration",
+  "source_form": "IV * constant (K not marked bad for SR) becomes t += K; the strength-reduced IV is initialised in the landing pad (LoptMakeIVorRC) and updated by LoptInsertIVUpdates after the original update",
+  "pass": "LoptStrengthReduce",
+  "va": "1015e900",
+  "tag": "C"
+ },
+ {
+  "observed": "a field of the object behind a loop-invariant pointer lives in a register for the whole loop, loaded before and stored after",
+  "source_form": "LoptScalarReplace: a load or store (0x512 / 0x510 with a memory-ref operand) whose base pointer is a region constant (loop invariant) and whose type CanEnreg becomes a temp; it is promoted only if every other reference to that symbol or its equivalents in the loop is a plain side-effect-free load/store of the same memory ref (any direct symbol use, volatile access, or non-plain access cancels it). The load goes to the landing pad when the loop reads it, the store is sunk to the exit pad when the loop writes it (LoptOptimizeSinkPad)",
+  "pass": "LoptScalarReplace",
+  "va": "1015a0d0",
+  "tag": "C"
+ },
+ {
+  "observed": "a field of a loop-invariant object is re-read/re-written every iteration",
+  "source_form": "scalar replacement was cancelled: a call or another access through an alias that appears as a direct symbol use / non-plain tuple in the loop clears the candidate bit (+0x3a bit 0x20) for the symbol and every member of its equivalence list; a base pointer that is itself modified in the loop is not a region constant",
+  "pass": "LoptScalarReplace",
+  "va": "1015a0d0",
+  "tag": "C"
+ },
+ {
+  "observed": "loop counter compared directly with end pointer: no index register left",
+  "source_form": "LoptFindCandidates mode 2 + LoptLFTRCmp: a compare of an IV against a region constant is rewritten against a hoisted limit expression for the strength-reduced IV when a reduced IV exists",
+  "pass": "LoptLinearFunctionTestReplace",
+  "va": "1015a9c0",
+  "tag": "C"
+ },
+ {
+  "observed": "rol/ror (_rotl/_rotr intrinsic, no shift pair) where source has (x << n) | (x >> (W - n)) or the constant shift pair summing to the width",
+  "source_form": "OptRotatePeep (native, not managed, operand size <= 8, unsigned): OPOR of an OPSHL and an OPSHR over equal trees whose constant counts add up to 8*size, or counts n and (W + (-n)); size 1/2 uses the 8/16 bit rotate intrinsic ids 0x5f5-0x5f8, size 8 the 64-bit ids 0x32d/0x32e, size 4 the 0x9f/0xa0 ids. A signed x or a side-effecting x subtree does not fold",
+  "pass": "OptRotatePeep",
+  "va": "10170250",
+  "tag": "C"
+ },
+ {
+  "observed": "x*K1 + x*K2 style: (x + c) * K emitted as x*K + c*K",
+  "source_form": "OptDistrib / OptIsLegalDistrib: a multiply or left shift by an integer constant over an OPADD that has a constant operand is distributed when c*K does not overflow the type (round-trip FixIval check); the result then folds into lea/addressing. Called from OptTdCanonTree, OptPureExpr, Factoring, OptCleanupHelper",
+  "pass": "OptDistrib",
+  "va": "1004ca30",
+  "tag": "C"
+ },
+ {
+  "observed": "x+0, x*1, x&-1, x|0 absent; float x*1.0 absent but float x+0.0 kept under /fp:precise",
+  "source_form": "OptIdentityCst returns the identity element: 0 for add, sub, shl, shr, or, xor; 1 for mul and div; all-ones for and (FixIval of -1); float add/sub identity 0.0 only when FPMOperationIsAllowed(3), float mul/div identity 1.0 always (single and double sizes up to 16 bytes classes 5, 0xc, 0xd). Used by FactRemConst and OptFoldShifts",
+  "pass": "OptIdentityCst",
+  "va": "1004d4d0",
+  "tag": "C"
+ },
+ {
+  "observed": "narrow arithmetic: (short)(a+b) computed in a narrower type, or a convert that disappears because the operand already has the target type",
+  "source_form": "OptPopCvt: an OPCONVERT whose operand tree already has the target type is lifted away (OptLiftSrc); otherwise the inner convert is re-created on a new temp register of the narrowed type and pushed down (OptPushShortConvertWayDown) so the operation runs at the narrow size; flag 0xf6ec marks a changed tree",
+  "pass": "OptPopCvt",
+  "va": "1004c100",
+  "tag": "C"
+ },
+ {
+  "observed": "a + -b emitted as a - b, -(-a) as a, -(a-b) as b-a",
+  "source_form": "OptTryNeg pushes a negation through OPNEG/OPSUB/OPADD/OPCONVERT/constants; for constants it negates in place with FixIval (value wraps in the type), mode argument 0-3 selects how far a neg may be pushed (3 = only through ADD/SUB)",
+  "pass": "OptTryNeg",
+  "va": "100747c0",
+  "tag": "C"
+ },
+ {
+  "observed": "xor r,r instead of mov r,0 (except between a cmp and its jcc/setcc)",
+  "source_form": "PpSsaMovZero: mov of constant 0 to a register of size != 1 becomes xor r,r only when the condition codes are not live at that tuple (PpCcLiveAtTuple == 0); when a flag consumer follows the previous compare the mov r,0 stays",
+  "pass": "PpSsaMovZero",
+  "va": "10076230",
+  "tag": "C"
+ },
+ {
+  "observed": "or r,-1 instead of mov r,-1 (32/64 bit all-ones) when flags are dead",
+  "source_form": "PpSsaMovMinusOne: mov r,-1 (or 0x00000000FFFFFFFF at size 4) becomes the or-with-minus-one form (machine op 0x16d) when flags are not live and the immediate is not a relocatable symbol; size 2 handled separately",
+  "pass": "PpSsaMovMinusOne",
+  "va": "100762b0",
+  "tag": "C"
+ },
+ {
+  "observed": "cmp instead of sub when the difference is only tested (flags only)",
+  "source_form": "PpSsaSubToCmp: a sub whose register result is dead and whose consumer does not use carry/overflow incompatibly (PpSsaNotUseCarryOverflow) becomes cmp (machine op 0x32)",
+  "pass": "PpSsaSubToCmp",
+  "va": "10196500",
+  "tag": "C"
+ },
+ {
+  "observed": "16-bit compare with an immediate shown as a 32-bit compare of the extended register",
+  "source_form": "PpSsaLengthenCompare: a size-2 compare of a register against an immediate whose defining instruction is a zero/sign extend (ops 0x15b/0x15d/0x160/0x162) or a constant move and whose immediate fits the extension is retyped to size 4 and the register to its 32-bit subregister; avoids the 66h prefix and a partial register",
+  "pass": "PpSsaLengthenCompare",
+  "va": "1019c060",
+  "tag": "C"
+ },
+ {
+  "observed": "SsaPeepIterations is a fixpoint driver: each machine tuple is offered to the PpSsa* peepholes until no peephole fires",
+  "source_form": "callees read: PpSsaALUToLea, AddImmed, AddReg, Cmp, Test, SrcTest, Lea, MovAddToLea, SplitComplexLea, TryRewriteLea, FoldShl, Shl, Sar, SignExtend, MOVZX, Movzxd, ExtendByteToWord, ForwardHighZero, SignZeroExtendProp, IndirLoad, IndirStore, MovIndir, Mov, MovZero, MovMinusOne, RegCopy, TryRemoveMOV, MoveUseUp, SwapMovs, RetargetAddImmed, HoistAddImmed, XOR, XADD, SubToCmp, ExtraCompare, DeadStores and the vector shuffles; rules for each are in section 3.19",
+  "pass": "SsaPeepIterations",
+  "va": "10076bf0",
+  "tag": "C"
+ },
+ {
+  "observed": "an invariant load or expression of a loop computed once, after the loop's zero-trip guard (test; je) and before the loop label",
+  "source_form": "the load/expression written INSIDE the loop body: hoisted when its hash temp is available at the loop block entry (nothing in the loop kills it), every operand is a region constant (GoptInvariantCodeMotionOk: bit set 0xde28 and (0xde1c or not 0xde14)), no side effect (QuerySideEffectHelper(t,1)), and the block dominates all loop exits (bit 0xde30) or the result is already a region constant (0xde28/0xde2c); the tuple moves to the landing pad 0xde54",
+  "pass": "GoptInvariantCodeMotion",
+  "va": "1015c7c0",
+  "tag": "C",
+  "probe": "opt|licm|list_load, list_expr, list_chain",
+  "verdict": "confirmed",
+  "inverse": "invariant code between the loop guard and the loop label = written inside the loop; the same code BEFORE the guard = a local computed before the loop by hand"
+ },
+ {
+  "observed": "an invariant load stays inside the loop (memory operand of imul/add) although its pointer is not modified",
+  "source_form": "the loop has a store through another pointer (q->s = ...) or a call: the hash temp is not available in the loop, so no hoist; a hand-hoisted local stays in a register instead",
+  "pass": "GoptInvariantCodeMotion",
+  "va": "1015c7c0",
+  "tag": "C",
+  "probe": "opt|licm|list_store vs list_store_hand, list_call",
+  "verdict": "confirmed",
+  "inverse": "memory operand of an invariant inside a loop that stores or calls = p->m read in the loop; a register = the programmer cached it in a local before the loop"
+ },
+ {
+  "observed": "an invariant load read only on a conditional path inside the loop stays in the loop",
+  "source_form": "the block does not dominate all loop exits (LoptBlockDominatesAllExits false), so only results already marked region constant are hoisted; loads are not speculated",
+  "pass": "GoptCodeMotionBlock",
+  "va": "1015c650",
+  "tag": "C",
+  "probe": "opt|licm|list_cond vs list_cond_hand",
+  "verdict": "confirmed",
+  "inverse": "an invariant load inside an if within a loop = read inside the if in the source; loaded once before the guard = hand-hoisted local"
+ },
+ {
+  "observed": "an invariant volatile load stays in the loop as its own mov each iteration",
+  "source_form": "volatile access: QuerySideEffectHelper is true, no hoist and no fold into the arithmetic operand",
+  "pass": "GoptInvariantCodeMotion",
+  "va": "1015c7c0",
+  "tag": "C",
+  "probe": "opt|licm|list_volatile",
+  "verdict": "confirmed",
+  "inverse": "a separate mov of an unchanging location in every iteration with no store/call in the loop = volatile-qualified access"
+ },
+ {
+  "observed": "in a vectorized counted loop the invariant load appears once per loop copy (vector pre-header movd+pshufd, unrolled scalar pre-header, remainder as memory operand)",
+  "source_form": "the vectorizer copies the loop; invariant code motion runs on each copy; a hand-hoisted local is loaded once before all copies (part-1 claim 'member load NOT hoisted' corrected)",
+  "pass": "GoptInvariantCodeMotion",
+  "va": "1015c7c0",
+  "tag": "C",
+  "probe": "opt|licm|invariant_load vs hoisted_load",
+  "verdict": "confirmed",
+  "inverse": "one load per loop copy (and a memory operand in the remainder) = the member read in the loop body; a single load before the isa check = hand-hoisted local"
+ },
+ {
+  "observed": "a load reused (no reload) across a store to the same base register at a disjoint displacement",
+  "source_form": "machine SSA load reuse: PpSsaIndir1Compatible2 (same base SSA value, same index or none, same scale, same displacement symbol) and PpSsaIndir1Overlaps2 says no overlap when [disp, disp+size) ranges are disjoint; constant indexes and p+1 fold into the displacement",
+  "pass": "PpSsaIndir1Overlaps2",
+  "va": "1019ab30",
+  "tag": "C",
+  "probe": "opt|ldre|store_disjoint, store_const_index, store_derived_base, opt|cse|load_store_otherfield",
+  "verdict": "confirmed",
+  "inverse": "a single load across a store at another offset of the same register = the source may have read the field twice (two reads and one read give the same code)"
+ },
+ {
+  "observed": "a reload after a store that partially overlaps, uses an index register, another base register, or a global",
+  "source_form": "PpSsaIndir1Compatible2 fails (index on one side only, other base SSA value, global vs register) or the ranges overlap: may alias, the second read stays",
+  "pass": "PpSsaIndir1Compatible2",
+  "va": "100a3060",
+  "tag": "C",
+  "probe": "opt|ldre|store_overlap, store_index, store_other_base, store_global",
+  "verdict": "confirmed",
+  "inverse": "a reload of p->m right after a store through another pointer/global/variable index = the source read p->m twice (a temp would not reload)"
+ },
+ {
+  "observed": "a load right after a store to the same place is replaced by the stored register (movsx for a narrower read), but a wider read or an int read of a float store reloads",
+  "source_form": "PpSsaIndirLoad: same address, the store covers the load (PpSsaIndir1Covers2), same int/float class (0x5000), register resizable (MscCanResizeRegisterToSize), store dominates the load with no partially interfering store/call in between (PpSsaTupDominatesIndir, max 100 tuples in one block)",
+  "pass": "PpSsaIndirLoad",
+  "va": "10073630",
+  "tag": "C",
+  "probe": "opt|fwd|wide_narrow, float_int, narrow_wide, other_base_between",
+  "verdict": "confirmed (100-tuple window not testable)",
+  "inverse": "a store then a reload of the same address = the read is wider than the store, crosses int/float (type pun), or another pointer store sits between"
+ },
+ {
+  "observed": "the first of two stores to p->m removed although another pointer is stored to in between",
+  "source_form": "GdfInstrLiveDead: a pointer store is dead when a later store to the same address follows with no USE in range (ItfUseInRange); stores elsewhere are not uses, loads of a disjoint field of the same base are not uses",
+  "pass": "GdfInstrLiveDead",
+  "va": "100a0490",
+  "tag": "C",
+  "probe": "opt|dead|ptr_store_store, ptr_self_load_between vs ptr_load_between",
+  "verdict": "confirmed",
+  "inverse": "one store where the source might have two = an earlier store to the same field was overwritten with only stores or disjoint same-base reads in between; a read through another pointer in between keeps both"
+ },
+ {
+  "observed": "two arms of an if/else whose last instructions are identical share one copy (the call/stores after a mov of the differing argument)",
+  "source_form": "FgTryTailMerge: a `jmp L` block and L's other predecessor, up to 30 instructions back (FgDagFindStartTuple stops at labels, conditional branches, kinds 0x16/0x17/0x19/0xf), matched bottom-up in dependence-DAG order by FgMdInstrsMatch (same opcode, size, operands incl. registers, same callee); statement order inside the tails may differ; not under PGO instrumentation",
+  "pass": "FgTryTailMerge",
+  "va": "100b6d60",
+  "tag": "C",
+  "probe": "opt|tail|stores_same_order == stores_swapped, same_call",
+  "verdict": "confirmed (part-1 claim 'identical tails NOT merged' corrected: same_call is merged)",
+  "inverse": "`mov ecx,K1; jcc L; mov ecx,K2; L: call f` = the call written in both arms with different constants (if/else); `neg; sbb; add` before the call = a ?: in the argument; shared tails do not tell the order of independent statements in each arm"
+ },
+ {
+  "observed": "the last statement before a function exit copied into every path, each copy followed by its own epilog",
+  "source_form": "FgEarlyTailDup (in dop2_GlobalRegAlloc): a call-free exit block with n <= 2 pre-RA IL instructions and preds*n <= 8 is copied into each predecessor; a store of a constant counts 2 (constant in a register), a store of a register 1",
+  "pass": "FgEarlyTailDup",
+  "va": "1016b3f0",
+  "tag": "C",
+  "probe": "opt|tail|exit_dup1, exit_two_reg, exit_two_reg_3preds, exit_dup1_4preds vs exit_dup2, exit_two_int, exit_three_int, exit_three_reg",
+  "verdict": "confirmed (instruction count is pre-RA: corrected after exit_two_int)",
+  "inverse": "the same 1-2 instruction statement + epilog on every path = ONE statement after the if/else in the source; a shared tail reached by jmp = 3+ IL instructions or a call"
+ },
+ {
+  "observed": "test/cmp 0 absent: the conditional jump uses the flags of and/sub/or/xor; `r < 0` becomes js/jns",
+  "source_form": "PpExtraCompare: walking back in the block from the compare against 0 over instructions that do not trash flags, the instruction that wrote r is an ALU op of the 0x276-0x285 class; lea (no flags), imul, shifts keep the test; a nonzero immediate keeps the cmp",
+  "pass": "PpExtraCompare",
+  "va": "100b17c0",
+  "tag": "C",
+  "probe": "opt|ppcmp|and_ne, and_gt, sub_ne, sub_lt vs add_eq, imul_ne, shr_ne, and_ne_cmp5",
+  "verdict": "confirmed",
+  "inverse": "and/sub/or/xor r then jcc without test = `if (r op 0)` on the kept result; sub then js/jns = `if (a - b < 0)` (or >= 0) on a kept difference; lea/imul/shr followed by test = the sum/product/shift compared with 0"
+ }
+]

@@ -1,0 +1,116 @@
+{
+  "schema": "ncolor_sched_inverse.v1",
+  "compiler": "msvc_2012_cl_17.00.61030_x86_amd64_c2.dll",
+  "sources": [
+    "local/c2decomp/fn/10066390_NColor.c",
+    "local/c2decomp/fn/10184d70_NColPrioritizeCandidates.c",
+    "local/c2decomp/fn/10068300_NColProcessCandidate.c",
+    "local/c2decomp/fn/10066040_NColFoldTooCheap.c",
+    "local/c2decomp/fn/1009e410_NColMdGetRegOrder.c",
+    "local/c2decomp/fn/1009e500_NColMdGetPrefRegOrder.c",
+    "local/c2decomp/fn/10185380_NColBuildSpillAvoid.c",
+    "local/c2decomp/fn/1019dc60_NColSinkStores.c",
+    "local/c2decomp/fn/101bbb10_Spillcosts.c",
+    "local/c2decomp/fn/100e65c0_SchComputeStaticPriority.c",
+    "local/c2decomp/fn/100e5be0_SchmdComputeDynamicPriority.c",
+    "local/c2decomp/fn/100e5ea0_SchAddToReadyList.c",
+    "local/c2decomp/fn/100e5600_SchSelectInstrs.c",
+    "local/c2decomp/fn/100e8410_PpOptimizeGlobalAddrs.c",
+    "local/c2decomp/fn/1019ce10_MdmCreateImageBase.c"
+  ],
+  "ncolor_pipeline": [
+    "NColCanon",
+    "NColInitializeSyms",
+    "NColDoLiveness",
+    "NColBuildInfo",
+    "NColSubsumption",
+    "NColFoldTooCheap",
+    "NColBuildSpillAvoid",
+    "NColPrioritizeCandidates",
+    "NColProcessCandidate",
+    "NColPostspill",
+    "NColInsertPhysregSpills",
+    "NColRewriteCandidate",
+    "NColSinkStores",
+    "NColAdjustTransferSpills",
+    "NColDetectDuplicateSpills"
+  ],
+  "ncolor_rules": [
+    {
+      "id": "NC1",
+      "name": "6-bucket candidate priority & loop-depth weighting",
+      "c2_fn": "NColPrioritizeCandidates @ 10184d70",
+      "rule": "Candidates (tagNCOLLIFETIME, stride 0x5c) are partitioned into 6 buckets: [0] non-int/FP/XMM single-block, [1] non-int/FP/XMM multi-block, [2] int/ptr non-const single-block, [3] int/ptr non-const multi-block, [4] int/ptr const-only-def (NColUsesOnlyConsts) single-block, [5] int/ptr const-only-def multi-block. Single-block priority = (start_tup - end_tup) + total_tups (shorter live range = higher priority). Multi-block priority sums over each block b: +(max_pressure + 4 - pressure[b]) * refs_in_b * 8 * (1 << (2 * loop_depth[b])) if referenced in b, else -pressure[b] * (1 << (2 * loop_depth[b])) if only live-through.",
+      "observable_diff": "Draft spills a variable that retail keeps in a register (or vice versa), or swaps which variable gets a callee-saved register across a call/loop.",
+      "inverse_action": "Check live-through blocks and loop nesting: a value live-through high-pressure blocks without uses gets negative priority (4^depth penalty) and spills first. Narrow the live range (sink declaration/load closer to use, or re-read from memory inside a cold branch) or match loop nesting depth."
+    },
+    {
+      "id": "NC2",
+      "name": "6-pass physical register preference order & anti-pref r12/rbp/r13",
+      "c2_fn": "NColMdGetRegOrder @ 1009e410, NColMdGetPrefRegOrder @ 1009e500",
+      "rule": "For GPRs, NColMdGetPrefRegOrder fills the preference list in 6 passes: (1) primary table (DAT_10002704) volatile OR already-used callee-saved (sym_flags & 0x10) not in anti-pref BV (+0x44); (2) secondary table (DAT_1000553c) volatile not anti-pref; (3) primary unused callee-saved not anti-pref; (4) secondary callee-saved not anti-pref; (5) primary anti-pref; (6) secondary anti-pref. Anti-pref BVs penalize r12/rbp/r13 due to SIB/disp8/REX encoding overhead.",
+      "observable_diff": "Retail uses r12, rbp, or r13 (or an extra callee-saved register) where draft stays in rbx/rsi/rdi/r14/r15, or callee-saved register identities are permuted.",
+      "inverse_action": "Presence of r12/rbp/r13 in retail proves all preferred GPRs were simultaneously live at that point (increase live-value count or check for a missing local/CSE kept across a call). Permuted callee-saved registers mean the first-colored candidate changed order (check NC1 live-range length and bucket)."
+    },
+    {
+      "id": "NC3",
+      "name": "Rematerialization & foldable-def folding (NColFoldTooCheap)",
+      "c2_fn": "NColFoldTooCheap @ 10066040",
+      "rule": "If a candidate's defs are all identical (Tuple::CmpInstrs == 0), NColMdIsFoldableDef and NColCanRecalc hold, the def has no memory-side-effect operand (opr+0xc != 6), and every use has NColMdNoFoldBenefit != 0x7fffffff, NColor folds the def directly into every use and removes the def tuple.",
+      "observable_diff": "Retail recomputes an address (lea) or folds a memory operand / constant into each use, whereas draft materializes it into a register once (or vice versa).",
+      "inverse_action": "If retail folds where draft keeps a register, ensure the expression has a single invariant base/constant (remove redundant local copy or second non-identical assignment). If retail keeps a register where draft folds, check if the value is modified on another path or crosses a clobber that breaks NColCanRecalc."
+    },
+    {
+      "id": "NC4",
+      "name": "Non-aliasing store sinking (NColSinkStores)",
+      "c2_fn": "NColSinkStores @ 1019dc60",
+      "rule": "For each candidate store T on the sink list (tls+0xf6d4), if ItfUseOrDefInRange finds no aliasing use or def of T's destination in [start, T.prev] or [T.next, end], T is unlinked and re-inserted after the target tuple.",
+      "observable_diff": "Retail emits a store after subsequent pure arithmetic/loads whereas draft emits it earlier.",
+      "inverse_action": "Check pointer aliasing: retail could prove the store destination does not alias intervening loads/stores (e.g., distinct local struct fields, non-escaping stack slot, or __restrict / typed member access)."
+    },
+    {
+      "id": "NC5",
+      "name": "Copy-coalescing preferences (Spillcosts / NColAddToPreferences)",
+      "c2_fn": "Spillcosts @ 101bbb10, NColAddToPreferences @ 100691f0",
+      "rule": "Copy tuples (MscIsTupCopy) and OP_LEA (0x114) call AddPref(dst, src) to prefer the same physical register and eliminate reg-to-reg moves; global Spillcosts weights blocks by 1 << (loop_depth & 0x1f).",
+      "observable_diff": "Extra mov reg, reg in draft that retail coalesced away, or argument/return register (rcx/rdx/r8/r9/rax/xmm0) not coalesced.",
+      "inverse_action": "Ensure the value is not live past the copy/call boundary in draft (an overlapping live range clears the preferred reg bit via SbvClrBit and forces a mov)."
+    }
+  ],
+  "schedule_rules": [
+    {
+      "id": "SC1",
+      "name": "Static priority = critical-path height + out-degree + critical-path bit",
+      "c2_fn": "SchComputeStaticPriority @ 100e65c0",
+      "rule": "Bottom-up DAG pass computes height(u) = max_{e=(u,v)}(height(v) + latency(e)) + 1, marks critical-path nodes (flags & 1) where height(u) == height(v) + latency(e) + 1, and computes static_prio (+0x2c) as shift-weighted sum of (flags>>1&1, height, out_degree (+0x26), is_critical_path, flags>>2&1) plus FP (0x5000) bonus.",
+      "observable_diff": "Two independent chains are interleaved differently between retail and draft.",
+      "inverse_action": "A longer dependency chain (higher height or more consumers/out_degree) is always scheduled earlier. If retail starts chain A before chain B, check whether chain A in retail has an extra dependent op or higher latency (e.g. mul/div/sqrt/load) that draft shortened or reordered."
+    },
+    {
+      "id": "SC2",
+      "name": "Exact ready-list tie-breaker: original tuple index (node+0x3a) ascending",
+      "c2_fn": "SchAddToReadyList @ 100e5ea0, SchSelectInstrs @ 100e5600",
+      "rule": "Ready list (tls+0x11420) is strictly ordered by dynamic_priority (+0x30) descending, and on equal dynamic_priority by original tuple index (+0x3a) ascending: a before b iff (a.prio > b.prio) || (a.prio == b.prio && a.tup_idx < b.tup_idx).",
+      "observable_diff": "Two independent instructions of equal height/latency (e.g. two independent struct field stores, two sibling loads, or two parallel FP ops) appear in swapped order between retail and draft.",
+      "inverse_action": "Swap the corresponding independent C++ statements or sub-expressions in source order. Because SC2 breaks ties strictly by original tuple index (+0x3a) ascending, retail order directly reveals original C++ statement order."
+    },
+    {
+      "id": "SC3",
+      "name": "Dynamic priority, macro-fusion delay, and reg-pressure throttling (>=8 live regs)",
+      "c2_fn": "SchmdComputeDynamicPriority @ 100e5be0, SchSelectInstrs @ 100e5600",
+      "rule": "SchSelectInstrs delays macro-fusable cmp/test (SchmdShouldDelayForMacroFusion), boosts separator-resource ops by SchHeurVal(1, 0x1e), and breaks foldable OP_LEA (0x114) AGI deps (SchmdHasFoldableAGI). When reg-pressure mode is active (tls+0x11450 != 0) and live_regs (tls+0x11cb0 + tls+0x11cb2) >= 8, SchmdComputeDynamicPriority zeroes ALL dynamic priorities (+0x30 = 0), falling back purely to original tuple index (+0x3a) order.",
+      "observable_diff": "Instructions stop interleaving and emit strictly in source order in a high-pressure block, or cmp/test moves right above jcc.",
+      "inverse_action": "In high-pressure blocks (>=8 live regs), retail instruction order mirrors C++ statement order even more tightly because dynamic priorities are zeroed. If draft interleaves where retail is sequential, draft has lower live-register pressure (<8) in that block."
+    }
+  ],
+  "postlower_rules": [
+    {
+      "id": "PG1",
+      "name": "x64 __ImageBase RVA folding (PpOptimizeGlobalAddrs)",
+      "c2_fn": "PpOptimizeGlobalAddrs @ 100e8410, MdmCreateImageBase @ 1019ce10",
+      "rule": "Counts distinct global symbols S loaded via OP_LEA (0x13b) whose destination is ONLY used inside memory addressing modes (PpDstUsedInAddr != 0; any non-address use sets S.flags |= 2 and disqualifies S), plus 1 if _ImageBaseSsr is already present (e.g., from SwMdLowerJumpTable / LoSwitch). When count >= 2, c2.dll materializes __ImageBase once and rewrites every qualifying global access into [imageBase + idx*scale + RVA(S)].",
+      "observable_diff": "Retail uses [base + idx*scale + 0x2db....] (large RVA displacement) while draft uses [table_ptr + idx*scale] with no RVA displacement (accounts for 31.7% of all unexplained diffs in open <=100r why reports).",
+      "inverse_action": "Ensure all referenced lookup tables are declared as file-scope/static const global arrays (not stack locals or extern pointers) AND are indexed directly (never passed as a raw pointer argument, which triggers PpDstUsedInAddr == 0 and drops count below 2)."
+    }
+  ]
+}

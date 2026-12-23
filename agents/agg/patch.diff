@@ -1,0 +1,991 @@
+--- rc/rcagg.py
++++ rc/rcagg.py
+@@ -0,0 +1,650 @@
++"""rcagg: aggregates in a printed text: objects returned by value, struct copies cut into fields and fields put into structs,
++objects built on the frame and copied whole, 16-byte copies written with load / store intrinsics.
++
++returned   the function returns a class through a hidden pointer.  The pointer is no pointer for the compiler's points-to
++           sets: a store through it hits nothing that is read through a parameter or another pointer (probe a7.cpp), so
++           loads cross the stores, and `mov rax, <pointer>` stands early.  Written as pointer parameter that comes back
++           (`return (s8)a0;`) every store ends the values read through the other parameters."""
++import collections
++import re
++
++import rcmem
++import rcwhole
++
++SIZE = {"s1": 1, "u1": 1, "s2": 2, "u2": 2, "s4": 4, "u4": 4, "f4": 4, "s8": 8, "u8": 8, "f8": 8, "P": 8, "__m128": 16, "__m128i": 16, "__m128d": 16}
++SIG = re.compile(r'^(extern "C" )(?:__declspec\(\w+\) )?s8 rt_fn\((.*)\)$')
++CS = re.compile(r"\*\((C(\d+)_(\d+))\*\)")
++
++
++def back(s):
++    """number of the parameter every return hands back, None = none"""
++    if not s.head:
++        return None
++    m = SIG.match(s.head[-1])
++    R = {ln for ln in s.body if re.search(r"\breturn\b", ln)}
++    q = {re.search(r"\breturn \(s8\)(a[01]);$", ln) for ln in R}
++    if not m or not R or None in q or len({x.group(1) for x in q}) != 1:
++        return None
++    v = next(iter(q)).group(1)
++    P = [p.strip() for p in m.group(2).split(",")]
++    k = int(v[1:])
++    if k >= len(P) or not re.match(r"^(?:P|s8) a%d$" % k, P[k]) or any(re.match(r"^(?:auto )?%s = " % v, ln) for ln in s.body):
++        return None
++    if k == 1 and not re.match(r"^\w+ a0$", P[0]) or not re.search(r"\n\*\(\w+\*\)(?:\(s8\)%s|\(\(s8\)%s \+ \d+i64\)) = " % (v, v), "\n" + "\n".join(s.body)):
++        return None
++    if k == 1 and any(re.search(r"(?<![\w.])a0 = ", ln) for ln in s.body):
++        return None
++    return k
++
++
++def extent(s, v):
++    """bytes of the object the pointer v leads to, as far as the text writes or reads it through v itself"""
++    n = 1
++    for ln in s.body:
++        for m in re.finditer(r"\*\((?:volatile )?(\w+)\*\)(?:\(s8\)%s\b|\(\(s8\)%s \+ (\d+)i64\))" % (v, v), ln):
++            q = CS.match("*(%s*)" % m.group(1))
++            w = int(q.group(2)) * int(q.group(3)) if q else SIZE.get(m.group(1), 8)
++            n = max(n, int(m.group(2) or 0) + w)
++    return n
++
++
++def returned(pod=False):
++    """the function returns the object its parameter a0 (a1: a member function) leads to"""
++    def f(s):
++        k = back(s)
++        if k is None:
++            return None
++        v = "a%d" % k
++        n = extent(s, v)
++        if pod and n <= 8:
++            return None
++        o, x = s.copy(), s.new()
++        r = "U_" + x
++        ACC = re.compile(r"(?<![\w.)])\*\((\w+)\*\)(?:\(s8\)%s\b|\(\(s8\)%s \+ (\d+)i64\))" % (v, v))
++        F = {(int(m.group(2) or 0), m.group(1)) for ln in s.body for m in ACC.finditer(ln)}
++        F = sorted(F)
++        w = 16 if any(t.startswith("__m128") for _o, t in F) else 8 if n % 8 == 0 else 4 if n % 4 == 0 else 1
++        if all(t in SIZE for _o, t in F) and all(a[0] + SIZE[a[1]] <= b[0] for a, b in zip(F, F[1:])) and all(o_ % SIZE[t] == 0 for o_, t in F):
++            M, at, own = [], 0, True
++            for a, t in F:
++                if at < a:
++                    M.append("char p%d[%d];" % (at, a - at))
++                M.append("%s o%d;" % (t, a))
++                at = a + SIZE[t]
++            if at < (n + w - 1) // w * w:
++                M.append("char p%d[%d];" % (at, (n + w - 1) // w * w - at))
++        else:
++            own = False
++            M = ["%s m[%d];" % ({16: "__m128", 8: "__int64", 4: "int", 1: "char"}[w], max(1, (n + w - 1) // w))]
++        d = "struct %s { %s%s };" % (r, " ".join(M), "" if pod else " %s() {}" % r)
++        P = [p.strip() for p in SIG.match(s.head[-1]).group(2).split(",")]
++        L = [re.sub(r"\breturn \(s8\)%s;$" % v, "return %s;" % x, ln) for ln in s.body]
++        if own:
++            L = [ACC.sub(lambda m: "%s.o%s" % (x, m.group(2) or 0), ln) for ln in L]
++        L = [re.sub(r"\(s8\)%s\b" % v, "(s8)&" + x, ln) for ln in L]
++        L = [re.sub(r"(?<![\w.])%s\b" % v, "(P)(s8)&" + x, ln) for ln in L]
++        if k == 1:
++            L = [re.sub(r"\(s8\)a0\b", "(s8)this", ln) for ln in L]
++            c = P[0].split()[0]
++            L = [re.sub(r"(?<![\w.])a0\b", "(P)this" if c == "P" else "(%s)(s8)this" % c, ln) for ln in L]
++            q = ", ".join(P[2:])
++            o.head = s.head[:-1] + [d, "struct Q_ { %s rt_fn(%s); };" % (r, q), "%s Q_::rt_fn(%s)" % (r, q)]
++        else:
++            o.head = s.head[:-1] + [d, 'extern "C" %s rt_fn(%s)' % (r, ", ".join(P[1:]))]
++        o.decl.append("%s %s;" % (r, x))
++        o.body = L
++        return o
++    return f
++
++
++FIELD = re.compile(r"^(v\d+)\.o(\d+) = ")
++
++
++def lined(s):
++    """neighbouring stores into the returned object in the order of its members: the scheduler took them apart"""
++    m = next((re.match(r"^return (v\d+);$", ln) for ln in s.body if ln.startswith("return v")), None)
++    if m is None or not re.search(r"^U_%s |^\S*U_%s Q_::|\" U_%s rt_fn" % ((m.group(1),) * 3), s.head[-1].replace('extern "C"', '"')):
++        return s
++    v, B, ctx = m.group(1), list(s.body), rcmem.of(s)
++
++    def at(ln):
++        q = FIELD.match(ln)
++        return int(q.group(2)) if q and q.group(1) == v else None
++    again = True
++    while again:
++        again = False
++        for i in range(len(B) - 1):
++            a, b = at(B[i]), at(B[i + 1])
++            if a is not None and b is not None and b < a and not rcmem.clash(B[i], B[i + 1], ctx):
++                B[i], B[i + 1] = B[i + 1], B[i]
++                again = True
++    if B == s.body:
++        return s
++    o = s.copy()
++    o.body = B
++    return o
++
++
++# ---- copies
++CLINE = re.compile(r"^\*\((C(\d+)_(\d+))\*\)(.+) = \*\(\1\*\)(.+);$")
++PLAIN = re.compile(r"^\*\((\w+)\*\)(\(s8\)&?\w+|\(\(s8\)&?\w+ \+ -?\d+i64\)) = \*\((\w+)\*\)(\(s8\)&?\w+|\(\(s8\)&?\w+ \+ -?\d+i64\));$")
++STORE = re.compile(r"^\*\((\w+)\*\)(\(s8\)&?\w+|\(\(s8\)&?\w+ \+ -?\d+i64\)) = (.+);$")
++VCOPY = re.compile(r"^\*\(__m128\*\)(\(s8\)&?\w+|\(\(s8\)&?\w+ \+ -?\d+i64\)|\(.+\)) = \*\(__m128\*\)(\(s8\)&?\w+|\(\(s8\)&?\w+ \+ -?\d+i64\)|\(.+\));$")
++
++
++VSTORE = re.compile(r"^\*\((__m128)\*\)(.+?) = (_mm_.+);$")
++
++
++def base(x):
++    """(name with cast, offset) of a plain address text"""
++    m = re.match(r"^\(\((s8)\)(&?\w+) \+ (-?\d+)i64\)$", x)
++    if m:
++        return "(s8)" + m.group(2), int(m.group(3))
++    return (x, 0) if re.match(r"^\(s8\)&?\w+$", x) else None
++
++
++def plus(x, k):
++    """the address text x moved by k bytes"""
++    q = base(x)
++    if q is None:
++        return "(%s + %di64)" % (x, k) if k else x
++    k += q[1]
++    return "(%s + %di64)" % (q[0], k) if k else q[0]
++
++
++def cut(ln, f4=False):
++    """a struct copy becomes copies of its members: LoMBAssign 10045f80 cuts the copy into the same moves, but behind the
++    optimizer; members copied one by one are values it knows (read again behind the copy they need no load).  An address
++    that is more than a variable and an offset gets a pointer first (`p = &a[n]; .. = p->x; .. = p->y`)"""
++    def f(s):
++        m = CLINE.match(ln)
++        if not m or ln not in s.body or not rcwhole.whole(m.group(4)) or not rcwhole.whole(m.group(5)):
++            return None
++        w, n = int(m.group(2)), int(m.group(2)) * int(m.group(3))
++        T, at = [], 0
++        while at < n:
++            z = w if w > 1 else next(z for z in (8, 4, 2, 1) if z <= n - at)
++            T.append((at, {16: "__m128", 8: "s8", 4: "f4" if f4 else "s4", 2: "s2", 1: "s1"}[z]))
++            at += z
++        if f4 and w != 4:
++            return None
++        o = s.copy()
++        k = o.body.index(ln)
++        N, X = [], []
++        for x in (m.group(4), m.group(5)):
++            if base(x) is None:
++                if rcmem.CALL.search(x):
++                    return None
++                v = o.new()
++                o.decl.append("P %s;" % v)
++                N.append("%s = (P)%s;" % (v, x))
++                x = "(s8)" + v
++            X.append(x)
++        o.body[k:k + 1] = N + ["*(%s*)%s = *(%s*)%s;" % (t, plus(X[0], a), t, plus(X[1], a)) for a, t in T]
++        return o
++    return f
++
++
++def runs_(s, rx, ok, key):
++    """[[body lines]] of neighbouring statements that match rx, continue one another in memory and share key"""
++    out, cur = [], None
++    for i, ln in enumerate(s.body):
++        m = rx.match(ln)
++        q = base(m.group(2)) if m and ok(m) else None
++        if q is None or m.group(1) not in SIZE:
++            cur = None
++            continue
++        x = (q[0], q[1], SIZE[m.group(1)], key(m), i)
++        if cur and cur[-1][0] == x[0] and cur[-1][1] + cur[-1][2] == x[1] and cur[-1][3] == x[3]:
++            cur.append(x)
++        else:
++            cur = [x]
++            out.append(cur)
++    return [[x[4] for x in r] for r in out if len(r) > 1]
++
++
++def shift(m):
++    a, c = base(m.group(2)), base(m.group(4))
++    return (c[0], c[1] - a[1]) if c else None
++
++
++def floats(lines):
++    """4-byte members copied from place to place are floats: the same bytes (an f4 that only goes from memory to memory moves
++    through an integer register), another list"""
++    def f(s):
++        if any(x not in s.body for x in lines):
++            return None
++        o = s.copy()
++        o.body = [re.sub(r"\*\([su]4\*\)", "*(f4*)", x) if x in lines else x for x in s.body]
++        return o
++    return f
++
++
++def intrinsics(lines, load=True, store=True):
++    """16-byte copies written _mm_store_ps(_mm_load_ps()): each intrinsic leaves a place-holder tuple behind, so a register is
++    free for 4 tuples instead of 2 between two copies and NColDeterminePhysregAvail 10069570 (3 for vectors) hands xmm0 out
++    again; plain copies alternate between two registers"""
++    def f(s):
++        if any(x not in s.body for x in lines):
++            return None
++        o = s.copy()
++
++        def g(x):
++            m = re.match(r"^\*\(__m128\*\)(.+?) = (.+);$", x)
++            if store and m and rcwhole.whole(m.group(1)):
++                x = "_mm_store_ps((float*)%s, %s);" % (m.group(1), m.group(2))
++            return loads(x) if load else x
++        o.body = [g(x) if x in lines else x for x in s.body]
++        return o if o.body != s.body else None
++    return f
++
++
++def vectors(t, how, ins):
++    """the whole text with 16-byte accesses by intrinsics: how = store, load, both, copy; "" = what the registers say of the copies"""
++    if "*(__m128*)" not in t:
++        return t
++    from rcread import Src
++    s = Src(t)
++    V = [x for x in dict.fromkeys(s.body) if "*(__m128*)" in x and x.endswith(";") and not x.startswith("return")]
++    C = [x for x in V if VCOPY.match(x)]
++    if how in ("", None):
++        r = intrinsics(C)(s) if C and reused(ins) else None
++    elif how == "copy":
++        r = intrinsics(C)(s) if C else None
++    else:
++        r = intrinsics(V, load=how in ("load", "both"), store=how in ("store", "both"))(s) if V else None
++    return t if r is None else r.text()
++
++
++def reused(ins):
++    """do neighbouring 16-byte copies go through one register, again and again?  Plain ones take xmm0 and xmm1 in turn"""
++    P = []
++    for k in range(len(ins) - 1):
++        x, y = ins[k], ins[k + 1]
++        if x.mn == "movaps" and y.mn == "movaps" and x.ops[0].k == "r" and x.ops[1].k == "m" and y.ops[0].k == "m" and y.ops[1].k == "r" and \
++                x.ops[0].reg == y.ops[1].reg and x.ops[1].base != "rsp" and y.ops[0].base != "rsp":
++            P.append((k, x.ops[0].reg))
++    N = [(a, b) for a, b in zip(P, P[1:]) if b[0] - a[0] <= 3]
++    return bool(N) and all(a[1] == b[1] for a, b in N)
++
++
++def loads(x):
++    """*(__m128*)p read by a statement -> _mm_load_ps((float const*)p)"""
++    out, i = "", 0
++    for m in re.finditer(r"\*\(__m128\*\)", x):
++        if m.start() < i or m.start() == 0:
++            continue
++        j = m.end()
++        c = rcwhole.CASTS.match(x[j:])
++        j += c.end()
++        if x[j:j + 1] == "(":
++            j = rcmem.close(x, j) + 1
++        else:
++            j += re.match(r"&?\w*(?:\.\w+)*", x[j:]).end()
++        out += x[i:m.start()] + "_mm_load_ps((float const*)%s)" % x[m.end():j]
++        i = j
++    return out + x[i:]
++
++
++def built(at, early=0):
++    """stores of values that continue one another become one local object, set member by member and copied whole behind the
++    last one (a temporary T(a, b), a result kept in an object first).  Other statements may stand between them.  early: the
++    members are set further up, 1 = in front of the call before, 2 = as far up as their values allow"""
++    def f(s):
++        if any(s.body.count(x) != 1 for x in at):
++            return None
++        I = [s.body.index(x) for x in at]
++        M = [STORE.match(x) for x in at]
++        if I != sorted(I):
++            return None
++        Q = sorted(range(len(at)), key=lambda k: base(M[k].group(2))[1])
++        w0, n = max(SIZE[m.group(1)] for m in M), sum(SIZE[m.group(1)] for m in M)
++        if n % w0 and w0 < 8:
++            return None
++        o, v, F, k = s.copy(), s.new(), {}, 0
++        for q in Q:
++            t = M[q].group(1)
++            if k % SIZE[t]:
++                return None
++            F[q] = (k, "%s o%d;" % (t, k), "%s.o%d = %s;" % (v, k, M[q].group(3)))
++            k += SIZE[t]
++        y = "*(U_%s*)%s = %s;" % (v, M[Q[0]].group(2), v)
++        if early:
++            head = [x for x in s.body[:I[0]]]
++            J = up(head, [m.group(3) for m in M], early)
++            if J is None or I[-1] - I[0] != len(I) - 1:
++                return None
++            o.body = head[:J] + [F[q][2] for q in range(len(at))] + head[J:] + [y] + s.body[I[-1] + 1:]
++        else:
++            o.body = []
++            for z, ln in enumerate(s.body):
++                if z in I:
++                    o.body.append(F[I.index(z)][2])
++                    if z == I[-1]:
++                        o.body.append(y)
++                else:
++                    o.body.append(ln)
++        o.decl.append("U_%s %s;" % (v, v))
++        d = "struct U_%s { %s };" % (v, " ".join(F[q][1] for q in Q))
++        q = max([k for k, ln in enumerate(o.head) if ln.startswith("typedef")] or [-1]) + 1
++        o.head = o.head[:q] + [d] + o.head[q:]
++        return o
++    return f
++
++
++def up(head, E, how):
++    """place in head in front of which the values E can be taken: over statements and whole blocks that do not set them"""
++    j, best = len(head), None
++    while j:
++        x, k = head[j - 1], j - 1
++        if x.startswith("}"):
++            n = 0
++            while k >= 0:                                     # the whole block, with its else
++                n += head[k].count("}") - head[k].count("{")
++                if n <= 0 and not head[k].startswith("}"):
++                    break
++                k -= 1
++            if k < 0:
++                break
++        elif not rcwhole.simple(x):
++            break
++        if any(hides(ln, e) for ln in head[k:j] for e in E) or any(re.match(r"^L\d+:|^goto |^return", ln) for ln in head[k:j]):
++            break
++        called = any(rcmem.CALL.search(ln) for ln in head[k:j])
++        j = k
++        if called:
++            best = j
++            if how == 1:
++                break
++    return best
++
++
++def gathered(s):
++    """[stores that continue one another at one address, in one stretch without a call, a label or a branch between]"""
++    out, cur = [], []
++
++    def flush():
++        G = collections.defaultdict(list)
++        for x in cur:
++            G[x[1][0]].append(x)
++        for L in G.values():
++            L.sort(key=lambda x: x[1][1])
++            r = L[:1]
++            for x in L[1:]:
++                if x[1][1] == r[-1][1][1] + r[-1][2]:
++                    r.append(x)
++                else:
++                    out.append(r)
++                    r = [x]
++            out.append(r)
++        del cur[:]
++    for i, ln in enumerate(s.body):
++        m = STORE.match(ln)
++        q = base(m.group(2)) if m and m.group(1) in SIZE else None
++        if q:
++            cur.append((i, q, SIZE[m.group(1)], ln))
++        elif not rcwhole.simple(ln) or rcmem.CALL.search(ln):
++            flush()
++    flush()
++    return [r for r in out if len(r) > 1]
++
++
++def hides(ln, e):
++    """does the statement set a variable of e, or could it change a place e reads (a call, a store)"""
++    m = rcwhole.ASSIGN.match(ln)
++    if m and re.match(r"^v\d+$", m.group(1)) and re.search(r"\b%s\b" % m.group(1), e):
++        return True
++    return ("*(" in e or "DAT_" in e.replace("&DAT_", "")) and (rcmem.CALL.search(ln) is not None or bool(re.match(r"^\*\(|^DAT_|^v\d+\.", ln)))
++
++
++def values(at, obj=False):
++    """the values of neighbouring stores are computed into variables first and stored behind each other; obj: into the
++    members of small local objects (a vector class with one __m128), which the single use does not take back"""
++    def f(s):
++        if any(x not in s.body for x in at):
++            return None
++        I = [s.body.index(x) for x in at]
++        if I != list(range(I[0], I[0] + len(I))):
++            return None
++        o, D, S = s.copy(), [], []
++        for x in at:
++            m = STORE.match(x) or VSTORE.match(x)
++            e = m.group(3)
++            if re.match(r"^(?:\(\w+\))*(?:v\d+|a\d+|-?[\d.]+\w*)$", e):
++                S.append(x)
++                continue
++            v = o.new()
++            o.body = o.body + ["auto %s = 0;" % v]            # (takes the name)
++            t = m.group(1)
++            if obj:
++                o.decl.append("struct { %s o; } %s;" % (t, v))
++                D.append("%s.o = %s;" % (v, e))
++                S.append("*(%s*)%s = %s.o;" % (t, m.group(2), v))
++                continue
++            D.append("auto %s = %s;" % (v, e if t in ("f4", "f8", "__m128") else "(%s)(%s)" % (t, e)))
++            S.append("*(%s*)%s = %s;" % (t, m.group(2), v))
++        o.body = s.body[:I[0]] + D + S + s.body[I[0] + len(I):]
++        return o if D else None
++    return f
++
++
++def dies(s, ln, v):
++    """is the local v, set in this stretch, read for the last time in the statement ln"""
++    B, i = s.body, s.body.index(ln)
++    rx = re.compile(r"(?<![\w.&])%s\b" % v)
++    D = [k for k, x in enumerate(B) if re.match(r"^%s = " % v, x)]
++    if not D or max(D) > i or any("&" + v in x for x in B) or any(rx.search(x) for x in B[i + 1:]):
++        return False
++    return not any(re.match(r"^(?:do|while|for)\b|^L\d+:|^\} while", x) for x in B[max(D):i])
++
++
++def inplace(ln, v):
++    """the value goes into the variable it was computed from and is stored from there (`v.transform(m, v); *p = v;`): the
++    variable has two definitions, so the only use does not take the value back (GoptOptimizeBlock folds single ones)"""
++    def f(s):
++        if s.body.count(ln) != 1 or not dies(s, ln, v):
++            return None
++        m = VSTORE.match(ln) or STORE.match(ln)
++        o = s.copy()
++        k = o.body.index(ln)
++        o.body[k:k + 1] = ["%s = %s;" % (v, m.group(3)), "*(%s*)%s = %s;" % (m.group(1), m.group(2), v)]
++        return o
++    return f
++
++
++def sooner(ln, q=None, own=None, thru=True):
++    """the stored value is computed before another one that is stored behind it (`a = f(x); b = g(y); *p = a; *q = b;`): a
++    value whose only use stands behind another definition stays a variable.  q: the statement it goes in front of, None =
++    as far up as its operands allow; own: the value goes back into this variable, one of its operands
++    (`v.transform(m, v)`); thru: it is set through the variable's address, what an inlined member function or a reference
++    parameter does: such a variable is no candidate of GoptSingleUseCopyProp 1010c770, its only use leaves it alone"""
++    def f(s):
++        if s.body.count(ln) != 1 or own and not dies(s, ln, own):
++            return None
++        m = VSTORE.match(ln) or STORE.match(ln)
++        i = j = s.body.index(ln)
++        e, ctx = m.group(3), rcmem.of(s)
++        while j and rcwhole.simple(s.body[j - 1]) and not rcmem.clash(s.body[j - 1], "v0_ = %s;" % e, ctx) and not hides(s.body[j - 1], e):
++            j -= 1
++            if s.body[j] == q:
++                break
++        if j == i or q is not None and s.body[j] != q:
++            return None
++        if own and any(re.search(r"(?<![\w.&])%s\b" % own, x) for x in s.body[j:i]):
++            return None
++        o = s.copy()
++        v = own or o.new()
++        if not own:
++            o.decl.append("%s %s;" % (m.group(1), v))
++        o.body = s.body[:j] + ["%s = %s;" % ("(&%s)[0]" % v if thru else v, e)] + s.body[j:i] + ["*(%s*)%s = %s;" % (m.group(1), m.group(2), v)] + s.body[i + 1:]
++        return o
++    return f
++
++
++def through(v):
++    """the local v is set through its address (an out parameter or `this` of an inlined function): it keeps its value,
++    GoptSingleUseCopyProp 1010c770 does not move it to its only use"""
++    def f(s):
++        T, rx = s.type(v), re.compile(r"^(auto )?%s = (.+);$" % v)
++        at = [k for k, x in enumerate(s.body) if rx.match(x)]
++        if not at or T[1]:
++            return None
++        o = s.copy()
++        for k in at:
++            m = rx.match(s.body[k])
++            if m.group(1):
++                if len(at) > 1:
++                    return None
++                t = "__m128" if m.group(2).startswith(("_mm_", "*(__m128*)")) and not re.match(r"^_mm_cvts\w\d*_|^_mm_extract|^_mm_movemask", m.group(2)) else \
++                    (re.match(r"^\*?\((\w+)\*?\)", m.group(2)) or [None, None])[1]
++                if t not in SIZE:
++                    return None
++                o.decl.append("%s %s;" % (t, v))
++            o.body[k] = "(&%s)[0] = %s;" % (v, m.group(2))
++        return o
++    return f
++
++
++def moved(x, v, X):
++    """the line x with the address X in place of the pointer v"""
++    x = re.sub(r"\(\(s8\)%s \+ (-?\d+)i64\)" % v, lambda m: plus(X, int(m.group(1))), x)
++    return re.sub(r"\(s8\)%s\b" % v, lambda m: X, x)
++
++
++def lasts(s):
++    """[(first line of a tail in front of a return, its length, first line of the same statements at the end of the function, v, X)]:
++    equal but for a pointer v that is X in the first"""
++    B, out = s.body, []
++    e = len(B)
++    while e and B[e - 1] == "}":
++        e -= 1
++    fin = B[e - 1] if e and B[e - 1].startswith("return") else "return;"
++    e -= B[e - 1].startswith("return") if e else 0
++    for r in [i for i, x in enumerate(B[:max(0, e - 1)]) if x == fin]:
++        best = None
++        for n in range(1, 7):
++            if r - n < 0 or e - n <= r or not rcwhole.simple(B[r - n]) or not rcwhole.simple(B[e - n]):
++                break
++            S, T = B[r - n:r], B[e - n:e]
++            for v in dict.fromkeys(re.findall(r"\(s8\)(v\d+)\b", " ".join(T))):
++                if s.type(v)[0] != "P":
++                    continue
++                k = next((k for k in range(n) if S[k] != T[k]), None)
++                m = re.search(r"\(s8\)%s\b" % v, T[k]) if k is not None else None
++                if not m or not T[k][m.end():] or not S[k].startswith(T[k][:m.start()]):
++                    continue
++                j = rcwhole.CASTS.match(S[k][m.start():]).end() + m.start()
++                j = rcmem.close(S[k], j) + 1 if S[k][j:j + 1] == "(" else j + re.match(r"&?\w*", S[k][j:]).end()
++                X = S[k][m.start():j]
++                if X and rcwhole.whole(X) and all(moved(y, v, X) == x for x, y in zip(S, T)):
++                    best = (r - n, n, e - n, v, X)
++        if best:
++            out.append(best)
++    return out
++
++
++def onetail(q, named=False):
++    """two ways end with the same statements for another object: the source set the pointer and went on to the common end
++    (`p = next; } .. p->next = -2; --n;`); FgEarlyTailDup copied the end and the pointer's value went into the copy.
++    named: the address was in a pointer from its first use on (`next = &a[k]; *p = *next; p = next;`)"""
++    def f(s):
++        if q not in lasts(s):
++            return None
++        i, n, t, v, X = q
++        o, B = s.copy(), s.body
++        m = re.match(r"^(L\d+): ;$", B[t - 1])
++        L = m.group(1) if m else "L%d" % (1 + max([int(x) for x in re.findall(r"\bL(\d+)\b", "\n".join(B))] + [0]))
++        A, S = B[:i], X
++        if named:
++            c = re.match(r"^\((.*) \+ (-?\d+)i64\)$", X)
++            E, k = (c.group(1), int(c.group(2))) if c and rcwhole.whole(c.group(1)) else (X, 0)
++            j = i
++            while j and rcwhole.simple(B[j - 1]):
++                j -= 1
++            at = [g for g in range(j, i) if E in B[g]]
++            if not at or re.match(r"^\(s8\)&?\w+$", E):
++                return None
++            w = o.new()
++            o.decl.append("P %s;" % w)
++            S = "(s8)" + w
++
++            def f1(x):
++                x = re.sub(re.escape("(" + E) + r" \+ (-?\d+)i64\)", lambda z: plus(S, int(z.group(1)) - k), x)
++                return x.replace(E, plus(S, -k))
++            A = B[:at[0]] + ["%s = (P)%s;" % (w, X)] + [f1(x) for x in B[at[0]:i]]
++        o.body = A + ["%s = (P)%s;" % (v, S), "goto %s;" % L] + B[i + n + 1:t] + ([] if m else [L + ": ;"]) + B[t:]
++        return o
++    return f
++
++
++def alternatives(s):
++    """[(kind, name, function)]"""
++    M = []
++    for q in lasts(s):
++        M.append(("tail", "one end for two, %s = %s" % (q[3], q[4][:40]), onetail(q)))
++        M.append(("tail", "one end for two, pointer for %s = %s" % (q[3], q[4][:40]), onetail(q, True)))
++    if back(s) is not None:
++        M.append(("byret", "returned by value", returned()))
++        M.append(("byret", "returned by value, plain", returned(True)))
++    B = s.body
++    for ln in dict.fromkeys(B):
++        m = CLINE.match(ln)
++        if m:
++            M.append(("whole", "fields " + m.group(4)[:30], cut(ln)))
++            if m.group(2) == "4":
++                M.append(("whole", "fields f4 " + m.group(4)[:30], cut(ln, True)))
++    R = runs_(s, PLAIN, lambda m: m.group(1) == m.group(3) and m.group(1) in ("s4", "u4") and base(m.group(4)), shift)
++    for r in R:
++        M.append(("copyf", "floats " + B[r[0]][:40], floats([B[i] for i in r])))
++    F = [x for x in B for m in [PLAIN.match(x)] if m and m.group(1) == m.group(3) and m.group(1) in ("s4", "u4")]
++    if len(F) > (len(R[0]) if len(R) == 1 else 0):
++        M.append(("copyf", "all copies floats", floats(F)))
++    V = [x for x in dict.fromkeys(B) if "*(__m128*)" in x and x.endswith(";") and not x.startswith("return")]
++    if V:
++        C = [x for x in V if VCOPY.match(x)]
++        if C:
++            M.append(("mmcopy", "copies by intrinsics", intrinsics(C)))
++        if len(V) > len(C):
++            M.append(("mmcopy", "all by intrinsics", intrinsics(V)))
++            M.append(("mmcopy", "loads by intrinsics", intrinsics(V, store=False)))
++        for x in V if 1 < len(V) < 9 else ():
++            M.append(("mmcopy", "by intrinsics " + x[:40], intrinsics([x])))
++            M.append(("mmcopy", "load by intrinsic " + x[:40], intrinsics([x], store=False)))
++    for v in dict.fromkeys(m.group(1) for x in B for m in [re.match(r"^(?:auto )?(v\d+) = ", x)] if m):
++        t = s.type(v)[0]
++        if not any("&" + v in x for x in B) and (t in ("f4", "f8", "__m128") or t is None and any(re.match(r"^auto %s = (?:_mm_|\*\(__m128\*\)|\*?\(f[48]\*?\))" % v, x) for x in B)):
++            M.append(("thru", "%s set through its address" % v, through(v)))     # (numbers: `keep` does the same)
++    for r in gathered(s):
++        L = [x[3] for x in r]
++        if len(set(L)) < len(L) or len(L) > 8:
++            continue
++        P = [L] + ([L[:k] for k in range(2, len(L))] + [L[k:] for k in range(1, len(L) - 1)] if len(L) < 6 else [])
++        for q in P:
++            q = sorted(q, key=B.index)
++            if not all(PLAIN.match(x) for x in q):
++                M.append(("built", "built %d %s" % (len(q), q[0][:40]), built(q)))
++                M.append(("built", "built early %d %s" % (len(q), q[0][:40]), built(q, 1)))
++                M.append(("built", "built first %d %s" % (len(q), q[0][:40]), built(q, 2)))
++    for r in runs_(s, STORE, lambda m: m.group(1) in SIZE, lambda m: 0):
++        L = [B[i] for i in r]
++        if len(set(L)) < len(L) or len(L) > 8:
++            continue
++        if any(not re.match(r"^(?:\(\w+\))*(?:v\d+|a\d+|-?[\d.]+\w*)$", STORE.match(x).group(3)) for x in L):
++            M.append(("values", "values first " + L[0][:40], values(L)))
++    for x in dict.fromkeys(B):
++        m = VSTORE.match(x)
++        if m and rcwhole.whole(m.group(2)):
++            M.append(("object", "value in an object " + x[:60], values([x], True)))
++        m = m or STORE.match(x)
++        if m and m.group(1) in ("__m128", "f4") and not re.match(r"^v\d+$", m.group(3)) and rcwhole.whole(m.group(2)):
++            M.append(("early", "value first " + x[:50], sooner(x)))
++            k = B.index(x)
++            for y in [y for y in B[max(0, k - 12):k] if re.match(r"^(?:auto )?v\d+ = _mm_", y)][-3:]:
++                M.append(("early", "value of %s before %s" % (x[:40], y[:24]), sooner(x, y)))
++            for v in list(dict.fromkeys(re.findall(r"(?<![\w.&])v\d+\b(?!\.)", m.group(3))))[:6]:
++                if s.type(v)[0] == m.group(1) and dies(s, x, v):
++                    M.append(("object", "back into %s, %s" % (v, x[:50]), inplace(x, v)))
++                    M.append(("early", "first back into %s, %s" % (v, x[:50]), sooner(x, None, v)))
++                    for y in [y for y in B[max(0, k - 12):k] if re.match(r"^(?:auto )?v\d+ = _mm_", y)][-3:]:
++                        M.append(("early", "back into %s before %s" % (v, y[:24]), sooner(x, y, v)))
++    return M
+--- rc/rcalt.py
++++ rc/rcalt.py
+@@ -697,6 +697,7 @@
+ 
+ # ---- one result variable
+ RET = re.compile(r"^return (.*);$")
++IFRET = re.compile(r"^if \((.*)\) return (.*);$")            # the lifter's short form of a way out
+ 
+ 
+ def returns(n):
+@@ -724,7 +725,7 @@
+                 if p and p.group(1)[0] == "v" and bare2(x) == p.group(1):
+                     out.pop()                                 # v = E; return v;
+                     x = p.group(2)
+-                return out + ["%s = %s;" % (R, x)]
++                return out + (["%s = %s;" % (R, x)] if x != R else [])
+             out.append(n)
+             continue
+         if not returns(n):
+@@ -766,7 +767,7 @@
+ 
+ def values(s):
+     """texts of the returned constants, most frequent first, and the number of return statements"""
+-    V = [RET.match(x).group(1) for x in s.body if RET.match(x)]
++    V = [m.group(m.lastindex) for x in s.body for m in [RET.match(x) or IFRET.match(x)] if m]
+     C = [x for x in V if re.fullmatch(r"(?:\((?:[suf]\d|P)\))*-?[\d.]+\w*", x)]
+     return sorted(set(C), key=lambda x: (-C.count(x), C.index(x))), len(V)
+ 
+@@ -793,7 +794,7 @@
+             if p and p.group(1)[0] == "v" and bare2(x) == p.group(1):
+                 out.pop()                                     # v = E; return v;
+                 x = p.group(2)
+-        if same is None or rcread_bare(x) != same:
++        if (same is None or rcread_bare(x) != same) and x != R:
+             out.append("%s = %s;" % (R, x))
+         if c or i < len(s.body) - 1:
+             out.append("goto %s;" % E)
+@@ -825,15 +826,39 @@
+     return re.sub(r"\((?:[suf]\d|P)\)", "", x).strip("() ")
+ 
+ 
+-def result(d=None, late=False):
++def spread(s):
++    """`if (c) return X;` on three lines"""
++    if not any(IFRET.match(x) for x in s.body):
++        return s
++    o = s.copy()
++    o.body = [y for x in s.body for m in [IFRET.match(x)] for y in (["if (%s) {" % m.group(1), "return %s;" % m.group(2), "}"] if m else [x])]
++    return o
++
++
++def lastvar(s):
++    """the variable the last return gives back"""
++    m = re.match(r"^return (v\d+(?:\.o)?);$", s.body[-1]) if s.body else None
++    return m and m.group(1)
++
++
++def result(d=None, late=False, own=False):
+     """returns on several ways came from one variable that is returned at the end (FgEarlyTailDup copies the return,
+-    FgReturnValueMerge); d: its value before anything else, late: set in front of the first test instead of at the top"""
++    FgReturnValueMerge); d: its value before anything else, late: set in front of the first test instead of at the top;
++    own: the variable of the last return takes the values of the others too"""
+     def f(s):
+         m = re.match(r'^(?:extern "C" )?(\w+) rt_fn\(', s.head[-1])
+         if m is None or m.group(1) == "void":
+             return None
+-        R = s.new()
++        s = spread(s)
++        R = lastvar(s) if own else s.new()
++        if R is None:
++            return None
+         t = None if any(re.search(r"\bgoto\b", x) for x in s.body) else ends(tree(s), R)
++        if own:
++            t = t if t is not None else leaving(s, R, None, False)
++            if t and t[-1] != "return %s;" % R:
++                t.append("return %s;" % R)
++            return t and made(s, t, [])
+         if t is None:
+             t = leaving(s, R, d, late)
+             return t and made(s, t, ["    %s %s;" % (m.group(1), R)])
+@@ -1615,6 +1640,8 @@
+     V, n = values(s)
+     if n > 1:
+         M.append(("result", "result", result()))
++        if lastvar(s):
++            M.append(("result", "result in " + lastvar(s), result(own=True)))
+         for d in V[:3]:
+             M.append(("result", "result = " + d, result(d)))
+             M.append(("result", "result = %s late" % d, result(d, True)))
+--- rc/rclow.py
++++ rc/rclow.py
+@@ -521,6 +521,7 @@
+         self.unread()
+         self.pcopy()
+         self.scan()
++        self.hidden()
+         self.promos = self.promoted(self.opts.get("rep", ""))
+         self.settle()
+         if self.opts.get("sw") != "0":
+@@ -561,6 +562,8 @@
+         self.lonely()
+         self.overwritten()
+         self.unmerge()
++        if self.rv is not None and self.opts.get("rv", "") == "" and not self.rvsure and not self.rvover:
++            return self.__init__(addr, dict(self.opts, rv="0"), self.dec)     # nothing speaks for an object returned by value
+         E = {n.x for i in self.order for s in self.B[i].S for n in s.nodes() if n.op == "sa" and self.inobj(n.x) is None}
+         if E - set(self.opts.get("esc", ())):                 # an address that lives on in a variable: an object after all
+             return self.__init__(addr, dict(self.opts, esc=sorted(E | set(self.opts.get("esc", ())))), self.dec)
+@@ -3067,16 +3070,23 @@
+         for s, m in L:
+             if (m.x, m.T[1]) in self.vols and m.a[0] is not None and m.a[1] is None or \
+                     (m.x, m.T[1]) in self.vols and m.a[0] is None:
+-                m.set(N("vol", [m.copy()], m.T))
++                o, k = self.ins[s.k].ops, None
++                if self.opts.get("volk") != "0" and not self.use.get(s.d) and m is s.e and len(o) == 2 and o[0].k == "r" and \
++                        o[0].reg == "rax" and o[1].k == "m" and o[1].base == "rax" and not o[1].index:
++                    k = "k"                                   # a class object: its value was numbered before its address
++                m.set(N("vol", [m.copy()], m.T, k))
+ 
+     def framevol(self):
+         """a store into the frame nobody reads: a volatile local (seen in home slots of parameters; elsewhere it may
+         be an argument of a call whose prototype is incomplete)"""
++        A = {n.x for i in self.order for s in self.B[i].S for n in s.nodes() if n.op == "sa"} if self.opts.get("fvol") != "0" else ()
+         for i in self.order:
+             for s in self.B[i].S:
+                 if s.kind != "def" or self.use.get(s.d) or self.effect(s.e):
+                     continue
+                 loc = next((d.loc for d in self.W.get(s.d, ()) if d.st is s), None)
++                if A and isinstance(loc, tuple) and any(a - 8 < loc[1] < a + 8 for a in A if isinstance(loc[1], int)):
++                    continue                                  # its address lives on in a register: an object (__init__ starts again)
+                 if not isinstance(loc, tuple) or loc[0] != "s" or not isinstance(loc[1], int) or loc[1] < 8 or \
+                         loc[1] in self.homed or self.inobj(loc[1]) is not None:
+                     continue
+@@ -3542,8 +3552,70 @@
+                     del L[p]
+                     return
+ 
++    def hidden(self):
++        """rv: number of the parameter that is the hidden pointer to an object the function returns by value (a0 of a free
++        function, a1 of a member function): every way returns it, nothing sets it and something is stored through it.  The
++        compiler knows that object like one of its own: a store through the pointer hits nothing that is read through a
++        parameter, through a global or, as long as its address goes nowhere else, through any other pointer (probe a7.cpp).
++        rvsure: the debug record says so; rvover: a value was read in front of such a store that its reader stands behind"""
++        self.rv, self.rvsure, self.rvover, self.rvout = None, False, 0, False
++        k = self.result()
++        if k is None:
++            return
++        P, w = self.dec.params, self.pweb[k]
++        self.rvsure = bool(self.dec.own_hidden) and k < len(P) and P[k][2] == "result"
++        if k == 0 and not self.rvsure and self.opts.get("rv", "") != "1":
++            return                                            # (a constructor or operator= returns `this` the same way)
++        self.rv = k
++        n = m = 0
++        for i in self.order:
++            for s in self.B[i].S:
++                if s.kind == "ret" or s.kind == "def" and s.e.op == "r":
++                    continue
++                n += sum(self.root(q) == w for q in s.nodes())
++                m += sum(q.op == "m" and self.root(q.a[0]) == w for q in s.nodes())
++        self.rvout = n > m
++
++    def root(self, n):
++        """the variable behind a read that is only a copy of it"""
++        if n is None or n.op != "r":
++            return None
++        w = n.x
++        for _ in range(4):
++            D = self.dfn.get(w, ())
++            if len(D) != 1 or D[0][2].kind != "def" or D[0][2].e.op != "r" or w in self.pweb:
++                break
++            w = D[0][2].e.x
++        return w
++
++    def result(self, any_=False):
++        """number of the parameter (0 or 1) that every way returns, that nothing sets and that something is stored through"""
++        R = [s for i in self.order for s in self.B[i].S if s.kind == "ret"]
++        if self.opts.get("rv") == "0" and not any_ or not R or self.fn.eh or any(s.e is None for s in R) or piece(self.addr) or \
++                any(b.term == "tail" for b in self.fn.blocks):
++            return None
++        w = {self.root(s.e if s.e.op != "cv" else s.e.a[0]) for s in R}
++        k = next((k for k, x in enumerate(self.pweb[:2]) if w == {x} and x not in self.dfn), None)
++        if k is None or not any(s.kind == "store" and s.d.op == "m" and self.root(s.d.a[0]) == self.pweb[k] and s.d.a[1] is None
++                                for i in self.order for s in self.B[i].S):
++            return None
++        return k
++
++    def alias(self, a, b):
++        """may two memory nodes overlap, the object returned by value (`hidden`) being nobody else's"""
++        if not self.over(a, b):
++            return False
++        if self.rv is None:
++            return True
++        w = self.pweb[self.rv]
++        A, B = self.root(a.a[0]) == w, self.root(b.a[0]) == w
++        if A == B:
++            return True
++        o = self.root((b if A else a).a[0])
++        return self.rvout and o is not None and not (o in self.pweb and o not in self.dfn)
++
+     @staticmethod
+-    def alias(a, b):
++    def over(a, b):
+         """may two memory nodes overlap?  one base: compare the ranges; two named objects never overlap"""
+         (s1, d1, v1, f1), (s2, d2, v2, f2) = a.x, b.x
+         n1, n2 = a.T[1], b.T[1]
+@@ -3576,6 +3648,8 @@
+                 return False
+             if call and any(n.op == "m" for n in s.nodes()):
+                 return False
++        if self.rv is not None and any(s.kind == "store" and any(self.over(s.d, m) for m in ms) for s in S[i + 1:j]):
++            self.rvover += 1
+         return True
+ 
+     def inorder(self, q, n, e):
+@@ -6582,8 +6656,12 @@
+             self.row(0x553, kind=0x12, src=src, dst=t, ty=ty)["intr"] = d
+             return dict(t[0], p=self.fresh()) if t else None
+         if n.op == "vol":
+-            t = self.temp(T)
+-            self.row(0x511, src=self.leaf(n.a[0]), dst=[t], ty=ty)
++            k = n.x == "k" and T[1] in (4, 8)
++            t = self.temp((6, T[1]) if k else T)
++            src = self.leaf(n.a[0])
++            if k:
++                src[0].update(cls=6)
++            self.row(0x527 if k else 0x511, src=src, dst=[t], ty=6 << 12 | T[1] if k else ty)
+             return dict(t, p=self.fresh())
+         if n.op in ("bits", "unbits"):
+             return self.leaf(n.a[0])[0]
+@@ -6853,7 +6931,7 @@
+ AXES = (("exit", ("", "one", "same", "keep")), ("ret", ("", "value", "void", "float")), ("tail", ("1", "0")),
+         ("rep", ("", "1", "0")), ("thr", ("", "1", "0")), ("vain", ("", "res", "0", "new")), ("place", ("", "0")), ("cond", ("", "sel")), ("res", ("", "fold")), ("dep", ("", "0")), ("back", ("", "0")), ("vt", ("", "0")), ("split", ("", "1", "0")),
+         ("edge", ("", "all", "0")), ("part", ("", "0")), ("vars", ("named", "cse")), ("form", ("", "loops", "flat")), ("lock", ("", "0")))
+-PRINT = ("vars", "form", "lock", "van")                                      # the others change the lifted list itself
++PRINT = ("vars", "form", "lock", "van", "mm")                                      # the others change the lifted list itself
+ 
+ 
+ def cpp(F):
+@@ -6887,6 +6965,14 @@
+     for k, v in (("plain", L.plains), ("prior", L.priors), ("byte", L.bytes1), ("vol", L.volst), ("rank", L.ranks), ("early", L.early() is not None), ("zero", L.zeros)):
+         if v:                                                 # rules that are right nearly always
+             A[k] = ("", "0")
++    if L.rv is not None:                                      # an object returned by value, or a pointer that comes back
++        A["rv"] = ("", "0")
++    elif L.result(True) is not None:
++        A["rv"] = ("", "1")
++    if any(x.mn == "movaps" for x in L.ins):
++        import rcagg
++        if rcagg.reused(L.ins):
++            A["mm"] = ("", "0")                                # neighbouring 16-byte copies through one register: intrinsics, or members after all
+     if L.sinks:
+         A["sink"] = ("", "1", "0")
+     if L.retbytes:
+--- rc/rcmem.py
++++ rc/rcmem.py
+@@ -217,6 +217,8 @@
+             if not D and e[0] == "v":
+                 return {"U"}
+             return r.union(*[self.reach(x, seen + (e,)) for x in D])
++        if e == "this":                                       # a member function (rcagg.returned)
++            return {"F"}
+         if re.match(r"^-?\d", e) or e[:1] in "!":
+             return set()
+         if e[:1] in "~-":
+--- rc/rcread.py
++++ rc/rcread.py
+@@ -34,6 +34,7 @@
+ import rcmem  # noqa: E402
+ import rcsub  # noqa: E402
+ import rcwhole  # noqa: E402
++import rcagg  # noqa: E402
+ 
+ VAR = re.compile(r"\b[av]\d+\b")
+ DEF = re.compile(r"^(?:auto )?(v\d+|a\d+) = (.*);$")
+@@ -229,7 +230,7 @@
+         if text is None:
+             return
+         L = text.split("\n")
+-        i = next(k for k, ln in enumerate(L) if " rt_fn(" in ln and not ln.endswith(";"))
++        i = next(k for k, ln in enumerate(L) if (" rt_fn(" in ln or "::rt_fn(" in ln) and not ln.endswith(";"))
+         self.head = L[:i + 1]
+         j = i + 2
+         while j < len(L) and re.match(r"^    [^=(]*\b[av]\d+(\[[^\]]*\])?;$", L[j]) and not L[j].strip().startswith("return"):
+@@ -800,7 +801,10 @@
+         i = at[n]
+         o = s.copy()
+         v = o.new()
+-        o.body[i] = o.body[i].replace(x, v)
++        c = len(x) + 3 if ln.startswith(x + " = ") else 0          # (the place stored to stays)
++        if x not in ln[c:]:
++            return None
++        o.body[i] = ln[:c] + ln[c:].replace(x, v)
+         o.body.insert(i, "auto %s = %s;" % (v, x))
+         return o
+     return f
+@@ -976,6 +980,7 @@
+         M.append(("ahead", "ahead %s in %s" % (t[0], B[t[3]][t[4]:t[5]][:60]), ahead(t)))
+         M.append(("ahead", "ahead of the change of %s, %s" % (t[0], B[t[3]][t[4]:t[5]][:60]), ahead(t, False)))
+     M += rcwhole.alternatives(s)
++    M += rcagg.alternatives(s)
+     for v in defs:
+         if v[0] == "v" and (s.type(v)[0] in SCALAR and not s.type(v)[1] or s.type(v)[0] is None) and not any("&" + v in ln for ln in B):
+             M.append(("object", "object %s" % v, wrapped(v)))
+@@ -1110,7 +1115,7 @@
+ 
+ FAIL = (1 << 20, 1 << 20, 1 << 20)
+ LATENT = ("inline", "reload", "loop", "scope", "exit", "split", "else", "known", "home", "unshare", "result", "volatile", "swap",
+-          "head", "own", "count", "keep", "tail", "object", "whole", "apart", "flag", "via")       # kinds whose effect may show only together with another one
++          "head", "own", "count", "keep", "tail", "object", "whole", "apart", "flag", "via", "built", "thru")       # kinds whose effect may show only together with another one
+ 
+ 
+ SCHED = os.environ.get("RC_SCHED", "0") != "0"               # exchanges called for by the scheduler's order
+@@ -1456,10 +1461,16 @@
+     kn = p.pop("known", None)
+     ix = p.pop("idx", None)
+     wh = p.pop("whole", (opts or {}).get("whole", WHOLE))
++    mm = p.get("mm", "")
+     up = {k: v for k, v in p.items() if k not in rclow.PRINT and not (re.match(r"a\d+$", k) and v == A[k][0])}
+     p = dict(opts or {}, **p)
+     L = rclow.Lift(addr, dict(opts or {}, **up), dec=L0.dec) if up else L0
+     t = rclow.text(addr, p, L)
++    if L.rv is not None:                                      # an object returned by value
++        c = rcagg.returned()(Src(t))
++        if c is None:
++            return made(addr, dict(q, rv="0"), dict(A, rv=("0",)), L0, opts)
++        t = rcagg.lined(c).text()
+     if "U_v" in t:
+         s = Src(t)
+         c = rcwhole.certain(s)
+@@ -1481,6 +1492,8 @@
+         t = rcalt.knowns(Src(t)).text()
+     if ix != "0" and (opts or {}).get("idx") != "0" and "do {" in t:
+         t = rcloop.indexed(Src(t)).text()
++    if p.get("mm") != "0" and "*(__m128*)" in t:
++        t = rcagg.vectors(t, mm, L.ins)
+     van = p.get("van") or "25"
+     if van != "0" and rckeep.empty(L.fn):
+         t = rckeep.objects(Src(t), DEF, CALL, block, opens, simple, int(van)).text()

@@ -1,0 +1,23 @@
+# private, never publish
+/local/
+/runs/
+# data/ holds tables made from the game: only the files that hold nothing of it are kept here (data/README.md says how the others are made)
+/data/*
+!/data/README.md
+!/data/intrin.json
+!/data/opnames.json
+!/data/probes.jsonl
+!/data/vecops.json
+# working rules and working log, not published
+/CLAUDE.md
+/agents/BRIEF.md
+/docs/PUBLISHING.md
+/docs/REMINDERS.md
+/docs/history/
+# working files
+__pycache__/
+*.pyc
+/agents/heavy.lock
+/agents/*/merge/
+/.claude/hooks/big_picture.last
+/.claude/settings.local.json

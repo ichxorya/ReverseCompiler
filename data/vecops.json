@@ -1,0 +1,5246 @@
+{
+"one": {
+"addps": [
+{
+"name": "_mm_add_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"addss": [
+{
+"name": "_mm_add_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"subss": [
+{
+"name": "_mm_sub_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"subps": [
+{
+"name": "_mm_sub_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"mulss": [
+{
+"name": "_mm_mul_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"mulps": [
+{
+"name": "_mm_mul_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"divss": [
+{
+"name": "_mm_div_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"sqrtss": [
+{
+"name": "_mm_sqrt_ss",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"divps": [
+{
+"name": "_mm_div_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"rcpss": [
+{
+"name": "_mm_rcp_ss",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"sqrtps": [
+{
+"name": "_mm_sqrt_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"rcpps": [
+{
+"name": "_mm_rcp_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"rsqrtss": [
+{
+"name": "_mm_rsqrt_ss",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"rsqrtps": [
+{
+"name": "_mm_rsqrt_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"minss": [
+{
+"name": "_mm_min_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"minps": [
+{
+"name": "_mm_min_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"maxss": [
+{
+"name": "_mm_max_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"maxps": [
+{
+"name": "_mm_max_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"andps": [
+{
+"name": "_mm_and_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"andnps": [
+{
+"name": "_mm_andnot_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"orps": [
+{
+"name": "_mm_or_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"xorps": [
+{
+"name": "_mm_xor_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_setzero_ps",
+"ret": "__m128",
+"args": [],
+"order": [],
+"imm": []
+},
+{
+"name": "_mm_setzero_pd",
+"ret": "__m128d",
+"args": [],
+"order": [],
+"imm": []
+},
+{
+"name": "_mm_setzero_si128",
+"ret": "__m128i",
+"args": [],
+"order": [],
+"imm": []
+}
+],
+"cmpeqss": [
+{
+"name": "_mm_cmpeq_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpeqps": [
+{
+"name": "_mm_cmpeq_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpltss": [
+{
+"name": "_mm_cmplt_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpltps": [
+{
+"name": "_mm_cmplt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpgt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmpless": [
+{
+"name": "_mm_cmple_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpleps": [
+{
+"name": "_mm_cmple_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpge_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmpneqss": [
+{
+"name": "_mm_cmpneq_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpneqps": [
+{
+"name": "_mm_cmpneq_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpnltss": [
+{
+"name": "_mm_cmpnlt_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpnltps": [
+{
+"name": "_mm_cmpnlt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpngt_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmpnless": [
+{
+"name": "_mm_cmpnle_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpnleps": [
+{
+"name": "_mm_cmpnle_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpnge_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmpordss": [
+{
+"name": "_mm_cmpord_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpordps": [
+{
+"name": "_mm_cmpord_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpunordss": [
+{
+"name": "_mm_cmpunord_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpunordps": [
+{
+"name": "_mm_cmpunord_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cvtss2si": [
+{
+"name": "_mm_cvt_ss2si",
+"ret": "int",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtss_si64",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtss_si64x",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvttss2si": [
+{
+"name": "_mm_cvtt_ss2si",
+"ret": "int",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvttss_si64",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvttss_si64x",
+"ret": "__int64",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtsi2ss": [
+{
+"name": "_mm_cvt_si2ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi64_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__int64"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi64x_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__int64"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movss": [
+{
+"name": "_mm_cvtss_f32",
+"ret": "float",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_load_ss",
+"ret": "__m128",
+"args": [
+"float const*"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_store_ss",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_move_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"shufps": [
+{
+"name": "_mm_shuffle_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"unsigned int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+},
+{
+"name": "_mm_set_ps1",
+"ret": "__m128",
+"args": [
+"float"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_loadr_ps",
+"ret": "__m128",
+"args": [
+"float const*"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"unpckhps": [
+{
+"name": "_mm_unpackhi_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"unpcklps": [
+{
+"name": "_mm_unpacklo_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movhlps": [
+{
+"name": "_mm_movehl_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movlhps": [
+{
+"name": "_mm_movelh_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movmskps": [
+{
+"name": "_mm_movemask_ps",
+"ret": "int",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"movaps": [
+{
+"name": "_mm_store_ps",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movups": [
+{
+"name": "_mm_storeu_ps",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movntps": [
+{
+"name": "_mm_stream_ps",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"addsd": [
+{
+"name": "_mm_add_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"addpd": [
+{
+"name": "_mm_add_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"subsd": [
+{
+"name": "_mm_sub_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"subpd": [
+{
+"name": "_mm_sub_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"mulsd": [
+{
+"name": "_mm_mul_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"sqrtsd": [
+{
+"name": "_mm_sqrt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"mulpd": [
+{
+"name": "_mm_mul_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"sqrtpd": [
+{
+"name": "_mm_sqrt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"divsd": [
+{
+"name": "_mm_div_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"minsd": [
+{
+"name": "_mm_min_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"divpd": [
+{
+"name": "_mm_div_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"minpd": [
+{
+"name": "_mm_min_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"maxsd": [
+{
+"name": "_mm_max_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"maxpd": [
+{
+"name": "_mm_max_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"andpd": [
+{
+"name": "_mm_and_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"andnpd": [
+{
+"name": "_mm_andnot_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"orpd": [
+{
+"name": "_mm_or_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"xorpd": [
+{
+"name": "_mm_xor_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpeqsd": [
+{
+"name": "_mm_cmpeq_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpeqpd": [
+{
+"name": "_mm_cmpeq_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpltsd": [
+{
+"name": "_mm_cmplt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpltpd": [
+{
+"name": "_mm_cmplt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpgt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmplesd": [
+{
+"name": "_mm_cmple_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmplepd": [
+{
+"name": "_mm_cmple_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpge_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmpneqsd": [
+{
+"name": "_mm_cmpneq_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpneqpd": [
+{
+"name": "_mm_cmpneq_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpnltsd": [
+{
+"name": "_mm_cmpnlt_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpnltpd": [
+{
+"name": "_mm_cmpnlt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpngt_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmpnlesd": [
+{
+"name": "_mm_cmpnle_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpnlepd": [
+{
+"name": "_mm_cmpnle_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmpnge_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"cmpordpd": [
+{
+"name": "_mm_cmpord_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpordsd": [
+{
+"name": "_mm_cmpord_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpunordpd": [
+{
+"name": "_mm_cmpunord_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cmpunordsd": [
+{
+"name": "_mm_cmpunord_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cvtdq2pd": [
+{
+"name": "_mm_cvtepi32_pd",
+"ret": "__m128d",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtpd2dq": [
+{
+"name": "_mm_cvtpd_epi32",
+"ret": "__m128i",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvttpd2dq": [
+{
+"name": "_mm_cvttpd_epi32",
+"ret": "__m128i",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtdq2ps": [
+{
+"name": "_mm_cvtepi32_ps",
+"ret": "__m128",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtps2dq": [
+{
+"name": "_mm_cvtps_epi32",
+"ret": "__m128i",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvttps2dq": [
+{
+"name": "_mm_cvttps_epi32",
+"ret": "__m128i",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtps2pd": [
+{
+"name": "_mm_cvtps_pd",
+"ret": "__m128d",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtpd2ps": [
+{
+"name": "_mm_cvtpd_ps",
+"ret": "__m128",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtsd2ss": [
+{
+"name": "_mm_cvtsd_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cvtss2sd": [
+{
+"name": "_mm_cvtss_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"cvtsd2si": [
+{
+"name": "_mm_cvtsd_si32",
+"ret": "int",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsd_si64",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsd_si64x",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvttsd2si": [
+{
+"name": "_mm_cvttsd_si32",
+"ret": "int",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvttsd_si64",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvttsd_si64x",
+"ret": "__int64",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"cvtsi2sd": [
+{
+"name": "_mm_cvtsi32_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi64_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__int64"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi64x_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__int64"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"unpckhpd": [
+{
+"name": "_mm_unpackhi_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movmskpd": [
+{
+"name": "_mm_movemask_pd",
+"ret": "int",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"unpcklpd": [
+{
+"name": "_mm_unpacklo_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_set_pd",
+"ret": "__m128d",
+"args": [
+"double",
+"double"
+],
+"order": [
+1,
+0
+],
+"imm": []
+},
+{
+"name": "_mm_setr_pd",
+"ret": "__m128d",
+"args": [
+"double",
+"double"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"shufpd": [
+{
+"name": "_mm_shuffle_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+},
+{
+"name": "_mm_loadr_pd",
+"ret": "__m128d",
+"args": [
+"double const*"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"movsdx": [
+{
+"name": "_mm_load_sd",
+"ret": "__m128d",
+"args": [
+"double const*"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_move_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_store_sd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsd_f64",
+"ret": "double",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"movhpd": [
+{
+"name": "_mm_loadh_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"double const*"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_storeh_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movlpd": [
+{
+"name": "_mm_loadl_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"double const*"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_storel_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movapd": [
+{
+"name": "_mm_store_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movupd": [
+{
+"name": "_mm_storeu_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddb": [
+{
+"name": "_mm_add_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddw": [
+{
+"name": "_mm_add_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddd": [
+{
+"name": "_mm_add_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddq": [
+{
+"name": "_mm_add_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddsb": [
+{
+"name": "_mm_adds_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddsw": [
+{
+"name": "_mm_adds_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddusb": [
+{
+"name": "_mm_adds_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"paddusw": [
+{
+"name": "_mm_adds_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pavgb": [
+{
+"name": "_mm_avg_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pavgw": [
+{
+"name": "_mm_avg_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaddwd": [
+{
+"name": "_mm_madd_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaxsw": [
+{
+"name": "_mm_max_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaxub": [
+{
+"name": "_mm_max_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pminsw": [
+{
+"name": "_mm_min_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pminub": [
+{
+"name": "_mm_min_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmulhuw": [
+{
+"name": "_mm_mulhi_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmulhw": [
+{
+"name": "_mm_mulhi_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmullw": [
+{
+"name": "_mm_mullo_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmuludq": [
+{
+"name": "_mm_mul_epu32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psadbw": [
+{
+"name": "_mm_sad_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubb": [
+{
+"name": "_mm_sub_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubw": [
+{
+"name": "_mm_sub_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubd": [
+{
+"name": "_mm_sub_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubq": [
+{
+"name": "_mm_sub_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubsb": [
+{
+"name": "_mm_subs_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubsw": [
+{
+"name": "_mm_subs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubusb": [
+{
+"name": "_mm_subs_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psubusw": [
+{
+"name": "_mm_subs_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pand": [
+{
+"name": "_mm_and_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"por": [
+{
+"name": "_mm_or_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pandn": [
+{
+"name": "_mm_andnot_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pxor": [
+{
+"name": "_mm_xor_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pslldq": [
+{
+"name": "_mm_slli_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+}
+],
+"psllw": [
+{
+"name": "_mm_sll_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_slli_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+}
+],
+"pslld": [
+{
+"name": "_mm_slli_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+},
+{
+"name": "_mm_sll_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psllq": [
+{
+"name": "_mm_slli_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+},
+{
+"name": "_mm_sll_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psraw": [
+{
+"name": "_mm_srai_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+},
+{
+"name": "_mm_sra_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psrad": [
+{
+"name": "_mm_srai_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+},
+{
+"name": "_mm_sra_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psrldq": [
+{
+"name": "_mm_srli_si128",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+}
+],
+"psrlw": [
+{
+"name": "_mm_srli_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+},
+{
+"name": "_mm_srl_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psrld": [
+{
+"name": "_mm_srli_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+},
+{
+"name": "_mm_srl_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psrlq": [
+{
+"name": "_mm_srli_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+0,
+1
+],
+"imm": [
+1
+]
+},
+{
+"name": "_mm_srl_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pcmpeqb": [
+{
+"name": "_mm_cmpeq_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pcmpeqw": [
+{
+"name": "_mm_cmpeq_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pcmpeqd": [
+{
+"name": "_mm_cmpeq_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pcmpgtb": [
+{
+"name": "_mm_cmpgt_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmplt_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"pcmpgtw": [
+{
+"name": "_mm_cmpgt_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmplt_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"pcmpgtd": [
+{
+"name": "_mm_cmpgt_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cmplt_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+1,
+0
+],
+"imm": []
+}
+],
+"movd": [
+{
+"name": "_mm_cvtsi128_si32",
+"ret": "int",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi32_si128",
+"ret": "__m128i",
+"args": [
+"int"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi64_si128",
+"ret": "__m128i",
+"args": [
+"__int64"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi64x_si128",
+"ret": "__m128i",
+"args": [
+"__int64"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"packsswb": [
+{
+"name": "_mm_packs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"packssdw": [
+{
+"name": "_mm_packs_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"packuswb": [
+{
+"name": "_mm_packus_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pextrw": [
+{
+"name": "_mm_extract_epi16",
+"ret": "int",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"pinsrw": [
+{
+"name": "_mm_insert_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pmovmskb": [
+{
+"name": "_mm_movemask_epi8",
+"ret": "int",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pshufhw": [
+{
+"name": "_mm_shufflehi_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"pshufd": [
+{
+"name": "_mm_shuffle_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"pshuflw": [
+{
+"name": "_mm_shufflelo_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"punpckhbw": [
+{
+"name": "_mm_unpackhi_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"punpckhdq": [
+{
+"name": "_mm_unpackhi_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"punpckhwd": [
+{
+"name": "_mm_unpackhi_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"punpckhqdq": [
+{
+"name": "_mm_unpackhi_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"punpcklbw": [
+{
+"name": "_mm_unpacklo_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"punpcklwd": [
+{
+"name": "_mm_unpacklo_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"punpckldq": [
+{
+"name": "_mm_unpacklo_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"punpcklqdq": [
+{
+"name": "_mm_unpacklo_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movq": [
+{
+"name": "_mm_loadl_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i const*"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_setl_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_storel_epi64",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_move_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi128_si64",
+"ret": "__int64",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_cvtsi128_si64x",
+"ret": "__int64",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"movdqa": [
+{
+"name": "_mm_store_si128",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movdqu": [
+{
+"name": "_mm_storeu_si128",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movntpd": [
+{
+"name": "_mm_stream_pd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movntdq": [
+{
+"name": "_mm_stream_si128",
+"ret": "void",
+"args": [
+"__m128i *",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"addsubps": [
+{
+"name": "_mm_addsub_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"haddps": [
+{
+"name": "_mm_hadd_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movshdup": [
+{
+"name": "_mm_movehdup_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"hsubps": [
+{
+"name": "_mm_hsub_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movsldup": [
+{
+"name": "_mm_moveldup_ps",
+"ret": "__m128",
+"args": [
+"__m128"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"addsubpd": [
+{
+"name": "_mm_addsub_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"haddpd": [
+{
+"name": "_mm_hadd_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"hsubpd": [
+{
+"name": "_mm_hsub_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movddup": [
+{
+"name": "_mm_loaddup_pd",
+"ret": "__m128d",
+"args": [
+"double const *"
+],
+"order": [
+1
+],
+"imm": []
+},
+{
+"name": "_mm_movedup_pd",
+"ret": "__m128d",
+"args": [
+"__m128d"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"phaddw": [
+{
+"name": "_mm_hadd_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"lddqu": [
+{
+"name": "_mm_lddqu_si128",
+"ret": "__m128i",
+"args": [
+"__m128i const *"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"phaddd": [
+{
+"name": "_mm_hadd_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"phaddsw": [
+{
+"name": "_mm_hadds_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"phsubw": [
+{
+"name": "_mm_hsub_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"phsubd": [
+{
+"name": "_mm_hsub_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"phsubsw": [
+{
+"name": "_mm_hsubs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaddubsw": [
+{
+"name": "_mm_maddubs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmulhrsw": [
+{
+"name": "_mm_mulhrs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pshufb": [
+{
+"name": "_mm_shuffle_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psignb": [
+{
+"name": "_mm_sign_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psignw": [
+{
+"name": "_mm_sign_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"psignd": [
+{
+"name": "_mm_sign_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"palignr": [
+{
+"name": "_mm_alignr_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pabsb": [
+{
+"name": "_mm_abs_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pabsw": [
+{
+"name": "_mm_abs_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pabsd": [
+{
+"name": "_mm_abs_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pblendw": [
+{
+"name": "_mm_blend_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"blendps": [
+{
+"name": "_mm_blend_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"blendpd": [
+{
+"name": "_mm_blend_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"dpps": [
+{
+"name": "_mm_dp_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"dppd": [
+{
+"name": "_mm_dp_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pcmpeqq": [
+{
+"name": "_mm_cmpeq_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pminsb": [
+{
+"name": "_mm_min_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaxsb": [
+{
+"name": "_mm_max_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pminuw": [
+{
+"name": "_mm_min_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaxuw": [
+{
+"name": "_mm_max_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pminsd": [
+{
+"name": "_mm_min_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaxsd": [
+{
+"name": "_mm_max_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pminud": [
+{
+"name": "_mm_min_epu32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmaxud": [
+{
+"name": "_mm_max_epu32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmulld": [
+{
+"name": "_mm_mullo_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"pmuldq": [
+{
+"name": "_mm_mul_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"insertps": [
+{
+"name": "_mm_insert_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"extractps": [
+{
+"name": "_mm_extract_ps",
+"ret": "int",
+"args": [
+"__m128",
+"const int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"pinsrb": [
+{
+"name": "_mm_insert_epi8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pinsrd": [
+{
+"name": "_mm_insert_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pextrb": [
+{
+"name": "_mm_extract_epi8",
+"ret": "int",
+"args": [
+"__m128i",
+"const int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"pextrd": [
+{
+"name": "_mm_extract_epi32",
+"ret": "int",
+"args": [
+"__m128i",
+"const int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"phminposuw": [
+{
+"name": "_mm_minpos_epu16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"roundpd": [
+{
+"name": "_mm_round_pd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"roundsd": [
+{
+"name": "_mm_round_sd",
+"ret": "__m128d",
+"args": [
+"__m128d",
+"__m128d",
+"int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"roundps": [
+{
+"name": "_mm_round_ps",
+"ret": "__m128",
+"args": [
+"__m128",
+"int"
+],
+"order": [
+1,
+2
+],
+"imm": [
+1
+]
+}
+],
+"roundss": [
+{
+"name": "_mm_round_ss",
+"ret": "__m128",
+"args": [
+"__m128",
+"__m128",
+"int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pmovsxbd": [
+{
+"name": "_mm_cvtepi8_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovsxwd": [
+{
+"name": "_mm_cvtepi16_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovsxbq": [
+{
+"name": "_mm_cvtepi8_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovsxdq": [
+{
+"name": "_mm_cvtepi32_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovsxwq": [
+{
+"name": "_mm_cvtepi16_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovsxbw": [
+{
+"name": "_mm_cvtepi8_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovzxbd": [
+{
+"name": "_mm_cvtepu8_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovzxbq": [
+{
+"name": "_mm_cvtepu8_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovzxwd": [
+{
+"name": "_mm_cvtepu16_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovzxwq": [
+{
+"name": "_mm_cvtepu16_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovzxdq": [
+{
+"name": "_mm_cvtepu32_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pmovzxbw": [
+{
+"name": "_mm_cvtepu8_epi16",
+"ret": "__m128i",
+"args": [
+"__m128i"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"packusdw": [
+{
+"name": "_mm_packus_epi32",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"mpsadbw": [
+{
+"name": "_mm_mpsadbw_epu8",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"movntdqa": [
+{
+"name": "_mm_stream_load_si128",
+"ret": "__m128i",
+"args": [
+"__m128i*"
+],
+"order": [
+1
+],
+"imm": []
+}
+],
+"pcmpistrm": [
+{
+"name": "_mm_cmpistrm",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pcmpistri": [
+{
+"name": "_mm_cmpistri",
+"ret": "int",
+"args": [
+"__m128i",
+"__m128i",
+"const int"
+],
+"order": [
+0,
+1,
+2
+],
+"imm": [
+2
+]
+}
+],
+"pcmpgtq": [
+{
+"name": "_mm_cmpgt_epi64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"extrq": [
+{
+"name": "_mm_extracti_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"int",
+"int"
+],
+"order": [
+1,
+2,
+2
+],
+"imm": [
+1,
+2
+]
+},
+{
+"name": "_mm_extract_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"insertq": [
+{
+"name": "_mm_insert_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i"
+],
+"order": [
+0,
+1
+],
+"imm": []
+},
+{
+"name": "_mm_inserti_si64",
+"ret": "__m128i",
+"args": [
+"__m128i",
+"__m128i",
+"int",
+"int"
+],
+"order": [
+0,
+1,
+3,
+3
+],
+"imm": [
+2,
+3
+]
+}
+],
+"movntsd": [
+{
+"name": "_mm_stream_sd",
+"ret": "void",
+"args": [
+"double *",
+"__m128d"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+],
+"movntss": [
+{
+"name": "_mm_stream_ss",
+"ret": "void",
+"args": [
+"float *",
+"__m128"
+],
+"order": [
+0,
+1
+],
+"imm": []
+}
+]
+},
+"more": {
+"_mm_cmpgt_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"movss xmm1, DWORD PTR [rdx]",
+"cmpltss xmm1, xmm0",
+"movss xmm0, xmm1",
+"ret 0"
+],
+"_mm_cmpge_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"movss xmm1, DWORD PTR [rdx]",
+"cmpless xmm1, xmm0",
+"movss xmm0, xmm1",
+"ret 0"
+],
+"_mm_cmpngt_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"movss xmm1, DWORD PTR [rdx]",
+"cmpnltss xmm1, xmm0",
+"movss xmm0, xmm1",
+"ret 0"
+],
+"_mm_cmpnge_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"movss xmm1, DWORD PTR [rdx]",
+"cmpnless xmm1, xmm0",
+"movss xmm0, xmm1",
+"ret 0"
+],
+"_mm_comieq_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comiss xmm0, XMMWORD PTR [rdx]",
+"cmove eax, ecx",
+"ret 0"
+],
+"_mm_comilt_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comiss xmm0, XMMWORD PTR [rdx]",
+"cmovb eax, ecx",
+"ret 0"
+],
+"_mm_comile_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comiss xmm0, XMMWORD PTR [rdx]",
+"cmovbe eax, ecx",
+"ret 0"
+],
+"_mm_comigt_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comiss xmm0, XMMWORD PTR [rdx]",
+"cmova eax, ecx",
+"ret 0"
+],
+"_mm_comige_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comiss xmm0, XMMWORD PTR [rdx]",
+"cmovae eax, ecx",
+"ret 0"
+],
+"_mm_comineq_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comiss xmm0, XMMWORD PTR [rdx]",
+"cmovne eax, ecx",
+"ret 0"
+],
+"_mm_ucomieq_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomiss xmm0, XMMWORD PTR [rdx]",
+"cmove eax, ecx",
+"ret 0"
+],
+"_mm_ucomilt_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomiss xmm0, XMMWORD PTR [rdx]",
+"cmovb eax, ecx",
+"ret 0"
+],
+"_mm_ucomile_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomiss xmm0, XMMWORD PTR [rdx]",
+"cmovbe eax, ecx",
+"ret 0"
+],
+"_mm_ucomigt_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomiss xmm0, XMMWORD PTR [rdx]",
+"cmova eax, ecx",
+"ret 0"
+],
+"_mm_ucomige_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomiss xmm0, XMMWORD PTR [rdx]",
+"cmovae eax, ecx",
+"ret 0"
+],
+"_mm_ucomineq_ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomiss xmm0, XMMWORD PTR [rdx]",
+"cmovne eax, ecx",
+"ret 0"
+],
+"_mm_cvt_si2ss": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"mov eax, 3",
+"cvtsi2ss xmm0, eax",
+"ret 0"
+],
+"_mm_set_ss": [
+"xorps xmm1, xmm1",
+"movss xmm1, xmm0",
+"movaps xmm0, xmm1",
+"ret 0"
+],
+"_mm_set_ps": [
+"movaps xmm4, xmm0",
+"movaps xmm0, xmm3",
+"unpcklps xmm0, xmm1",
+"unpcklps xmm2, xmm4",
+"unpcklps xmm0, xmm2",
+"ret 0"
+],
+"_mm_setr_ps": [
+"movaps xmm5, xmm1",
+"unpcklps xmm0, xmm2",
+"movaps xmm4, xmm3",
+"unpcklps xmm5, xmm3",
+"unpcklps xmm0, xmm5",
+"ret 0"
+],
+"_mm_load_ps1": [
+"movss xmm0, DWORD PTR [rcx]",
+"shufps xmm0, xmm0, 0",
+"ret 0"
+],
+"_mm_load_ps": [
+"movaps xmm0, XMMWORD PTR [rcx]",
+"ret 0"
+],
+"_mm_loadu_ps": [
+"movups xmm0, XMMWORD PTR [rcx]",
+"ret 0"
+],
+"_mm_store_ps1": [
+"movaps xmm0, XMMWORD PTR [rdx]",
+"shufps xmm0, xmm0, 0",
+"movaps XMMWORD PTR [rcx], xmm0",
+"ret 0"
+],
+"_mm_storer_ps": [
+"movaps xmm0, XMMWORD PTR [rdx]",
+"shufps xmm0, xmm0, 27",
+"movaps XMMWORD PTR [rcx], xmm0",
+"ret 0"
+],
+"_mm_cmpgt_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"movsdx xmm1, QWORD PTR [rdx]",
+"cmpltsd xmm1, xmm0",
+"movsdx xmm0, xmm1",
+"ret 0"
+],
+"_mm_cmpge_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"movsdx xmm1, QWORD PTR [rdx]",
+"cmplesd xmm1, xmm0",
+"movsdx xmm0, xmm1",
+"ret 0"
+],
+"_mm_cmpngt_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"movsdx xmm1, QWORD PTR [rdx]",
+"cmpnltsd xmm1, xmm0",
+"movsdx xmm0, xmm1",
+"ret 0"
+],
+"_mm_cmpnge_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"movsdx xmm1, QWORD PTR [rdx]",
+"cmpnlesd xmm1, xmm0",
+"movsdx xmm0, xmm1",
+"ret 0"
+],
+"_mm_comieq_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comisd xmm0, XMMWORD PTR [rdx]",
+"cmove eax, ecx",
+"ret 0"
+],
+"_mm_comilt_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comisd xmm0, XMMWORD PTR [rdx]",
+"cmovb eax, ecx",
+"ret 0"
+],
+"_mm_comile_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comisd xmm0, XMMWORD PTR [rdx]",
+"cmovbe eax, ecx",
+"ret 0"
+],
+"_mm_comigt_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comisd xmm0, XMMWORD PTR [rdx]",
+"cmova eax, ecx",
+"ret 0"
+],
+"_mm_comige_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comisd xmm0, XMMWORD PTR [rdx]",
+"cmovae eax, ecx",
+"ret 0"
+],
+"_mm_comineq_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"comisd xmm0, XMMWORD PTR [rdx]",
+"cmovne eax, ecx",
+"ret 0"
+],
+"_mm_ucomieq_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomisd xmm0, XMMWORD PTR [rdx]",
+"cmove eax, ecx",
+"ret 0"
+],
+"_mm_ucomilt_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomisd xmm0, XMMWORD PTR [rdx]",
+"cmovb eax, ecx",
+"ret 0"
+],
+"_mm_ucomile_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomisd xmm0, XMMWORD PTR [rdx]",
+"cmovbe eax, ecx",
+"ret 0"
+],
+"_mm_ucomigt_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomisd xmm0, XMMWORD PTR [rdx]",
+"cmova eax, ecx",
+"ret 0"
+],
+"_mm_ucomige_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomisd xmm0, XMMWORD PTR [rdx]",
+"cmovae eax, ecx",
+"ret 0"
+],
+"_mm_ucomineq_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ucomisd xmm0, XMMWORD PTR [rdx]",
+"cmovne eax, ecx",
+"ret 0"
+],
+"_mm_cvtsi32_sd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"mov eax, 3",
+"cvtsi2sd xmm0, eax",
+"ret 0"
+],
+"_mm_load_pd": [
+"movapd xmm0, XMMWORD PTR [rcx]",
+"ret 0"
+],
+"_mm_load1_pd": [
+"movsdx xmm0, QWORD PTR [rcx]",
+"shufpd xmm0, xmm0, 0",
+"ret 0"
+],
+"_mm_loadu_pd": [
+"movupd xmm0, XMMWORD PTR [rcx]",
+"ret 0"
+],
+"_mm_set_sd": [
+"xorps xmm1, xmm1",
+"movsdx xmm1, xmm0",
+"movapd xmm0, xmm1",
+"ret 0"
+],
+"_mm_set1_pd": [
+"movsdx xmm1, xmm0",
+"unpcklpd xmm1, xmm1",
+"movapd xmm0, xmm1",
+"ret 0"
+],
+"_mm_store1_pd": [
+"movapd xmm0, XMMWORD PTR [rdx]",
+"shufpd xmm0, xmm0, 0",
+"movapd XMMWORD PTR [rcx], xmm0",
+"ret 0"
+],
+"_mm_storer_pd": [
+"movapd xmm0, XMMWORD PTR [rdx]",
+"shufpd xmm0, xmm0, 1",
+"movapd XMMWORD PTR [rcx], xmm0",
+"ret 0"
+],
+"_mm_slli_epi32": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"pslld xmm0, xmm1",
+"ret 0"
+],
+"_mm_slli_epi16": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"psllw xmm0, xmm1",
+"ret 0"
+],
+"_mm_slli_epi64": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"psllq xmm0, xmm1",
+"ret 0"
+],
+"_mm_srai_epi16": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"psraw xmm0, xmm1",
+"ret 0"
+],
+"_mm_srai_epi32": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"psrad xmm0, xmm1",
+"ret 0"
+],
+"_mm_srli_epi16": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"psrlw xmm0, xmm1",
+"ret 0"
+],
+"_mm_srli_epi32": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"psrld xmm0, xmm1",
+"ret 0"
+],
+"_mm_srli_epi64": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movd xmm1, edx",
+"psrlq xmm0, xmm1",
+"ret 0"
+],
+"_mm_cvtsi32_si128": [
+"mov eax, 3",
+"movd xmm0, eax",
+"ret 0"
+],
+"_mm_load_si128": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"ret 0"
+],
+"_mm_loadu_si128": [
+"movdqu xmm0, XMMWORD PTR [rcx]",
+"ret 0"
+],
+"_mm_set_epi32": [
+"movdqa xmm0, XMMWORD PTR __xmm@00000003000000030000000300000003",
+"ret 0"
+],
+"_mm_set_epi16": [
+"movzx eax, WORD PTR a7$[rsp]",
+"movd xmm0, eax",
+"pinsrw xmm0, WORD PTR a6$[rsp], 1",
+"pinsrw xmm0, WORD PTR a5$[rsp], 2",
+"pinsrw xmm0, WORD PTR a4$[rsp], 3",
+"pinsrw xmm0, r9w, 4",
+"pinsrw xmm0, r8w, 5",
+"pinsrw xmm0, dx, 6",
+"pinsrw xmm0, cx, 7",
+"ret 0"
+],
+"_mm_set_epi8": [
+"sub rsp, 24",
+"movzx eax, BYTE PTR a4$[rsp]",
+"mov BYTE PTR tv128[rsp+15], cl",
+"mov BYTE PTR tv128[rsp+14], dl",
+"mov BYTE PTR tv128[rsp+11], al",
+"movzx eax, BYTE PTR a5$[rsp]",
+"mov BYTE PTR tv128[rsp+13], r8b",
+"mov BYTE PTR tv128[rsp+10], al",
+"movzx eax, BYTE PTR a6$[rsp]",
+"mov BYTE PTR tv128[rsp+12], r9b",
+"mov BYTE PTR tv128[rsp+9], al",
+"movzx eax, BYTE PTR a7$[rsp]",
+"mov BYTE PTR tv128[rsp+8], al",
+"movzx eax, BYTE PTR a8$[rsp]",
+"mov BYTE PTR tv128[rsp+7], al",
+"movzx eax, BYTE PTR a9$[rsp]",
+"mov BYTE PTR tv128[rsp+6], al",
+"movzx eax, BYTE PTR a10$[rsp]",
+"mov BYTE PTR tv128[rsp+5], al",
+"movzx eax, BYTE PTR a11$[rsp]",
+"mov BYTE PTR tv128[rsp+4], al",
+"movzx eax, BYTE PTR a12$[rsp]",
+"mov BYTE PTR tv128[rsp+3], al",
+"movzx eax, BYTE PTR a13$[rsp]",
+"mov BYTE PTR tv128[rsp+2], al",
+"movzx eax, BYTE PTR a14$[rsp]",
+"mov BYTE PTR tv128[rsp+1], al",
+"movzx eax, BYTE PTR a15$[rsp]",
+"mov BYTE PTR tv128[rsp], al",
+"movdqa xmm0, XMMWORD PTR tv128[rsp]",
+"add rsp, 24",
+"ret 0"
+],
+"_mm_set1_epi32": [
+"movdqa xmm0, XMMWORD PTR __xmm@00000003000000030000000300000003",
+"ret 0"
+],
+"_mm_set1_epi16": [
+"movsx eax, cx",
+"movd xmm0, eax",
+"punpcklwd xmm0, xmm0",
+"pshufd xmm0, xmm0, 0",
+"ret 0"
+],
+"_mm_set1_epi8": [
+"movsx eax, cl",
+"movd xmm0, eax",
+"punpcklbw xmm0, xmm0",
+"punpcklwd xmm0, xmm0",
+"pshufd xmm0, xmm0, 0",
+"ret 0"
+],
+"_mm_setr_epi32": [
+"movdqa xmm0, XMMWORD PTR __xmm@00000003000000030000000300000003",
+"ret 0"
+],
+"_mm_setr_epi8": [
+"sub rsp, 24",
+"movzx eax, BYTE PTR a4$[rsp]",
+"mov BYTE PTR tv128[rsp], cl",
+"mov BYTE PTR tv128[rsp+1], dl",
+"mov BYTE PTR tv128[rsp+4], al",
+"movzx eax, BYTE PTR a5$[rsp]",
+"mov BYTE PTR tv128[rsp+2], r8b",
+"mov BYTE PTR tv128[rsp+5], al",
+"movzx eax, BYTE PTR a6$[rsp]",
+"mov BYTE PTR tv128[rsp+3], r9b",
+"mov BYTE PTR tv128[rsp+6], al",
+"movzx eax, BYTE PTR a7$[rsp]",
+"mov BYTE PTR tv128[rsp+7], al",
+"movzx eax, BYTE PTR a8$[rsp]",
+"mov BYTE PTR tv128[rsp+8], al",
+"movzx eax, BYTE PTR a9$[rsp]",
+"mov BYTE PTR tv128[rsp+9], al",
+"movzx eax, BYTE PTR a10$[rsp]",
+"mov BYTE PTR tv128[rsp+10], al",
+"movzx eax, BYTE PTR a11$[rsp]",
+"mov BYTE PTR tv128[rsp+11], al",
+"movzx eax, BYTE PTR a12$[rsp]",
+"mov BYTE PTR tv128[rsp+12], al",
+"movzx eax, BYTE PTR a13$[rsp]",
+"mov BYTE PTR tv128[rsp+13], al",
+"movzx eax, BYTE PTR a14$[rsp]",
+"mov BYTE PTR tv128[rsp+14], al",
+"movzx eax, BYTE PTR a15$[rsp]",
+"mov BYTE PTR tv128[rsp+15], al",
+"movdqa xmm0, XMMWORD PTR tv128[rsp]",
+"add rsp, 24",
+"ret 0"
+],
+"_mm_setr_epi16": [
+"movzx eax, cx",
+"movd xmm0, eax",
+"pinsrw xmm0, dx, 1",
+"pinsrw xmm0, r8w, 2",
+"pinsrw xmm0, r9w, 3",
+"pinsrw xmm0, WORD PTR a4$[rsp], 4",
+"pinsrw xmm0, WORD PTR a5$[rsp], 5",
+"pinsrw xmm0, WORD PTR a6$[rsp], 6",
+"pinsrw xmm0, WORD PTR a7$[rsp], 7",
+"ret 0"
+],
+"_mm_maskmoveu_si128": [
+"mov QWORD PTR [rsp+8], rdi",
+"movdqa xmm1, XMMWORD PTR [rcx]",
+"movdqa xmm0, XMMWORD PTR [rdx]",
+"mov rdi, r8",
+"maskmovdqu xmm1, xmm0",
+"mov rdi, QWORD PTR [rsp+8]",
+"ret 0"
+],
+"_mm_blendv_epi8": [
+"movdqa xmm0, XMMWORD PTR [r8]",
+"movdqa xmm1, XMMWORD PTR [rcx]",
+"pblendvb xmm1, XMMWORD PTR [rdx], xmm0",
+"movdqa xmm0, xmm1",
+"ret 0"
+],
+"_mm_blendv_ps": [
+"movaps xmm0, XMMWORD PTR [r8]",
+"movaps xmm1, XMMWORD PTR [rcx]",
+"blendvps xmm1, XMMWORD PTR [rdx], xmm0",
+"movaps xmm0, xmm1",
+"ret 0"
+],
+"_mm_blendv_pd": [
+"movapd xmm0, XMMWORD PTR [r8]",
+"movapd xmm1, XMMWORD PTR [rcx]",
+"blendvpd xmm1, XMMWORD PTR [rdx], xmm0",
+"movapd xmm0, xmm1",
+"ret 0"
+],
+"_mm_testz_si128": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ptest xmm0, XMMWORD PTR [rdx]",
+"cmove eax, ecx",
+"ret 0"
+],
+"_mm_testc_si128": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ptest xmm0, XMMWORD PTR [rdx]",
+"cmovb eax, ecx",
+"ret 0"
+],
+"_mm_testnzc_si128": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"mov ecx, 1",
+"ptest xmm0, XMMWORD PTR [rdx]",
+"cmova eax, ecx",
+"ret 0"
+],
+"_mm_insert_epi64": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"pinsrq xmm0, rdx, 1",
+"ret 0"
+],
+"_mm_extract_epi64": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"pextrq rax, xmm0, 1",
+"ret 0"
+],
+"_mm_cmpestrm": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, edx",
+"mov edx, r9d",
+"pcmpestrm xmm0, XMMWORD PTR [r8], 3",
+"ret 0"
+],
+"_mm_cmpestri": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, edx",
+"mov edx, r9d",
+"pcmpestri xmm0, XMMWORD PTR [r8], 3",
+"mov eax, ecx",
+"ret 0"
+],
+"_mm_cmpistrz": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"pcmpistri xmm0, XMMWORD PTR [rdx], 3",
+"mov edx, 1",
+"cmove eax, edx",
+"ret 0"
+],
+"_mm_cmpistrc": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"pcmpistri xmm0, XMMWORD PTR [rdx], 3",
+"mov edx, 1",
+"cmovb eax, edx",
+"ret 0"
+],
+"_mm_cmpistrs": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"pcmpistri xmm0, XMMWORD PTR [rdx], 3",
+"mov edx, 1",
+"cmovs eax, edx",
+"ret 0"
+],
+"_mm_cmpistro": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"pcmpistri xmm0, XMMWORD PTR [rdx], 3",
+"mov edx, 1",
+"cmovo eax, edx",
+"ret 0"
+],
+"_mm_cmpistra": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, 0",
+"pcmpistri xmm0, XMMWORD PTR [rdx], 3",
+"mov edx, 1",
+"cmova eax, edx",
+"ret 0"
+],
+"_mm_cmpestrz": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, edx",
+"mov edx, r9d",
+"pcmpestri xmm0, XMMWORD PTR [r8], 3",
+"mov edx, 1",
+"mov eax, 0",
+"cmove eax, edx",
+"ret 0"
+],
+"_mm_cmpestrc": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, edx",
+"mov edx, r9d",
+"pcmpestri xmm0, XMMWORD PTR [r8], 3",
+"mov edx, 1",
+"mov eax, 0",
+"cmovb eax, edx",
+"ret 0"
+],
+"_mm_cmpestrs": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, edx",
+"mov edx, r9d",
+"pcmpestri xmm0, XMMWORD PTR [r8], 3",
+"mov edx, 1",
+"mov eax, 0",
+"cmovs eax, edx",
+"ret 0"
+],
+"_mm_cmpestro": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, edx",
+"mov edx, r9d",
+"pcmpestri xmm0, XMMWORD PTR [r8], 3",
+"mov edx, 1",
+"mov eax, 0",
+"cmovo eax, edx",
+"ret 0"
+],
+"_mm_cmpestra": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"mov eax, edx",
+"mov edx, r9d",
+"pcmpestri xmm0, XMMWORD PTR [r8], 3",
+"mov edx, 1",
+"mov eax, 0",
+"cmova eax, edx",
+"ret 0"
+],
+"_mm_extracti_si64": [
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"movzx ecx, r8b",
+"movzx eax, dl",
+"and ecx, 63",
+"and eax, 63",
+"shl ecx, 8",
+"or ecx, eax",
+"movd xmm1, ecx",
+"extrq xmm0, xmm1",
+"ret 0"
+],
+"_mm_inserti_si64": [
+"movdqa xmm1, XMMWORD PTR [rdx]",
+"movdqa xmm0, XMMWORD PTR [rcx]",
+"and r9d, 63",
+"shl r9d, 8",
+"and r8d, 63",
+"or r9d, r8d",
+"pinsrw xmm1, r9d, 4",
+"insertq xmm0, xmm1",
+"ret 0"
+],
+"_mm_set1_epi64x": [
+"movq xmm0, rcx",
+"punpcklqdq xmm0, xmm0",
+"ret 0"
+],
+"_mm_set_epi64x": [
+"movq xmm1, rcx",
+"movq xmm0, rdx",
+"punpcklqdq xmm0, xmm1",
+"ret 0"
+]
+}
+}

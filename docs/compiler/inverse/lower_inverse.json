@@ -1,0 +1,1846 @@
+{
+  "LDCARRY": [
+    {
+      "condition": "SBB pattern: flags->all-ones mask after compare (sbb r,r)",
+      "from": "OPQUESTION",
+      "va": "10045180"
+    }
+  ],
+  "LDZERO": [
+    {
+      "condition": "unsigned div: rdx = 0",
+      "from": "OPDIV",
+      "va": "1014db90"
+    }
+  ],
+  "_imul2": [
+    {
+      "condition": "integer sz>=2 (two/three operand form)",
+      "from": "OPMUL",
+      "va": "1019b270"
+    }
+  ],
+  "_intrinsics": {
+    "0x324": "CgiMakeFence",
+    "0x325": "CgiMakeFence",
+    "0x327": "CgiMakeFence",
+    "0x32f": "CgiAbs",
+    "0x331": "CgiMulH",
+    "0x336": "CgiReadCR",
+    "0x33a": "CgiWriteCR",
+    "0x33c": "CgiInvlpg",
+    "0x33e": "CgiWriteMSR",
+    "0x33f": "CgiReadTSC",
+    "0x344": "CgiMovs",
+    "0x347": "CgiExpandBswap",
+    "0x348": "CgiExpandBswap",
+    "0x349": "CgiExpandBswap",
+    "0x34d": "CgiStringCompare",
+    "0x34e": "CgiStringCat",
+    "0x3ea": "CgiSimpleIntrinsicMemoryBarrier",
+    "0x3fd": "CgiReadGS",
+    "0x3fe": "CgiReadGS",
+    "0x3ff": "CgiReadGS",
+    "0x400": "CgiReadGS",
+    "0x401": "CgiWriteGS",
+    "0x402": "CgiWriteGS",
+    "0x403": "CgiWriteGS",
+    "0x404": "CgiWriteGS",
+    "0x407": "CgiInOutString",
+    "0x5ed": "CgiBitTest",
+    "0x5ee": "CgiCpuID",
+    "0x5ef": "CgiReadInternalReg",
+    "0x5f2": "CgiShiftLeftDoublePrecision",
+    "0x5f3": "CgiShiftRightDoublePrecision",
+    "0x5f4": "CgiUMul128",
+    "0x5f9": "CgiReadBarrier",
+    "0x610": "CgiDebugBreak",
+    "0x612": "CgiUMul128",
+    "0x61b": "CgiFastStoreFence",
+    "0x61e": "CgiSegmentLimit",
+    "0x692": "CgiLockOp",
+    "0x696": "CgiLockOp",
+    "0x6b4": "CgiIncAddGS",
+    "0x6b5": "CgiAddGS",
+    "0x6b6": "CgiAddGS",
+    "0x6b7": "CgiAddGS",
+    "0x6b8": "CgiAddGS",
+    "0x6c0": "CgiReadDR",
+    "0x6c1": "CgiWriteDR",
+    "0x6c2": "CgiReadEflags",
+    "0x6c3": "CgiWriteEflags",
+    "0x6c8": "CgiVmRead",
+    "0x6c9": "CgiVmInstrWithDst",
+    "0x6ca": "CgiVmWrite",
+    "0x6cc": "CgiVmInstrWithDstAndSrc",
+    "0x6ce": "CgiInvlpga",
+    "0x6cf": "CgiSkinit",
+    "0x6d3": "CgiVmInstr",
+    "0x6d5": "CgiLidtSidt",
+    "0x6d6": "CgiSimpleIntrinsicMemoryBarrier",
+    "0x744": "CgiLZPopCnt",
+    "0x748": "CgiReadTSCP",
+    "0x74a": "CgiExtractQuadImmediate",
+    "0x74c": "CgiInsertQuadImmediate",
+    "0x7a2": "CgiCRC32",
+    "0x7a3": "CgiCRC32",
+    "0x7a4": "CgiCRC32",
+    "0x7a5": "CgiCRC32",
+    "0x7a9": "CgiVmInv",
+    "0x90b": "CgiExpandLLWPCB",
+    "0x90c": "CgiExpandSLWPCB",
+    "0x90d": "CgiExpandLWPVAL",
+    "0x90e": "CgiExpandLWPVAL",
+    "0x90f": "CgiExpandLWPINS",
+    "0x910": "CgiExpandLWPINS",
+    "0x918": "CgiReadFSGSBase",
+    "0x919": "CgiReadFSGSBase",
+    "0x91a": "CgiReadFSGSBase",
+    "0x91b": "CgiReadFSGSBase",
+    "0x91c": "CgiWriteFSGSBase",
+    "0x91d": "CgiWriteFSGSBase",
+    "0x91e": "CgiWriteFSGSBase",
+    "0x91f": "CgiWriteFSGSBase",
+    "0x920": "CgiExpandFastFail",
+    "0x922": "CgiXIntrin",
+    "0x923": "CgiXIntrin",
+    "0x924": "CgiXIntrin",
+    "0x925": "CgiXIntrin",
+    "0x926": "CgiXIntrin",
+    "0x927": "CgiXIntrin",
+    "0x928": "CgiXIntrin",
+    "0x929": "CgiBEXTR",
+    "0x92a": "CgiBEXTR",
+    "0x937": "CgiFixVPROTI",
+    "0x938": "CgiFixVPROTI",
+    "0xaf": "CgiInP",
+    "0xb0": "CgiOutP",
+    "0xb2": "CgiEnableDisable",
+    "0xb56": "CgiBinaryInstr",
+    "0xb57": "CgiBinaryInstr",
+    "0xb58": "CgiMULX",
+    "0xb59": "CgiMULX",
+    "0xb5a": "CgiBinaryInstr",
+    "0xb5b": "CgiBinaryInstr",
+    "0xb5c": "CgiBinaryInstr",
+    "0xb5d": "CgiBinaryInstr",
+    "0xb5e": "CgiBinaryImmInstr",
+    "0xb5f": "CgiBinaryImmInstr",
+    "0xb60": "CgiBinaryInstr",
+    "0xb61": "CgiBinaryInstr",
+    "0xb62": "CgiBinaryInstr",
+    "0xb63": "CgiBinaryInstr",
+    "0xb64": "CgiBinaryInstr",
+    "0xb65": "CgiBinaryInstr",
+    "0xb66": "CgiINVPCID",
+    "0xb6b": "CgiLockCmpXchg",
+    "0xb6d": "CgiLockCmpXchg",
+    "0xb6f": "CgiLockCmpXchg",
+    "0xb70": "CgiLockAdd",
+    "0xb71": "CgiLockXchg",
+    "0xb72": "CgiLockAdd",
+    "0xb73": "CgiLockXchg",
+    "0xb74": "CgiStoreRel",
+    "0xb75": "CgiStoreRel",
+    "0xb76": "CgiStoreRel",
+    "0xb77": "CgiExpandXbegin",
+    "0xb78": "CgiExpandXend",
+    "0xb79": "CgiExpandXabort",
+    "0xb7a": "CgiExpandXtest",
+    "0xb9e": "CgiExpandTLS_Base",
+    "0xb9f": "CgiExpandTLS_Base",
+    "0xba0": "CgiLargeMbarg",
+    "0xbb6": "CgiOverflowCheck",
+    "0xc3": "CgiChangeToCall",
+    "0xc4": "CgiChangeToCall",
+    "0xd8": "CgiAlloca",
+    "0xdb": "CgiSetjmp",
+    "0xdc": "CgiVaArg",
+    "0xdd": "CgiVaStart",
+    "0xe0": "CgiInP",
+    "0xe1": "CgiOutP",
+    "0xe5": "CgiReturnA",
+    "0xe6": "CgiSqrt",
+    "0xed": "CgiMul"
+  },
+  "_jcc": [
+    {
+      "condition": "conditional branch, cc nibble from CMP; unsigned operand type remaps cc",
+      "from": "OPBRANCH",
+      "va": "10044ee0"
+    },
+    {
+      "condition": "NaN guard / unsigned-float fix-up branches",
+      "from": "OPCMP",
+      "va": "101860b0"
+    }
+  ],
+  "_movsxw": [
+    {
+      "condition": "int->int, src signed sz2",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "_movzxw": [
+    {
+      "condition": "int->int, src unsigned sz2",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "_notes": [
+    "keys are Opcode_name machine opcode names (encode.md); 'from' is the generic IL operator (c2scope opnames, 17.00 x64) or the Lo*/Ms*/Cgi* stage; va = deciding function",
+    "constant multiply/divide strength reduction runs in Mul2Shift (1004dc70) before Lower; conditions use type kind K (1 signed int, 2 unsigned int, 5 float) and size sz in bytes",
+    "see lower.md for dispatch structure and unresolved items"
+  ],
+  "adc": [
+    {
+      "condition": "add with carry",
+      "from": "OPADD_CARRY",
+      "va": "c2lift_ext"
+    }
+  ],
+  "add": [
+    {
+      "condition": "integer K1..4",
+      "from": "OPADD",
+      "va": "10146070"
+    },
+    {
+      "condition": "SBB codes 0xc/0xe/0x10/0x12, SetCC codes 3/4/7",
+      "from": "OPQUESTION",
+      "va": "10045180"
+    },
+    {
+      "condition": "table entry + image base",
+      "from": "OPSWITCH",
+      "va": "10155030"
+    }
+  ],
+  "addps": [
+    {
+      "condition": "hkVector4f::add/setAdd",
+      "from": "INTRIN:_mm_add_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "addsd": [
+    {
+      "condition": "float sz8 (sz != 4)",
+      "from": "OPADD",
+      "va": "10146070"
+    }
+  ],
+  "addss": [
+    {
+      "condition": "float sz4",
+      "from": "OPADD",
+      "va": "10146070"
+    }
+  ],
+  "and": [
+    {
+      "condition": "always (native)",
+      "from": "OPAND",
+      "va": "10146070"
+    },
+    {
+      "condition": "SBB pattern codes 5/0xf/0x11/0x12, SetCC pattern codes 5/7",
+      "from": "OPQUESTION",
+      "va": "10045180"
+    }
+  ],
+  "andnps": [
+    {
+      "condition": "hkVector4fComparison::setAndNot",
+      "from": "INTRIN:_mm_andnot_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "andps": [
+    {
+      "condition": "hkVector4fComparison::setAnd / mask",
+      "from": "INTRIN:_mm_and_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "blendvps": [
+    {
+      "condition": "SSE4.1 select",
+      "from": "INTRIN:_mm_blendv_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "bsf": [
+    {
+      "condition": "find first set bit",
+      "from": "INTRIN:_BitScanForward",
+      "va": "c2lift_ext"
+    }
+  ],
+  "bsr": [
+    {
+      "condition": "find last set bit",
+      "from": "INTRIN:_BitScanReverse",
+      "va": "c2lift_ext"
+    }
+  ],
+  "bswap": [
+    {
+      "condition": "endian swap",
+      "from": "INTRIN:_byteswap_ulong",
+      "va": "c2lift_ext"
+    }
+  ],
+  "bt": [
+    {
+      "condition": "always",
+      "from": "0x53e (flag producer, EQ slot of 14.00)",
+      "va": "10146070"
+    }
+  ],
+  "call": [
+    {
+      "condition": "always",
+      "from": "OPCALL",
+      "va": "100bdc80"
+    }
+  ],
+  "cbw": [
+    {
+      "condition": "signed idiv, sz1",
+      "from": "OPDIV",
+      "va": "1014db90"
+    }
+  ],
+  "cdq": [
+    {
+      "condition": "signed idiv sign-extension, sz4/sz8 (cqo form via REX.W)",
+      "from": "OPDIV",
+      "va": "1014db90"
+    },
+    {
+      "condition": "power-of-two divisor sign mask",
+      "from": "OPDIV",
+      "va": "1014d5f0"
+    }
+  ],
+  "cdqe": [
+    {
+      "condition": "sign-extend eax->rax",
+      "from": "OPCONV (i32->i64)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cmova": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 7 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovae": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 3 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovb": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 2 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovbe": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 6 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmove": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 4 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovg": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 15 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovge": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 13 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovl": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 12 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovle": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 14 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovne": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 5 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovno": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 1 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovnp": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 11 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovns": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 9 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovo": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 0 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovp": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 10 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmovs": [
+    {
+      "condition": "CMov pattern; x86 cc nibble 8 (MdCCToCMovccInstr 0x10012688)",
+      "from": "OPQUESTION",
+      "va": "100468b0"
+    }
+  ],
+  "cmp": [
+    {
+      "condition": "integer",
+      "from": "OPCMP",
+      "va": "101860b0"
+    }
+  ],
+  "cmpeqps": [
+    {
+      "condition": "hkVector4f::equal",
+      "from": "INTRIN:_mm_cmpeq_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cmpleps": [
+    {
+      "condition": "hkVector4f::lessEqual",
+      "from": "INTRIN:_mm_cmple_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cmpltps": [
+    {
+      "condition": "hkVector4f::less",
+      "from": "INTRIN:_mm_cmplt_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cmpneqps": [
+    {
+      "condition": "hkVector4f::notEqual",
+      "from": "INTRIN:_mm_cmpneq_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cmpnleps": [
+    {
+      "condition": "hkVector4f::greater",
+      "from": "INTRIN:_mm_cmpgt_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cmpnltps": [
+    {
+      "condition": "hkVector4f::greaterEqual",
+      "from": "INTRIN:_mm_cmpge_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "comisd": [
+    {
+      "condition": "float sz8, ordered cc (LT/GT/LE/GE)",
+      "from": "OPCMP",
+      "va": "101860b0"
+    }
+  ],
+  "comiss": [
+    {
+      "condition": "float sz4, ordered cc",
+      "from": "OPCMP",
+      "va": "101860b0"
+    }
+  ],
+  "cqo": [
+    {
+      "condition": "sign-extend rax->rdx:rax",
+      "from": "OPCONV (i64->i128)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "crc32": [
+    {
+      "condition": "_mm_crc32 0x7a2..0x7a5",
+      "from": "OPINTRINSIC",
+      "va": "10249690"
+    }
+  ],
+  "cvtdq2ps": [
+    {
+      "condition": "hkIntVector::convertS32ToF32",
+      "from": "INTRIN:_mm_cvtepi32_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cvtps2dq": [
+    {
+      "condition": "hkIntVector::setConvertF32toS32 (round)",
+      "from": "INTRIN:_mm_cvtps_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cvtsd2ss": [
+    {
+      "condition": "float->float, src larger",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "cvtsi2sd": [
+    {
+      "condition": "int->float, dst double",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "cvtsi2ss": [
+    {
+      "condition": "int->float, dst float",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "cvtss2sd": [
+    {
+      "condition": "float->float, src smaller",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "cvttps2dq": [
+    {
+      "condition": "hkIntVector::setConvertF32toS32",
+      "from": "INTRIN:_mm_cvttps_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "cvttsd2si": [
+    {
+      "condition": "float->int, src double",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "cvttss2si": [
+    {
+      "condition": "float->int, src float",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "cwd": [
+    {
+      "condition": "signed idiv sign-extension, sz2",
+      "from": "OPDIV",
+      "va": "1014db90"
+    }
+  ],
+  "cwde": [
+    {
+      "condition": "sign-extend ax->eax",
+      "from": "OPCONV (i16->i32)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "dec": [
+    {
+      "condition": "decrement",
+      "from": "OPSUB (-1)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "div": [
+    {
+      "condition": "unsigned integer, also OPDIVREM / OPREM",
+      "from": "OPDIV",
+      "va": "1014db90"
+    }
+  ],
+  "divps": [
+    {
+      "condition": "hkVector4f::div/setDiv",
+      "from": "INTRIN:_mm_div_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "divsd": [
+    {
+      "condition": "float sz8",
+      "from": "OPDIV",
+      "va": "1014db90"
+    }
+  ],
+  "divss": [
+    {
+      "condition": "float sz4",
+      "from": "OPDIV",
+      "va": "1014db90"
+    }
+  ],
+  "dpps": [
+    {
+      "condition": "SSE4.1 dot product",
+      "from": "INTRIN:_mm_dp_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "extractps": [
+    {
+      "condition": "SSE4.1 extract float lane",
+      "from": "INTRIN:_mm_extract_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "idiv": [
+    {
+      "condition": "signed integer (K1), also OPDIVREM / OPREM",
+      "from": "OPDIV",
+      "va": "1014db90"
+    }
+  ],
+  "imul": [
+    {
+      "condition": "integer sz<2",
+      "from": "OPMUL",
+      "va": "1019b270"
+    },
+    {
+      "condition": "signed (K != 2): 1-operand form, rdx:rax",
+      "from": "OPMULHI",
+      "va": "101a9c30"
+    },
+    {
+      "condition": "constant non-power-of-two divisor via OPMULHI (MsSignedDivide)",
+      "from": "OPDIV",
+      "va": "10158aa0"
+    }
+  ],
+  "inc": [
+    {
+      "condition": "increment",
+      "from": "OPADD (+1)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "insertps": [
+    {
+      "condition": "SSE4.1 insert float lane",
+      "from": "INTRIN:_mm_insert_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "int3": [
+    {
+      "condition": "HK_ASSERT break",
+      "from": "INTRIN:__debugbreak",
+      "va": "c2lift_ext"
+    }
+  ],
+  "ja": [
+    {
+      "condition": "branch if unsigned >",
+      "from": "OPJCC (>u)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jae": [
+    {
+      "condition": "branch if unsigned >=",
+      "from": "OPJCC (>=u)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jb": [
+    {
+      "condition": "branch if unsigned <",
+      "from": "OPJCC (<u)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jbe": [
+    {
+      "condition": "branch if unsigned <=",
+      "from": "OPJCC (<=u)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "je": [
+    {
+      "condition": "branch if equal",
+      "from": "OPJCC (==)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jg": [
+    {
+      "condition": "branch if signed >",
+      "from": "OPJCC (>s)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jge": [
+    {
+      "condition": "branch if signed >=",
+      "from": "OPJCC (>=s)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jl": [
+    {
+      "condition": "branch if signed <",
+      "from": "OPJCC (<s)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jle": [
+    {
+      "condition": "branch if signed <=",
+      "from": "OPJCC (<=s)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jmp": [
+    {
+      "condition": "always",
+      "from": "OPGOTO",
+      "va": "10146070"
+    },
+    {
+      "condition": "jump table: indirect jmp (SwMd)",
+      "from": "OPSWITCH",
+      "va": "10155030"
+    }
+  ],
+  "jne": [
+    {
+      "condition": "branch if not equal",
+      "from": "OPJCC (!=)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jnp": [
+    {
+      "condition": "branch if not parity",
+      "from": "OPJCC (!NaN)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jns": [
+    {
+      "condition": "branch if not sign",
+      "from": "OPJCC (>=0)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "jp": [
+    {
+      "condition": "branch if parity/unordered float",
+      "from": "OPJCC (NaN/PF)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "js": [
+    {
+      "condition": "branch if sign",
+      "from": "OPJCC (<0)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "lea": [
+    {
+      "condition": "src leaf is an address (symbol kind 3 or memory leaf except opcodes 0x502/0x503)",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    },
+    {
+      "condition": "same as OPASSIGN",
+      "from": "OPPAREN",
+      "va": "10146e50"
+    },
+    {
+      "condition": "SetCC pattern, arms differ by 1/2/4/8 (lea [base+setcc*scale+c])",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    },
+    {
+      "condition": "constant 3/5/9 (MsInit node codes 9/0xb/0xd, cost-1 sequences only)",
+      "from": "OPMUL",
+      "va": "10195730"
+    },
+    {
+      "condition": "_alloca 0xd8",
+      "from": "OPINTRINSIC",
+      "va": "100e86c0"
+    }
+  ],
+  "lfence": [
+    {
+      "condition": "_mm_lfence",
+      "from": "OPINTRINSIC",
+      "va": "1024c950"
+    }
+  ],
+  "lock and": [
+    {
+      "condition": "atomic and",
+      "from": "INTRIN:_InterlockedAnd",
+      "va": "c2lift_ext"
+    }
+  ],
+  "lock cmpxchg": [
+    {
+      "condition": "atomic CAS",
+      "from": "INTRIN:_InterlockedCompareExchange",
+      "va": "c2lift_ext"
+    }
+  ],
+  "lock dec": [
+    {
+      "condition": "atomic dec",
+      "from": "INTRIN:_InterlockedDecrement",
+      "va": "c2lift_ext"
+    }
+  ],
+  "lock inc": [
+    {
+      "condition": "atomic inc",
+      "from": "INTRIN:_InterlockedIncrement",
+      "va": "c2lift_ext"
+    }
+  ],
+  "lock or": [
+    {
+      "condition": "atomic or",
+      "from": "INTRIN:_InterlockedOr",
+      "va": "c2lift_ext"
+    }
+  ],
+  "lock xadd": [
+    {
+      "condition": "atomic add/refcount",
+      "from": "INTRIN:_InterlockedExchangeAdd",
+      "va": "c2lift_ext"
+    }
+  ],
+  "lzcnt": [
+    {
+      "condition": "leading zero count",
+      "from": "INTRIN:_lzcnt_u32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "maxps": [
+    {
+      "condition": "hkVector4f::setMax",
+      "from": "INTRIN:_mm_max_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "maxss": [
+    {
+      "condition": "scalar float max",
+      "from": "INTRIN:_mm_max_ss",
+      "va": "c2lift_ext"
+    }
+  ],
+  "mfence": [
+    {
+      "condition": "_mm_mfence",
+      "from": "OPINTRINSIC",
+      "va": "1024c950"
+    }
+  ],
+  "minps": [
+    {
+      "condition": "hkVector4f::setMin",
+      "from": "INTRIN:_mm_min_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "minss": [
+    {
+      "condition": "scalar float min",
+      "from": "INTRIN:_mm_min_ss",
+      "va": "c2lift_ext"
+    }
+  ],
+  "mov": [
+    {
+      "condition": "default / integer or other types, non-address src",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    },
+    {
+      "condition": "as OPASSIGN",
+      "from": "OPPAREN",
+      "va": "10146e50"
+    },
+    {
+      "condition": "return value to rax (LoReturn)",
+      "from": "OPRET",
+      "va": "1018d940"
+    },
+    {
+      "condition": "small struct (LoTrulySmallMB)",
+      "from": "OPMBASSIGN",
+      "va": "10045f80"
+    }
+  ],
+  "movabs": [
+    {
+      "condition": "64-bit immediate load",
+      "from": "OPCONSTANT (i64)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movapd": [
+    {
+      "condition": "K0xd sz16",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    }
+  ],
+  "movaps": [
+    {
+      "condition": "K0xc sz16 (also vector convert)",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    },
+    {
+      "condition": "vector kinds 0xc..0xe, same size",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "movd": [
+    {
+      "condition": "K0xe sz4; K0xf sz4",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    }
+  ],
+  "movdqa": [
+    {
+      "condition": "K0xe sz16",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    },
+    {
+      "condition": "16-byte xmm struct copy, aligned",
+      "from": "OPMBASSIGN",
+      "va": "10045f80"
+    }
+  ],
+  "movdqu": [
+    {
+      "condition": "16-byte xmm struct copy, unaligned",
+      "from": "OPMBASSIGN",
+      "va": "10045f80"
+    }
+  ],
+  "movhlps": [
+    {
+      "condition": "hkVector4f::setPermutation / horizontal",
+      "from": "INTRIN:_mm_movehl_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movhps": [
+    {
+      "condition": "hkVector4f::load/store hi",
+      "from": "INTRIN:_mm_loadh_pi/_mm_storeh_pi",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movlhps": [
+    {
+      "condition": "hkVector4f::setPermutation / unpack",
+      "from": "INTRIN:_mm_movelh_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movlps": [
+    {
+      "condition": "hkVector4f::load<2>/store<2>",
+      "from": "INTRIN:_mm_loadl_pi/_mm_storel_pi",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movmskps": [
+    {
+      "condition": "hkVector4fComparison::getMask",
+      "from": "INTRIN:_mm_movemask_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movq": [
+    {
+      "condition": "K0xe sz8; K0xf not sz4",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    }
+  ],
+  "movsd": [
+    {
+      "condition": "double load/store",
+      "from": "OPASSIGN (f64)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movsdx": [
+    {
+      "condition": "K5 sz8; K0xc/K0xd sz8",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    }
+  ],
+  "movss": [
+    {
+      "condition": "K5 sz4; K0xc sz4",
+      "from": "OPASSIGN",
+      "va": "10146e50"
+    }
+  ],
+  "movsx": [
+    {
+      "condition": "int->int, src signed sz1",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "movsxd": [
+    {
+      "condition": "int->int, src signed sz4",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "movups": [
+    {
+      "condition": "hkVector4f::load<4,HK_IO_NOT_ALIGNED>",
+      "from": "INTRIN:_mm_loadu_ps/_mm_storeu_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "movzx": [
+    {
+      "condition": "int->int, src unsigned (K2) sz1",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    },
+    {
+      "condition": "byte index table entry",
+      "from": "OPSWITCH",
+      "va": "10155030"
+    }
+  ],
+  "movzxd": [
+    {
+      "condition": "int->int, src unsigned sz4; also unsigned32->float pre-extension",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    },
+    {
+      "condition": "dword offset table entry",
+      "from": "OPSWITCH",
+      "va": "10155030"
+    }
+  ],
+  "mul": [
+    {
+      "condition": "unsigned (K2)",
+      "from": "OPMULHI",
+      "va": "101a9c30"
+    },
+    {
+      "condition": "CgiUMul128 0x5f4/0x612",
+      "from": "OPINTRINSIC",
+      "va": "1024f2a0"
+    },
+    {
+      "condition": "unsigned constant divisor via OPMULHI (MsUnsignedDivide)",
+      "from": "OPDIV",
+      "va": "10194fe0"
+    }
+  ],
+  "mulps": [
+    {
+      "condition": "hkVector4f::mul/setMul",
+      "from": "INTRIN:_mm_mul_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "mulsd": [
+    {
+      "condition": "float sz8",
+      "from": "OPMUL",
+      "va": "1019b270"
+    }
+  ],
+  "mulss": [
+    {
+      "condition": "float sz4",
+      "from": "OPMUL",
+      "va": "1019b270"
+    }
+  ],
+  "neg": [
+    {
+      "condition": "integer type",
+      "from": "OPNEG",
+      "va": "1014e9e0"
+    },
+    {
+      "condition": "divisor -1 or negative power of two",
+      "from": "OPDIV",
+      "va": "1014d5f0"
+    },
+    {
+      "condition": "SBB pattern codes 0xd/0x10",
+      "from": "OPQUESTION",
+      "va": "10045180"
+    },
+    {
+      "condition": "constant -1",
+      "from": "OPMUL",
+      "va": "10195730"
+    }
+  ],
+  "nop": [
+    {
+      "condition": "loop/branch alignment",
+      "from": "ALIGN_PAD",
+      "va": "c2lift_ext"
+    }
+  ],
+  "not": [
+    {
+      "condition": "always",
+      "from": "OPNOT",
+      "va": "10146070"
+    },
+    {
+      "condition": "SBB pattern code 0x11",
+      "from": "OPQUESTION",
+      "va": "10045180"
+    }
+  ],
+  "or": [
+    {
+      "condition": "always",
+      "from": "OPOR",
+      "va": "10146070"
+    },
+    {
+      "condition": "__rdtsc expansion",
+      "from": "OPINTRINSIC",
+      "va": "1024e660"
+    }
+  ],
+  "orps": [
+    {
+      "condition": "hkVector4fComparison::setOr / setSelect",
+      "from": "INTRIN:_mm_or_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "packssdw": [
+    {
+      "condition": "hkIntVector::setConvertS32toS16",
+      "from": "INTRIN:_mm_packs_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "packuswb": [
+    {
+      "condition": "hkIntVector::setConvertS16toU8",
+      "from": "INTRIN:_mm_packus_epi16",
+      "va": "c2lift_ext"
+    }
+  ],
+  "paddd": [
+    {
+      "condition": "hkIntVector::setAddU32",
+      "from": "INTRIN:_mm_add_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pand": [
+    {
+      "condition": "hkIntVector::setAnd",
+      "from": "INTRIN:_mm_and_si128",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pandn": [
+    {
+      "condition": "hkIntVector::setAndNot",
+      "from": "INTRIN:_mm_andnot_si128",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pause": [
+    {
+      "condition": "_mm_pause",
+      "from": "OPINTRINSIC",
+      "va": "1024c950"
+    }
+  ],
+  "pcmpeqd": [
+    {
+      "condition": "hkIntVector::equalZeroS32/compareEqualS32",
+      "from": "INTRIN:_mm_cmpeq_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pcmpgtd": [
+    {
+      "condition": "hkIntVector::compareGreaterThanS32",
+      "from": "INTRIN:_mm_cmpgt_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pextrd": [
+    {
+      "condition": "hkIntVector::getU32",
+      "from": "INTRIN:_mm_extract_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pextrw": [
+    {
+      "condition": "hkIntVector::getU16",
+      "from": "INTRIN:_mm_extract_epi16",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pinsrd": [
+    {
+      "condition": "hkIntVector::setU32",
+      "from": "INTRIN:_mm_insert_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pinsrw": [
+    {
+      "condition": "hkIntVector::setU16",
+      "from": "INTRIN:_mm_insert_epi16",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pop": [
+    {
+      "condition": "callee-saved reg pop",
+      "from": "EPILOGUE",
+      "va": "c2lift_ext"
+    }
+  ],
+  "popcnt": [
+    {
+      "condition": "CompactAndCount_SSE42",
+      "from": "INTRIN:_mm_popcnt_u32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "por": [
+    {
+      "condition": "hkIntVector::setOr",
+      "from": "INTRIN:_mm_or_si128",
+      "va": "c2lift_ext"
+    }
+  ],
+  "prefetchnta": [
+    {
+      "condition": "cache prefetch NTA",
+      "from": "INTRIN:_mm_prefetch(NTA)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "prefetcht0": [
+    {
+      "condition": "cache prefetch T0",
+      "from": "INTRIN:_mm_prefetch(T0)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "prefetcht1": [
+    {
+      "condition": "cache prefetch T1",
+      "from": "INTRIN:_mm_prefetch(T1)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "prefetchw": [
+    {
+      "condition": "cache prefetch write",
+      "from": "INTRIN:_m_prefetchw",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pshufb": [
+    {
+      "condition": "CompactAndCount_SSE42 / byte shuffle",
+      "from": "INTRIN:_mm_shuffle_epi8",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pshufd": [
+    {
+      "condition": "hkIntVector::setPermutation",
+      "from": "INTRIN:_mm_shuffle_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pslld": [
+    {
+      "condition": "hkIntVector::setShiftLeft32",
+      "from": "INTRIN:_mm_slli_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pslldq": [
+    {
+      "condition": "hkIntVector::setShiftLeft128 / zeroW",
+      "from": "INTRIN:_mm_slli_si128",
+      "va": "c2lift_ext"
+    }
+  ],
+  "psrad": [
+    {
+      "condition": "hkIntVector::setShiftRight32Signed",
+      "from": "INTRIN:_mm_srai_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "psrld": [
+    {
+      "condition": "hkIntVector::setShiftRight32",
+      "from": "INTRIN:_mm_srli_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "psrldq": [
+    {
+      "condition": "hkIntVector::setShiftRight128 / zeroW",
+      "from": "INTRIN:_mm_srli_si128",
+      "va": "c2lift_ext"
+    }
+  ],
+  "psubd": [
+    {
+      "condition": "hkIntVector::setSubU32",
+      "from": "INTRIN:_mm_sub_epi32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "punpckhbw": [
+    {
+      "condition": "hkIntVector::setSplit8To32",
+      "from": "INTRIN:_mm_unpackhi_epi8",
+      "va": "c2lift_ext"
+    }
+  ],
+  "punpckhwd": [
+    {
+      "condition": "hkHalf8Util::unpack / split16To32",
+      "from": "INTRIN:_mm_unpackhi_epi16",
+      "va": "c2lift_ext"
+    }
+  ],
+  "punpcklbw": [
+    {
+      "condition": "hkIntVector::setSplit8To32",
+      "from": "INTRIN:_mm_unpacklo_epi8",
+      "va": "c2lift_ext"
+    }
+  ],
+  "punpcklwd": [
+    {
+      "condition": "hkHalf8Util::unpack / split16To32",
+      "from": "INTRIN:_mm_unpacklo_epi16",
+      "va": "c2lift_ext"
+    }
+  ],
+  "push": [
+    {
+      "condition": "callee-saved reg push",
+      "from": "PROLOGUE",
+      "va": "c2lift_ext"
+    }
+  ],
+  "pxor": [
+    {
+      "condition": "hkIntVector::setZero/setXor",
+      "from": "INTRIN:_mm_xor_si128",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rcpps": [
+    {
+      "condition": "hkVector4f::setReciprocal (12-bit)",
+      "from": "INTRIN:_mm_rcp_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rcpss": [
+    {
+      "condition": "scalar rcp",
+      "from": "INTRIN:_mm_rcp_ss",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rdtsc": [
+    {
+      "condition": "hkMonitorStream timer",
+      "from": "INTRIN:__rdtsc",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rep movs": [
+    {
+      "condition": "block copy via intrinsic (opcode 0x20c) or CgiMovs",
+      "from": "OPMBASSIGN",
+      "va": "10045f80"
+    }
+  ],
+  "rep movsb": [
+    {
+      "condition": "trivial struct copy / memcpy",
+      "from": "OPBLOCKCOPY (byte)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rep movsd": [
+    {
+      "condition": "trivial struct copy",
+      "from": "OPBLOCKCOPY (dword)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rep movsq": [
+    {
+      "condition": "trivial struct copy",
+      "from": "OPBLOCKCOPY (qword)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rep stosb": [
+    {
+      "condition": "memset / POD zero-init",
+      "from": "OPBLOCKSET (byte)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rep stosd": [
+    {
+      "condition": "memset / POD zero-init",
+      "from": "OPBLOCKSET (dword)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rep stosq": [
+    {
+      "condition": "memset / POD zero-init",
+      "from": "OPBLOCKSET (qword)",
+      "va": "c2lift_ext"
+    }
+  ],
+  "ret": [
+    {
+      "condition": "function epilogue",
+      "from": "OPRET",
+      "va": "c2lift_ext"
+    }
+  ],
+  "ror": [
+    {
+      "condition": "_byteswap_ushort expansion 0x347..0x349",
+      "from": "OPINTRINSIC",
+      "va": "10249af0"
+    }
+  ],
+  "rsqrtps": [
+    {
+      "condition": "hkVector4f::setSqrtInverse (12-bit)",
+      "from": "INTRIN:_mm_rsqrt_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "rsqrtss": [
+    {
+      "condition": "scalar rsqrt",
+      "from": "INTRIN:_mm_rsqrt_ss",
+      "va": "c2lift_ext"
+    }
+  ],
+  "sar": [
+    {
+      "condition": "power-of-two divisor (shift after bias)",
+      "from": "OPDIV",
+      "va": "1014d5f0"
+    },
+    {
+      "condition": "signed (K1)",
+      "from": "OPSHR",
+      "va": "10146070"
+    },
+    {
+      "condition": "signed magic-number divide tail (MsSignedDivide uses OPSHR)",
+      "from": "OPDIV",
+      "va": "10158aa0"
+    }
+  ],
+  "sbb": [
+    {
+      "condition": "neg+sbb -> -(x!=0)",
+      "from": "OPSUB_BORROW / bool-mask",
+      "va": "c2lift_ext"
+    }
+  ],
+  "seta": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 7 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setae": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 3 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setb": [
+    {
+      "condition": "_bittest family result",
+      "from": "OPINTRINSIC",
+      "va": "101b3260"
+    },
+    {
+      "condition": "SetCC pattern; x86 cc nibble 2 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setbe": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 6 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "sete": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 4 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setg": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 15 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setge": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 13 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setl": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 12 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setle": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 14 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setne": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 5 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setno": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 1 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setnp": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 11 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setns": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 9 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "seto": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 0 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "setp": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 10 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "sets": [
+    {
+      "condition": "SetCC pattern; x86 cc nibble 8 (MdCCToSetccInstr 0x10012640)",
+      "from": "OPQUESTION",
+      "va": "10045940"
+    }
+  ],
+  "sfence": [
+    {
+      "condition": "_mm_sfence (CgiMakeFence)",
+      "from": "OPINTRINSIC",
+      "va": "1024c950"
+    }
+  ],
+  "shl": [
+    {
+      "condition": "constant 2^k (Mul2Shift strength reduction, pre-lowering as OPSHL)",
+      "from": "OPMUL",
+      "va": "10195d00"
+    },
+    {
+      "condition": "always; count forced to byte type",
+      "from": "OPSHL",
+      "va": "10146070"
+    },
+    {
+      "condition": "__rdtsc expansion (shl rdx,32; or)",
+      "from": "OPINTRINSIC",
+      "va": "1024e660"
+    }
+  ],
+  "shr": [
+    {
+      "condition": "unsigned",
+      "from": "OPSHR",
+      "va": "10146070"
+    }
+  ],
+  "shufps": [
+    {
+      "condition": "hkVector4f::setPermutation / broadcast / setXYZ_W",
+      "from": "INTRIN:_mm_shuffle_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "sqrtps": [
+    {
+      "condition": "hkVector4f::setSqrt",
+      "from": "INTRIN:_mm_sqrt_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "sqrtsd": [
+    {
+      "condition": "intrinsic 0xe6 sqrt, double",
+      "from": "OPINTRINSIC",
+      "va": "1024efa0"
+    }
+  ],
+  "sqrtss": [
+    {
+      "condition": "intrinsic 0xe6 sqrt, float",
+      "from": "OPINTRINSIC",
+      "va": "1024efa0"
+    }
+  ],
+  "sub": [
+    {
+      "condition": "integer",
+      "from": "OPSUB",
+      "va": "10146070"
+    },
+    {
+      "condition": "SBB code 0xd, SetCC codes 1/2/5/7",
+      "from": "OPQUESTION",
+      "va": "10045180"
+    },
+    {
+      "condition": "abs 0x32f",
+      "from": "OPINTRINSIC",
+      "va": "101ad480"
+    }
+  ],
+  "subps": [
+    {
+      "condition": "hkVector4f::sub/setSub",
+      "from": "INTRIN:_mm_sub_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "subsd": [
+    {
+      "condition": "float sz8",
+      "from": "OPSUB",
+      "va": "10146070"
+    }
+  ],
+  "subss": [
+    {
+      "condition": "float sz4",
+      "from": "OPSUB",
+      "va": "10146070"
+    }
+  ],
+  "test": [
+    {
+      "condition": "unsigned 64-bit -> float sign test",
+      "from": "OPCONVERT",
+      "va": "101547d0"
+    }
+  ],
+  "tzcnt": [
+    {
+      "condition": "trailing zero count",
+      "from": "INTRIN:_tzcnt_u32",
+      "va": "c2lift_ext"
+    }
+  ],
+  "ucomisd": [
+    {
+      "condition": "float sz8, cc EQ/NE",
+      "from": "OPCMP",
+      "va": "101860b0"
+    }
+  ],
+  "ucomiss": [
+    {
+      "condition": "float sz4, cc EQ/NE",
+      "from": "OPCMP",
+      "va": "101860b0"
+    }
+  ],
+  "unpckhps": [
+    {
+      "condition": "hkVector4f::setTranspose / unpack",
+      "from": "INTRIN:_mm_unpackhi_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "unpcklps": [
+    {
+      "condition": "hkVector4f::setTranspose / unpack",
+      "from": "INTRIN:_mm_unpacklo_ps",
+      "va": "c2lift_ext"
+    }
+  ],
+  "xor": [
+    {
+      "condition": "always",
+      "from": "OPXOR",
+      "va": "10146070"
+    },
+    {
+      "condition": "abs 0x32f (mov; sar; xor; sub)",
+      "from": "OPINTRINSIC",
+      "va": "101ad480"
+    }
+  ],
+  "xorpd": [
+    {
+      "condition": "double type (sign mask constant)",
+      "from": "OPNEG",
+      "va": "1014ea10"
+    }
+  ],
+  "xorps": [
+    {
+      "condition": "float type (sign mask constant)",
+      "from": "OPNEG",
+      "va": "1014ea10"
+    }
+  ],
+  "xrelease mov": [
+    {
+      "condition": "store-release intrinsics 0xb74..0xb76",
+      "from": "OPINTRINSIC",
+      "va": "1024f030"
+    }
+  ]
+}

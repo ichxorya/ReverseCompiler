@@ -1,0 +1,77 @@
+{
+  "compiler": "cl 17.00.61030 x86_amd64 (c2.dll)",
+  "source_decomp": [
+    "local/c2decomp/fn/10091da0_StkStackAlloc.c",
+    "local/c2decomp/fn/10091a70_StackPacking.c",
+    "local/c2decomp/fn/10091770_AddStackElement.c",
+    "local/c2decomp/fn/100e1b40_ColorStackElements.c",
+    "local/c2decomp/fn/10052ec0_colorElemental.c",
+    "local/c2decomp/fn/10072750_MdmFlagUnsafeForStackPackParams.c"
+  ],
+  "rules": [
+    {
+      "id": "SP1_SECURITY_COOKIE_EXCLUDED",
+      "where": "StackPack::AddStackElement",
+      "va": "0x10091770",
+      "predicate": "sym->tagSYMBOL == tls[0xdd1c]",
+      "effect": "Excluded from StackPack; allocated at top of frame by StkAllocateSecurityCookie.",
+      "inverse_signal": "Retail frame has security cookie slot [rbp+top] and __security_check_cookie epilogue => /GS enabled (or GSBufferCandidate present)."
+    },
+    {
+      "id": "SP2_EH_DTOR_EXCLUDED",
+      "where": "StackPack::AddStackElement + StkStackAlloc",
+      "va": "0x10091770, 0x10091da0",
+      "predicate": "(func->flags_5c & 1) != 0 && (sym->equivClass->tagSYMBOL->flags_42 & 0x80) != 0",
+      "effect": "EH-tracked locals with non-trivial destructors are excluded from StackPacking and allocated individually via allotemp(size, 1 << (flags_40 >> 4)) after StackPacking.",
+      "inverse_signal": "Non-overlapping stack slots for sequential same-type objects under /EHsc => object has non-trivial destructor (or EH unwind registration)."
+    },
+    {
+      "id": "SP3_ADDR_TAKEN_FULL_INTERFERENCE",
+      "where": "StackPack::AddStackElement + ColorStackElements",
+      "va": "0x10091770, 0x100e1b40",
+      "predicate": "(sym->flags_0a & 0x40) != 0 => sym->flags_0a |= 4 => SbvSetAll(interf[sym], numElements)",
+      "effect": "Any stack local whose address escapes (or cannot be proven local-only) interferes with EVERY other stack element and cannot share a stack slot with any other local.",
+      "inverse_signal": "Retail frame size equals sum of all sequential local struct frames (no slot reuse across disjoint scopes, e.g. 0x14166f750 24x FilterInput -> 0x1530 vs packed 0x610) => local address escaped OR non-POD member (e.g. hkHandle/hkPadSpu ctor) prevented SROA/local-only liveness proof."
+    },
+    {
+      "id": "SP4_UNSAFE_PARAM_NO_OVERLAY",
+      "where": "MdmFlagUnsafeForStackPackParams",
+      "va": "0x10072750",
+      "predicate": "Param symbol not exclusively used via safe local ops => sym->flags_0a |= 4",
+      "effect": "Unsafe parameter home slots cannot be overlaid by locals in ColorStackElements.",
+      "inverse_signal": "Locals do not reuse home-space parameter slots [rbp+home] => parameter address taken or aliased."
+    },
+    {
+      "id": "SP5_SORT_BY_SIZE_ASC_FREQ_DESC",
+      "where": "StackPack::AddStackElement",
+      "va": "0x10091770",
+      "predicate": "Linked list sorted by ascending sym->size (+0x24), tie-broken by descending access count (+0x3c).",
+      "effect": "Determines exact processing order in ColorStackElements / colorElemental.",
+      "inverse_signal": "Small locals are colored first; among equal sizes, more frequently referenced locals are colored earlier."
+    },
+    {
+      "id": "SP6_GREEDY_OVERLAY_2X_SIZE_CAP",
+      "where": "StackPack::colorElemental",
+      "va": "0x10052ec0",
+      "predicate": "sym.size <= 2 * color.size && this->noPack == 0 && !interf(sym, color)",
+      "effect": "Walks existing color buckets backwards; overlays sym into the first non-interfering color whose size is at least sym.size / 2; updates color.size = max(color.size, sym.size) and color.align = max(color.align, min(funcMaxAlign_or_16, sym.align)).",
+      "inverse_signal": "Two disjoint-lifetime locals of sizes S1, S2 with S2 > 2*S1 will NEVER share a slot even if non-interfering."
+    },
+    {
+      "id": "SP7_HOTNESS_QSORT_THRESHOLD_128B",
+      "where": "StackPack::ColorStackElements",
+      "va": "0x100e1b40",
+      "predicate": "totalPackedBytes >= 0x81 || /GS active",
+      "effect": "Calls QSortColors(numParamColors, numColors - 1, descending_freq) before allotemp(), placing hottest color buckets closest to rbp/rsp for disp8 addressing.",
+      "inverse_signal": "In frames > 128 B, a 1-access change in a local can swap its stack offset with a neighbor (changing disp8 vs disp32 and shifting frame layout). In frames <= 128 B without /GS, offsets follow creation order."
+    },
+    {
+      "id": "SP8_ALIGNMENT_CAP_16",
+      "where": "StackPack::colorElemental",
+      "va": "0x10052ec0",
+      "predicate": "func->maxAlign (+0x4c) == 0 ? 0x10 : func->maxAlign",
+      "effect": "Color bucket alignment is capped at 16 bytes unless a local explicitly requests >16-byte alignment.",
+      "inverse_signal": "Extra 0x10 stack padding between adjacent locals indicates an __m128/hkVector4f (16B aligned) local vs 8B scalar."
+    }
+  ]
+}

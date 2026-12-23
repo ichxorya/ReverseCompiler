@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/big_picture.py\" PostToolUse", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
